@@ -7,22 +7,21 @@ import {
   Search,
   ArrowUpRight,
   X,
-  Copy,
-  Check,
+  ArrowRight,
+  Menu,
+  Moon,
+  Sun,
+  ArrowDown,
 } from "lucide-react";
 import Markdown from "react-markdown";
 import gfm from "remark-gfm";
-import { Art } from "./art";
-import { Demo } from "./demo";
+import { CopyButton, setupPrompt } from "./setup";
+import Workflow from "./workflow";
 
 const sections = {
   Skills: [
     "UI skills",
     "Give your coding agent a workflow for designing, building, and reviewing interfaces.",
-  ],
-  Components: [
-    "Components",
-    "Try a React component, then copy the source or install it with the shadcn CLI.",
   ],
   Workflows: [
     "Workflows",
@@ -42,28 +41,8 @@ type Entry = { id: string; title: string; description: string; group: Group };
 const repo = "https://github.com/samanx10/ui-lab";
 const groups = Object.keys(sections) as Group[];
 const start = "quick-start";
-export function CopyButton({ value, label }: { value: string; label: string }) {
-  const [status, set] = useState("");
-  return (
-    <button
-      className="copy"
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(value);
-          set("Copied");
-        } catch {
-          set("Select text to copy");
-        }
-        setTimeout(() => set(""), 2000);
-      }}
-    >
-      {status === "Copied" ? <Check size={18} /> : <Copy size={18} />}
-      <span aria-live="polite">{status || label}</span>
-    </button>
-  );
-}
-function QuickStart() {
-  const [mode, set] = useState("standard");
+function QuickStart({ tool }: { tool: string }) {
+  const [mode, set] = useState(tool);
   const prompt =
     "Use the ui-director skill. I’m building an invoicing app for freelancers. Help them see overdue invoices on a phone. Inspect the project first, use the existing design system where possible, and verify the result in a browser.";
   return (
@@ -149,14 +128,7 @@ function Reader({ item }: { item: Entry }) {
       });
     return () => controller.abort();
   }, [url]);
-  const component = item.group === "Components";
   const skill = item.group === "Skills";
-  const command =
-    "pnpm dlx shadcn@latest add " +
-    window.location.origin +
-    "/r/" +
-    item.id +
-    ".json";
   return (
     <>
       <h2>{item.title}</h2>
@@ -168,16 +140,6 @@ function Reader({ item }: { item: Entry }) {
         <p>Loading…</p>
       ) : (
         <>
-          {component && (
-            <>
-              <Demo id={item.id} />
-              <p>{item.description}</p>
-              <h3>Install in a configured shadcn project</h3>
-              <pre>{command}</pre>
-              <CopyButton value={command} label="Copy command" />
-              <h3>React source</h3>
-            </>
-          )}
           {skill && (
             <p>
               Save as <code>.agents/skills/{item.id}/SKILL.md</code> or{" "}
@@ -189,51 +151,43 @@ function Reader({ item }: { item: Entry }) {
           <div className="tools">
             <CopyButton
               value={source}
-              label={
-                component ? "Copy code" : skill ? "Copy skill" : "Copy Markdown"
-              }
+              label={skill ? "Copy skill" : "Copy Markdown"}
             />
-            <a
-              download={
-                skill ? "SKILL.md" : item.id + (component ? ".tsx" : ".md")
-              }
-              href={url}
-            >
+            <a download={skill ? "SKILL.md" : item.id + ".md"} href={url}>
               <Download size={18} /> Download
             </a>
           </div>
-          {component ? (
-            <pre>{source}</pre>
-          ) : (
-            <article>
-              <Markdown
-                remarkPlugins={[gfm]}
-                components={{
-                  a: ({ href, children }) => (
-                    <a
-                      href={
-                        href?.startsWith("http")
-                          ? href
-                          : repo + "/blob/main/docs/" + href
-                      }
-                    >
-                      {children}
-                    </a>
-                  ),
-                }}
-              >
-                {source
-                  .replace(/^---\n[\s\S]*?\n---\n/, "")
-                  .replace(/^# .*\n/, "")}
-              </Markdown>
-            </article>
-          )}
+          <article>
+            <Markdown
+              remarkPlugins={[gfm]}
+              components={{
+                a: ({ href, children }) => (
+                  <a
+                    href={
+                      href?.startsWith("http")
+                        ? href
+                        : repo + "/blob/main/docs/" + href
+                    }
+                  >
+                    {children}
+                  </a>
+                ),
+              }}
+            >
+              {source
+                .replace(/^---\n[\s\S]*?\n---\n/, "")
+                .replace(/^# .*\n/, "")}
+            </Markdown>
+          </article>
         </>
       )}
     </>
   );
 }
 export default function Library({ entries }: { entries: Entry[] }) {
+  const [menu, setMenu] = useState(false);
+  const [night, setNight] = useState(false);
+  const [tool, setTool] = useState("standard");
   const [group, change] = useState<Group>("Skills"),
     [query, search] = useState(""),
     [list, toggle] = useState(false),
@@ -246,6 +200,7 @@ export default function Library({ entries }: { entries: Entry[] }) {
       const hash = location.hash.slice(1);
       const match = entries.find((x) => x.id === hash);
       const tab = groups.find((g) => g.toLowerCase() === hash);
+      if (tab) document.getElementById("system")?.scrollIntoView();
       if (tab || !hash) {
         change(tab || "Skills");
         search("");
@@ -292,124 +247,242 @@ export default function Library({ entries }: { entries: Entry[] }) {
   );
   return (
     <>
-      <header>
-        <div className="row">
-          <a
-            href="#skills"
-            className="brand"
-            onClick={() => {
-              search("");
-              change("Skills");
-            }}
-          >
-            Banger
-          </a>
-          <a
-            className="home"
-            href="#skills"
-            onClick={() => {
-              search("");
-              change("Skills");
-            }}
-          >
-            Library
-          </a>
-          <a className="auto-link" href="/auto/">
-            Auto mode
-          </a>
-          <button className="quick" onClick={() => (location.hash = start)}>
-            Quick start
-          </button>
-        </div>
-        <div className="actions">
-          <a className="github" aria-label="GitHub repository" href={repo}>
-            <svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 018 3.74c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.74.54 1.49v2.31c0 .21.15.46.55.38A8 8 0 008 0Z" />
-            </svg>
-          </a>
-          <a className="primary" href="/kits/standard.zip" download>
-            <Download size={21} />
-            <span>Download kit</span>
-          </a>
-        </div>
-      </header>
       <main>
-        <div className="intro">
-          <h1>
-            {term ? "Results" : sections[group][0]}
-            <sup aria-live="polite">{visible.length}</sup>
-          </h1>
-          <p>
-            {term ? "Searching across the entire library." : sections[group][1]}
-          </p>
-          <label className="search">
-            <Search />
-            <input
-              ref={input}
-              value={query}
-              type="search"
-              aria-label="Search library"
-              placeholder="Search library"
-              onChange={(e) => search(e.target.value)}
-            />
-            {!query && <kbd>/</kbd>}
-          </label>
-        </div>
-        <nav>
-          <div className="tabs">
-            {groups.map((g) => (
-              <button
-                key={g}
-                className={!term && group === g ? "current" : ""}
-                aria-pressed={!term && group === g}
+        <section className={night ? "hero night" : "hero"}>
+          <header
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setMenu(false);
+            }}
+          >
+            <a href="/" className="brand">
+              Banger
+            </a>
+            <nav
+              id="navigation"
+              className={menu ? "open" : ""}
+              onClick={() => setMenu(false)}
+            >
+              <a href="#announcement">Announcement</a>
+              <a href="#process">How it works</a>
+              <a href="#system">System</a>
+              <a
+                href="#docs"
                 onClick={() => {
-                  change(g);
+                  change("Docs");
                   search("");
-                  location.hash = g.toLowerCase();
+                  document.getElementById("system")?.scrollIntoView();
                 }}
               >
-                {g}
-              </button>
-            ))}
-          </div>
-          <div className="toggle">
-            {[LayoutGrid, List].map((Icon, i) => (
+                Docs
+              </a>
+            </nav>
+            <div className="actions">
               <button
-                key={i}
-                aria-label={i ? "List view" : "Grid view"}
-                aria-pressed={list === !!i}
-                onClick={() => toggle(!!i)}
+                className="light"
+                onClick={() => setNight(!night)}
+                aria-label={
+                  night ? "Switch to daylight" : "Switch to moonlight"
+                }
               >
-                <Icon size={22} />
+                {night ? <Sun size={20} /> : <Moon size={19} />}
               </button>
-            ))}
-          </div>
-        </nav>
-        {!visible.length && (
-          <div className="empty">
-            No matches. <button onClick={() => search("")}>Clear search</button>
-          </div>
-        )}
-        <div className={"grid " + (list ? "list" : "")}>
-          {visible.map((entry, i) => (
-            <a className="card" key={entry.id} href={"#" + entry.id}>
-              <Art
-                index={entry.group === "Skills" ? entries.indexOf(entry) : i}
+              <a className="github" aria-label="GitHub repository" href={repo}>
+                <svg
+                  viewBox="0 0 16 16"
+                  width="22"
+                  height="22"
+                  fill="currentColor"
+                >
+                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 018 3.74c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.74.54 1.49v2.31c0 .21.15.46.55.38A8 8 0 008 0Z" />
+                </svg>
+              </a>
+              <a className="primary" href="/auto/">
+                Get started <ArrowRight size={16} />
+              </a>
+              <button
+                aria-label="Menu"
+                className="mobile-menu"
+                aria-expanded={menu}
+                aria-controls="navigation"
+                onClick={() => setMenu(!menu)}
+              >
+                {menu ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
+          </header>
+          <div className="pitch">
+            <h1>
+              Install once.
+              <br />
+              <em>Stop worrying about UI.</em>
+            </h1>
+            <p>
+              Banger gives your coding agent a design process for every build,
+              from the first layout to the final visual check.
+            </p>
+            <div className="cta">
+              <a className="primary" href="/auto/">
+                Install Banger <ArrowUpRight size={17} />
+              </a>
+              <CopyButton
+                label="Copy agent prompt"
+                value={() =>
+                  setupPrompt(
+                    location.origin + "/kits/banger.mjs",
+                    "the current operating system",
+                  )
+                }
               />
-              <span className="info">
-                <strong>
-                  {entry.title}
-                  <ArrowUpRight />
-                </strong>
-                <span className="desc">
-                  {term ? entry.group + " · " : ""}
-                  {entry.description}
-                </span>
-              </span>
+            </div>
+          </div>
+          <a className="read" href="#announcement">
+            <ArrowDown size={15} /> Read the announcement
+          </a>
+        </section>
+        <article id="announcement" className="story">
+          <div className="dateline">
+            <span>Introducing Banger</span>
+            <time dateTime="2026-12-12">12 Dec 2026</time>
+          </div>
+          <h2>“Make it look better” is a hard way to build software.</h2>
+          <p>
+            You ask for an invoice screen. You get a dashboard with four charts,
+            a welcome message and a row of totals. On your phone you still have
+            to scroll to find out who owes you money.
+          </p>
+          <p>
+            Today we’re releasing <strong>Banger</strong>, a set of design
+            skills your coding agent can use across sessions. You describe the
+            job. The agent figures out what belongs on the screen, builds it
+            using your project’s conventions, then checks the result in a
+            browser.
+          </p>
+          <p>
+            Take that invoice. A freelancer checking a payment between calls
+            needs a name, a balance and a way to mark it paid. Everything else
+            can wait. Try it below.
+          </p>
+        </article>
+        <Workflow />
+        <div className="story">
+          <h2>Take it to your next project.</h2>
+          <p>
+            The kit has ten skills and five roles. The director turns your
+            request into a brief, the designer sets the visual rules and the
+            builder writes the interface. A reviewer checks the design while a
+            QA pass tests the actual interactions.
+          </p>
+          <p>
+            Open <a href="/auto/">Auto mode</a> to install Banger in a project
+            or on your device. If you work across machines, commit the project
+            setup with your code. Your next session starts with the same
+            instructions.
+          </p>
+          <p>
+            Prefer to set it up by hand? Pick your tool for a downloadable kit.
+            Other coding agents can read the Markdown files directly. Browser
+            checks require browser access.
+          </p>
+        </div>
+        <div className="agents" aria-label="Included adapters">
+          {["Claude Code", "Codex", "Gemini CLI", "Grok Build"].map((name) => (
+            <a
+              key={name}
+              href="#quick-start"
+              onClick={() => setTool(name.split(" ")[0].toLowerCase())}
+            >
+              {name}
             </a>
           ))}
         </div>
+
+        <section id="system">
+          <div className="intro">
+            <h2>Inside the system</h2>
+            <p>Choose a skill, borrow a workflow or take the entire kit.</p>
+            <div className="actions">
+              <a href="#quick-start" onClick={() => setTool("standard")}>
+                Quick start
+              </a>
+              <a className="primary" href="/kits/standard.zip" download>
+                <Download size={16} /> Download kit
+              </a>
+            </div>
+          </div>
+          <div className="bar">
+            <label className="search">
+              <Search />
+              <input
+                ref={input}
+                value={query}
+                type="search"
+                aria-label="Search library"
+                placeholder="Search library"
+                onChange={(e) => search(e.target.value)}
+              />
+              {!query && <kbd>/</kbd>}
+            </label>
+            <div className="tabs">
+              {groups.map((g) => (
+                <button
+                  key={g}
+                  className={!term && group === g ? "current" : ""}
+                  aria-pressed={!term && group === g}
+                  onClick={() => {
+                    change(g);
+                    search("");
+                    location.hash = g.toLowerCase();
+                  }}
+                >
+                  {g}
+                </button>
+              ))}
+            </div>
+            <div className="toggle">
+              {[LayoutGrid, List].map((Icon, i) => (
+                <button
+                  key={i}
+                  aria-label={i ? "List view" : "Grid view"}
+                  aria-pressed={list === !!i}
+                  onClick={() => toggle(!!i)}
+                >
+                  <Icon size={22} />
+                </button>
+              ))}
+            </div>
+          </div>
+          {!visible.length && (
+            <div className="empty">
+              No matches.{" "}
+              <button onClick={() => search("")}>Clear search</button>
+            </div>
+          )}
+          <div className={"grid " + (list ? "list" : "")}>
+            {visible.map((entry, i) => (
+              <a className="card" key={entry.id} href={"#" + entry.id}>
+                <span className="index">{String(i + 1).padStart(2, "0")}</span>
+                <span className="info">
+                  <strong>
+                    {entry.title}
+                    <ArrowUpRight />
+                  </strong>
+                  <span className="desc">
+                    {term ? entry.group + " · " : ""}
+                    {entry.description}
+                  </span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
       </main>
+      <footer>
+        <a className="brand" href="/">
+          Banger
+        </a>
+        <a href={repo}>GitHub ↗</a>
+        <a href="/auto/">Install Banger ↗</a>
+      </footer>
       <dialog
         ref={dialog}
         aria-label={item?.title || "Quick start"}
@@ -423,7 +496,7 @@ export default function Library({ entries }: { entries: Entry[] }) {
             <X />
           </button>
           {id === start ? (
-            <QuickStart />
+            <QuickStart tool={tool} />
           ) : item ? (
             <Reader item={item} key={id} />
           ) : null}

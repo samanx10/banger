@@ -18,7 +18,7 @@ try {
   await page.goto(process.env.TEST_URL || "http://127.0.0.1:4617/");
   const check = async () => {
     for (const width of [320, 375, 768, 1280, 1440, 1920, 1487]) {
-      await page.setViewportSize({ width, height: 1058 });
+      await page.setViewportSize({ width, height: width === 375 ? 812 : 1058 });
       assert.ok(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -46,6 +46,28 @@ try {
     );
   };
   await check();
+  await page.getByLabel("Switch to moonlight").click();
+  await page.waitForLoadState("networkidle");
+  if (process.env.SHOTS)
+    await page.screenshot({ path: process.env.SHOTS + "night.png" });
+  await page.getByLabel("Switch to daylight").click();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.getByLabel("Menu", { exact: true }).click();
+  await page.getByRole("navigation").getByText("Docs").click();
+  await page
+    .getByRole("link", { name: /Master Intelligence Report/ })
+    .waitFor();
+  await page
+    .getByText("How it works", { exact: true })
+    .last()
+    .scrollIntoViewIfNeeded();
+  if (process.env.SHOTS)
+    await page
+      .locator("#process")
+      .screenshot({ path: process.env.SHOTS + "process.png" });
+  await page.setViewportSize({ width: 1487, height: 1058 });
+  await page.getByText("Read the announcement").click();
+  await page.getByText("Introducing Banger").waitFor();
   await page.getByText("Quick start").click();
   await page.getByLabel("Kit", { exact: true }).selectOption("codex");
   assert.equal(
@@ -61,14 +83,24 @@ try {
     /name: taste-engine/,
   );
   await page.keyboard.press("Escape");
-  await page.getByText("Components", { exact: true }).click();
-  await page.locator('a[href="#switch-field"]').click();
-  await page.getByRole("switch").click();
+  await page.getByText("Copy agent prompt").click();
+  assert.match(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    /banger.mjs/,
+  );
+  await page.getByText("Claude Code", { exact: true }).click();
   assert.equal(
-    await page.getByRole("switch").getAttribute("aria-checked"),
-    "true",
+    await page.getByLabel("Kit", { exact: true }).inputValue(),
+    "claude",
   );
   await page.keyboard.press("Escape");
+  await page.getByText("Build the UI").click();
+  await page.getByText("Mark paid").click();
+  await page.getByText("Payments", { exact: true }).click();
+  await page.getByText("Payment received", { exact: false }).waitFor();
+  await page.getByText("Check the result").click();
+  await page.getByText("Undo payment").click();
+  await page.getByText("Mark paid").waitFor();
   await page.getByText("Auto mode").click();
   await page.getByText("Copy setup prompt").waitFor();
   await check();

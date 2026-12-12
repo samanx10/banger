@@ -169,6 +169,9 @@ importers:
       '@fontsource-variable/inter':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/newsreader':
+        specifier: ^5.3.1
+        version: 5.3.1
       fflate:
         specifier: ^0.8.4
         version: 0.8.4
@@ -444,6 +447,9 @@ packages:
 
   '@fontsource-variable/inter@5.3.1':
     resolution: {integrity: sha512-McJ04rv2/XRd98ijTMKdCTKTDn3DLEiKQ3ZwZ2/DZ+SZPLDVyBkmECYEOV322SwIljiiUzis+IZ6NxZ7+bUPQQ==}
+
+  '@fontsource-variable/newsreader@5.3.1':
+    resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1748,6 +1754,8 @@ snapshots:
     optional: true
 
   '@fontsource-variable/inter@5.3.1': {}
+
+  '@fontsource-variable/newsreader@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 

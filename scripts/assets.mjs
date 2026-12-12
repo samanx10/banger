@@ -6,7 +6,7 @@ import {
   statSync,
 } from "node:fs";
 import { zipSync } from "fflate";
-for (const dir of ["content", "kits", "r"])
+for (const dir of ["content", "kits"])
   mkdirSync("public/" + dir, { recursive: true });
 const read = (file) => readFileSync(file, "utf8");
 const write = (file, data) => writeFileSync("public/" + file, data);
@@ -123,25 +123,6 @@ for (const file of readdirSync("agent-kit/templates").sort()) {
     md.split("\n")[0].replace(/^# /, ""),
     "Reusable Markdown template for your project.",
     md,
-  );
-}
-for (const file of readdirSync("registry")
-  .filter((f) => f.endsWith(".tsx"))
-  .sort()) {
-  const id = file.slice(0, -4),
-    src = read("registry/" + file);
-  const { title, description } = JSON.parse(read("registry/items.json"))[id];
-  add("Components", id, title, description, src);
-  write(
-    "r/" + id + ".json",
-    JSON.stringify({
-      $schema: "https://ui.shadcn.com/schema/registry-item.json",
-      name: id,
-      title,
-      description,
-      type: "registry:ui",
-      files: [{ path: "ui/" + file, type: "registry:ui", content: src }],
-    }),
   );
 }
 write("content/index.json", JSON.stringify(entries));

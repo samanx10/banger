@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Download } from "lucide-react";
-import { CopyButton } from "../library";
-import { Art } from "../art";
+import { CopyButton, setupPrompt } from "../setup";
+
 export default function Auto() {
   const [scope, set] = useState("Project"),
     [os, choose] = useState("macOS"),
@@ -25,7 +25,7 @@ export default function Auto() {
       ? '"$HOME\\Downloads\\banger.mjs"'
       : '"$HOME/Downloads/banger.mjs"') +
     (machine ? " --global" : "");
-  const prompt = `Set up Banger UI for ${machine ? "my user account on this device" : git ? "this local clone of my GitHub repo" : "this project"} on ${os}. Download ${url} to a temporary file named banger.mjs. Inspect the script before running it. Check Node.js 22+ and existing project instructions. Run node <temporary-file>${machine ? " --global" : ""} from ${machine ? "my home folder" : "the project root"} to preview. Preserve all existing settings and check for conflicts, unexpected changes, or symlinks. If safe, repeat with --apply. Do not enable hooks, install external services, commit, or push. Verify the installed ui-director skill, templates and instruction paths, and tell me if I need to restart or adjust tool permissions. For UI tasks, make design choices based on my product, use the appropriate Banger workflow, and check the result in a browser.`;
+  const prompt = setupPrompt(url, os, machine, git);
   return (
     <main className="auto">
       <header>
@@ -33,7 +33,7 @@ export default function Auto() {
           Banger
         </a>
         <a className="row" href="/">
-          <ArrowLeft size={18} /> Library
+          <ArrowLeft size={18} /> Home
         </a>
       </header>
       <div className="intro">
@@ -74,7 +74,7 @@ export default function Auto() {
           <CopyButton label="Copy setup prompt" value={prompt} />
         </section>
         <aside>
-          <Art index={0} />
+          <div className="field" />
           <section>
             <h2>Install it yourself</h2>
             <p>

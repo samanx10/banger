@@ -1,12 +1,11 @@
 # Banger
 
-Browse UI design skills, working React components, prompts, reference cards and guides. The site builds its downloadable kits and registry from this repository.
+Install a reusable UI design and review process for your coding agent. The website packages skills, prompts, reference cards and guides directly from this repository.
 
 ## Use the library
 
 - Open **Auto mode** to set up a project, a cloned GitHub repository or a user account. Copy the agent prompt or download the self-contained Node installer. Review its preview before using `--apply`. A project install travels with Git once you review and commit the files. Device installs need repeating on each computer.
 - **Download kit** includes all adapters without hooks. **Quick start** offers tool-specific ZIPs and a separate strict kit with executable hooks. Extract into a temporary directory and merge existing files manually.
-- Open a component for its interactive preview, source and registry URL. The install command expects an existing shadcn setup.
 - External integrations, browser tools and API credentials are separate. The research notes below describe the original strict kit. Tool compatibility and the full pilot still need real-world validation.
 
 ## Run locally
