@@ -1,0 +1,55 @@
+# Critic report — round {{N}} — {{project}}
+
+## Gate summary (machine-read by .ui-hooks — keep these exact keys)
+round: {{N}}
+total: {{0-100}}
+verdict: {{PASS|ITERATE|RETHINK}}
+lowest_category: {{0-10}}
+
+## Scores
+| # | Category | Weight | Score /10 | Weighted | Evidence (file paths) |
+|---|---|---|---|---|---|
+| 1 | Visual hierarchy | 9 | | | |
+| 2 | Typography | 8 | | | |
+| 3 | Layout & composition | 8 | | | |
+| 4 | Spacing & proportions | 6 | | | |
+| 5 | Colour & contrast | 7 | | | |
+| 6 | Design consistency | 7 | | | |
+| 7 | UX & usability | 9 | | | |
+| 8 | Interaction quality | 6 | | | |
+| 9 | Motion quality | 4 | | | |
+| 10 | Responsive behaviour | 7 | | | |
+| 11 | Accessibility | 8 | | | |
+| 12 | Technical quality | 6 | | | |
+| 13 | Performance | 5 | | | |
+| 14 | Content quality | 5 | | | |
+| 15 | Originality & personality | 5 | | | |
+| | **Total** | 100 | | **/100** | Band: |
+
+## Verdict: PASS / ITERATE / RETHINK
+Previous round score: · Change:
+(If RETHINK or < 2-point gain over two rounds) Structural recommendation:
+
+## Originality check
+Closest references: · Copy risk (layout/palette/type/signature matches): · Logo-removal test: pass/fail
+
+## Recurring-issue watchlist checked
+| Issue type (WATCH/PROMOTED) | Present? | Where |
+|---|---|---|
+
+## Top 5 issues (highest impact first)
+### 1.
+- Where (screen · viewport · element):
+- What's wrong:
+- Principle broken:
+- Exact fix (values):
+- Severity: Blocker / Major / Minor
+- Expected score impact:
+- Issue type label:
+### 2.
+### 3.
+### 4.
+### 5.
+
+## What's working (max 3 — don't "fix" these away)
+-

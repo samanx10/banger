@@ -1,0 +1,45 @@
+# QA report — round {{N}} — {{project}}
+
+## Gate summary (machine-read by .ui-hooks — keep this exact key)
+hard_gates: {{PASS|FAIL}}
+
+Build/commit: · URL: · Date:
+
+## Hard gates
+| # | Gate | Pass/Fail | Evidence path |
+|---|---|---|---|
+| H1 | No dead/fake controls | | functional.md |
+| H2 | No placeholder content | | grep output |
+| H3 | No fake functionality | | functional.md |
+| H4 | No emoji icons | | |
+| H5 | 0 serious/critical axe; visible focus; no keyboard traps | | axe.json |
+| H6 | AA contrast incl. over images/overlays | | |
+| H7 | No overflow at 320/375 | | |
+| H8 | No console errors | | console.txt |
+| H9 | Empty/loading/error states present | | states/ |
+| H10 | (critic) originality | n/a here | |
+| H11 | All in-scope completeness items exist & work | | completeness section |
+
+## Screenshot index
+| Screen | State | 320 | 375 | 768 | 1280 | 1440 | 1920 |
+|---|---|---|---|---|---|---|---|
+
+## Functional flows
+| Flow | Steps | Expected | Actual | Pass/Fail |
+|---|---|---|---|---|
+
+## Keyboard walk-through
+| Screen | Tab order OK | Focus visible | Esc/Enter/Space | Focus return | Notes |
+|---|---|---|---|---|---|
+
+## Performance
+| Page | LCP | CLS | INP/TBT proxy | Notes |
+|---|---|---|---|---|
+
+## Completeness (from design/completeness-checklist.md, In-scope rows only)
+| Item | Exists | Reachable | Works | Axe clean | Evidence |
+|---|---|---|---|---|---|
+
+## Defects
+| ID | Severity | Screen/state | Repro steps | Expected | Actual | Evidence |
+|---|---|---|---|---|---|---|

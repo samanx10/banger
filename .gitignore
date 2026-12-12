@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.wrangler/
+.env*
+.dev.vars*
+*.tsbuildinfo
+next-env.d.ts
+public/kits/
+public/r/
+public/content/
+.DS_Store

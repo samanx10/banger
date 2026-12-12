@@ -1,0 +1,63 @@
+{
+  "context": {
+    "fileName": "AGENTS.md"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$GEMINI_PROJECT_DIR/.ui-hooks/ui-hooks.mjs\" gemini context",
+            "name": "ui-context",
+            "description": "Load UI learnings and open items",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": "write_file|replace|run_shell_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$GEMINI_PROJECT_DIR/.ui-hooks/ui-hooks.mjs\" gemini secrets",
+            "name": "ui-secrets",
+            "description": "Block writing secrets",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$GEMINI_PROJECT_DIR/.ui-hooks/ui-hooks.mjs\" gemini lint",
+            "name": "ui-lint",
+            "description": "UI slop tripwire",
+            "timeout": 15000
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$GEMINI_PROJECT_DIR/.ui-hooks/ui-hooks.mjs\" gemini gate",
+            "name": "ui-gate",
+            "description": "No evidence, no done",
+            "timeout": 30000
+          }
+        ]
+      }
+    ]
+  }
+}
