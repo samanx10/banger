@@ -46,6 +46,21 @@ try {
     );
   };
   await check();
+  const header = page.locator(".hero header");
+  const expanded = await header.boundingBox();
+  await page.mouse.wheel(0, 210);
+  await page.locator(".hero header.compact").waitFor();
+  await header.evaluate((el) =>
+    Promise.all(el.getAnimations().map((a) => a.finished)),
+  );
+  const compact = await header.boundingBox();
+  assert.ok(
+    compact.width < expanded.width &&
+      compact.height < expanded.height &&
+      compact.y >= 0,
+  );
+  await page.mouse.wheel(0, -210);
+  await page.locator(".hero header.compact").waitFor({ state: "detached" });
   await page.getByLabel("Switch to moonlight").click();
   await page.waitForLoadState("networkidle");
   if (process.env.SHOTS)

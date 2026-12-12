@@ -185,6 +185,13 @@ function Reader({ item }: { item: Entry }) {
   );
 }
 export default function Library({ entries }: { entries: Entry[] }) {
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const sync = () => setCompact(window.scrollY > 48);
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => window.removeEventListener("scroll", sync);
+  }, []);
   const [menu, setMenu] = useState(false);
   const [night, setNight] = useState(false);
   const [tool, setTool] = useState("standard");
@@ -250,6 +257,10 @@ export default function Library({ entries }: { entries: Entry[] }) {
       <main>
         <section className={night ? "hero night" : "hero"}>
           <header
+            className={compact ? "compact" : undefined}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false);
+            }}
             onKeyDown={(e) => {
               if (e.key === "Escape") setMenu(false);
             }}
