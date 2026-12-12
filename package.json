@@ -1,0 +1,11 @@
+{
+  "name": "banger-ui-kit",
+  "version": "1.0.0",
+  "private": true,
+  "bin": {
+    "banger": "banger.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
