@@ -187,7 +187,7 @@ function Reader({ item }: { item: Entry }) {
 export default function Library({ entries }: { entries: Entry[] }) {
   const [compact, setCompact] = useState(false);
   useEffect(() => {
-    const sync = () => setCompact(window.scrollY > 48);
+    const sync = () => setCompact(window.scrollY > 0);
     sync();
     window.addEventListener("scroll", sync, { passive: true });
     return () => window.removeEventListener("scroll", sync);

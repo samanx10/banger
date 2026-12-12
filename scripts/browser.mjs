@@ -48,7 +48,22 @@ try {
   await check();
   const header = page.locator(".hero header");
   const expanded = await header.boundingBox();
-  await page.mouse.wheel(0, 210);
+  const checkBareHeader = async () => {
+    await header.evaluate((el) =>
+      Promise.all(el.getAnimations().map((a) => a.finished)),
+    );
+    assert.deepEqual(
+      await header.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return [style.backgroundColor, style.backdropFilter, style.boxShadow];
+      }),
+      ["rgba(0, 0, 0, 0)", "none", "none"],
+    );
+  };
+  await checkBareHeader();
+  const scroll = (top) =>
+    page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), top);
+  await scroll(1);
   await page.locator(".hero header.compact").waitFor();
   await header.evaluate((el) =>
     Promise.all(el.getAnimations().map((a) => a.finished)),
@@ -59,8 +74,9 @@ try {
       compact.height < expanded.height &&
       compact.y >= 0,
   );
-  await page.mouse.wheel(0, -210);
+  await scroll(0);
   await page.locator(".hero header.compact").waitFor({ state: "detached" });
+  await checkBareHeader();
   await page.getByLabel("Switch to moonlight").click();
   await page.waitForLoadState("networkidle");
   if (process.env.SHOTS)

@@ -882,17 +882,10 @@ dialog h2 {
   z-index: 5;
   left: 50%;
   transform: translateX(-50%);
-  top: 18px;
-  width: min(92%, 1140px);
-  height: 62px;
-  border: 1px solid #ffffffa6;
+  top: 0;
+  width: min(88%, 1220px);
+  height: 86px;
   border-radius: 40px;
-  padding: 0 11px 0 26px;
-  background: #f7fcff57;
-  backdrop-filter: blur(20px) saturate(150%);
-  box-shadow:
-    inset 0 1px #ffffff73,
-    0 4px 22px #1532440b;
 }
 .hero {
   padding-top: 86px;
@@ -905,17 +898,15 @@ html {
   width: min(96%, 918px);
   height: 54px;
   background: #ffffffe0;
-  border-color: #153d2717;
+  padding: 0 11px 0 26px;
+  backdrop-filter: blur(20px) saturate(150%);
+  outline: 1px solid #153d2717;
   box-shadow:
     inset 0 1px #fff,
     0 5px 22px #112e2114;
 }
-.night header {
-  background: #0b123e63;
-  border-color: #ffffff40;
-  box-shadow: 0 6px 28px #080d241a;
-}
 .night header.compact {
+  outline-color: #ffffff40;
   background: #0b123ee8;
 }
 .compact .brand {
@@ -929,6 +920,7 @@ html {
     transition:
       width 0.48s cubic-bezier(0.23, 1, 0.32, 1),
       top 0.4s,
+      padding 0.4s,
       height 0.4s,
       background 0.4s,
       box-shadow 0.4s;
@@ -1065,15 +1057,12 @@ html {
     padding-top: 66px;
   }
   .hero header {
-    top: 10px;
-    height: 54px;
-    padding: 0 6px 0 16px;
-    width: 94%;
+    height: 66px;
   }
   .hero header.compact {
     top: 6px;
     height: 48px;
-    padding-left: 12px;
+    padding: 0 6px 0 12px;
     width: 96%;
   }
   .hero header .brand {
@@ -1156,7 +1145,7 @@ html {
     padding-top: 78px;
   }
   .hero header {
-    top: 12px;
+    height: 72px;
   }
 }
 
