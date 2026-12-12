@@ -191,12 +191,28 @@ for (const mode of [
     const payload = Object.fromEntries(
       Object.entries(pack).map(([name, data]) => [name, data.toString()]),
     );
-    write(
-      "kits/banger.mjs",
-      read("scripts/installer.mjs") +
-        "\ninstall(" +
-        JSON.stringify(payload) +
-        ")\n",
+    const installer =
+      read("scripts/installer.mjs") + "\ninstall(" + JSON.stringify(payload);
+    write("kits/banger.mjs", installer + ")\n");
+    mkdirSync(".cli", { recursive: true });
+    writeFileSync(
+      ".cli/banger.mjs",
+      "#!/usr/bin/env node\n" + installer + ", true)\n",
+      { mode: 0o755 },
+    );
+    writeFileSync(
+      ".cli/package.json",
+      JSON.stringify(
+        {
+          name: "banger-ui-kit",
+          version: "1.0.0",
+          private: true,
+          bin: { banger: "banger.mjs" },
+          engines: { node: ">=22" },
+        },
+        null,
+        2,
+      ) + "\n",
     );
   }
   write("kits/" + mode + ".zip", zipSync(pack));

@@ -1,13 +1,9 @@
 "use client";
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
-export function setupPrompt(
-  url: string,
-  os: string,
-  machine = false,
-  git = false,
-) {
-  return `Set up Banger UI for ${machine ? "my user account on this device" : git ? "this local clone of my GitHub repo" : "this project"} on ${os}. Download ${url} to a temporary file named banger.mjs. Inspect the script before running it. Check Node.js 22+ and existing project instructions. Run node <temporary-file>${machine ? " --global" : ""} from ${machine ? "my home folder" : "the project root"} to preview. Preserve all existing settings and check for conflicts, unexpected changes, or symlinks. If safe, repeat with --apply. Do not enable hooks, install external services, commit, or push. Verify the installed ui-director skill, templates and instruction paths, and tell me if I need to restart or adjust tool permissions. For UI tasks, make design choices based on my product, use the appropriate Banger workflow, and check the result in a browser.`;
+export const installCommand = "npx github:samanx10/ui-lab#cli-v1";
+export function setupPrompt(command = installCommand) {
+  return `Set up Banger for ${command.includes("--global") ? "my account on this device" : "this project"}. Check Node.js 22+ and Git. Run \`${command} --preview\` first. If there are no conflicts or unexpected changes, run \`${command}\`. Preserve existing rules, verify the installation, and tell me when to start a fresh session. Do not commit or push.`;
 }
 export function CopyButton({
   value,

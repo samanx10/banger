@@ -1,32 +1,15 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowLeft, Download } from "lucide-react";
 import { example } from "../workflow";
-import { CopyButton, setupPrompt } from "../setup";
+import { CopyButton, installCommand, setupPrompt } from "../setup";
 
 export default function Auto() {
-  const [scope, set] = useState("Project"),
-    [os, choose] = useState("macOS"),
-    [url, source] = useState("");
-  useEffect(() => {
-    source(location.origin + "/kits/banger.mjs");
-    choose(
-      navigator.userAgent.includes("Windows")
-        ? "Windows"
-        : navigator.userAgent.includes("Linux")
-          ? "Linux"
-          : "macOS",
-    );
-  }, []);
+  const [scope, set] = useState("Project");
   const machine = scope === "This device",
     git = scope === "GitHub repo";
-  const cmd =
-    "node " +
-    (os === "Windows"
-      ? '"$HOME\\Downloads\\banger.mjs"'
-      : '"$HOME/Downloads/banger.mjs"') +
-    (machine ? " --global" : "");
-  const prompt = setupPrompt(url, os, machine, git);
+  const cmd = installCommand + (machine ? " --global" : "");
+  const prompt = setupPrompt(cmd);
   return (
     <main className="auto">
       <header>
@@ -61,41 +44,40 @@ export default function Auto() {
                 ? "Open a local clone first. After installation, review the diff and commit the kit with your project. Pull it on other devices to share the same setup."
                 : "Open your project folder. Instructions and skills stay there for future sessions. Other projects are unchanged."}
           </p>
-          <label>
-            Operating system{" "}
-            <select value={os} onChange={(e) => choose(e.target.value)}>
-              {["macOS", "Windows", "Linux"].map((v) => (
-                <option key={v}>{v}</option>
-              ))}
-            </select>
-          </label>
-          <h2>Tell your agent</h2>
-          <p>Paste this into your coding tool with the target folder open.</p>
-          <blockquote>{prompt}</blockquote>
-          <CopyButton label="Copy setup prompt" value={prompt} />
+          <pre>{cmd}</pre>
+          <CopyButton label="Copy install command" value={cmd} />
+          <p>
+            Run once in your terminal with Node.js 22+ and Git. Confirm the
+            package if prompted. Works on macOS, Windows and Linux.
+          </p>
+          <details>
+            <summary>Preview changes or install offline</summary>
+            <pre>{cmd} --preview</pre>
+            <p>
+              To skip npx, download the standalone installer. Run the following
+              from the folder where you want to install, replacing the filename
+              with the path to your download.
+            </p>
+            <a className="primary" href="/kits/banger.mjs" download>
+              <Download size={16} />
+              Download installer
+            </a>
+            <pre>node banger.mjs{machine ? " --global" : ""} --apply</pre>
+          </details>
         </section>
         <aside>
           <div className="field" />
           <section>
-            <h2>Install it yourself</h2>
+            <h2>Prefer to ask your agent?</h2>
             <p>
-              Use Node.js 22 or newer. Save the installer to Downloads and
-              inspect it first.
+              Paste the setup prompt into your coding tool. Your agent can
+              preview the changes and run the installer for you.
             </p>
-            <a className="primary" href="/kits/banger.mjs" download>
-              <Download />
-              Download installer
-            </a>
-            <p>
-              Open {os === "Windows" ? "PowerShell" : "Terminal"} in{" "}
-              {machine ? "your home directory" : "the project root"}. Preview
-              the changes first.
-            </p>
-            <pre>{cmd}</pre>
-            <CopyButton label="Copy preview" value={cmd} />
-            <p>To create files and append instructions, run</p>
-            <pre>{cmd} --apply</pre>
-            <CopyButton label="Copy install" value={cmd + " --apply"} />
+            <CopyButton label="Copy setup prompt" value={prompt} />
+            <details>
+              <summary>Read the prompt</summary>
+              <blockquote>{prompt}</blockquote>
+            </details>
           </section>
         </aside>
       </div>

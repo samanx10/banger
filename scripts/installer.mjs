@@ -9,12 +9,20 @@ import {
 import { homedir } from "node:os";
 import { resolve, dirname, relative, sep } from "node:path";
 
-function install(files) {
+function install(files, cli = false) {
   const args = process.argv.slice(2);
-  if (args.some((a) => !["--global", "--apply"].includes(a)))
-    throw Error("Use --global for this account and --apply to write changes.");
+  const flags = cli ? ["--global", "--preview"] : ["--global", "--apply"];
+  if (args.includes("--help") || args.some((a) => !flags.includes(a))) {
+    console.log(
+      cli
+        ? "banger [--global] [--preview]\nInstalls in the current project. Use --global for this account or --preview to inspect changes."
+        : "node banger.mjs [--global] [--apply]",
+    );
+    if (!args.includes("--help")) process.exitCode = 1;
+    return;
+  }
   const global = args.includes("--global"),
-    apply = args.includes("--apply");
+    apply = cli ? !args.includes("--preview") : args.includes("--apply");
   const home = realpathSync(homedir()),
     root = global ? home : realpathSync(process.cwd());
   if (!global && (root === home || root === dirname(root)))
@@ -79,14 +87,19 @@ function install(files) {
     changes.push({ path, name, data, old, append });
   }
   console.log(root);
-  for (const change of changes)
-    console.log(change.old === null ? "Add" : "Append", change.name);
+  if (!apply || !cli)
+    for (const change of changes)
+      console.log(change.old === null ? "Add" : "Append", change.name);
   if (process.exitCode) {
     console.error("No files written. Resolve conflicts first.");
     return;
   }
   if (!apply) {
-    console.log("Preview only. Repeat with --apply to install.");
+    console.log(
+      cli
+        ? "Preview only. Remove --preview to install."
+        : "Preview only. Repeat with --apply to install.",
+    );
     return;
   }
   for (const { path, data, old } of changes) {
@@ -96,7 +109,8 @@ function install(files) {
       throw Error("Verification failed: " + path);
   }
   console.log(
-    "Verified " +
+    (cli ? "Banger installed. " : "") +
+      "Verified " +
       changes.length +
       " changes. Start a new session and describe the UI you want to build.",
   );

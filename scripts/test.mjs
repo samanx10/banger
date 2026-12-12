@@ -77,3 +77,19 @@ for (const global of [true, false]) {
   }
 }
 console.log("Kit and installer checks passed");
+const cli = resolve(".cli/banger.mjs");
+const project = mkdtempSync(join(tmpdir(), "banger-cli-"));
+try {
+  const run = (...args) =>
+    execFileSync(process.execPath, [cli, ...args], {
+      cwd: project,
+      encoding: "utf8",
+    });
+  assert.match(run("--preview"), /Preview only/);
+  assert.equal(readdirSync(project).length, 0);
+  assert.match(run(), /Banger installed/);
+  assert.ok(existsSync(join(project, "AGENTS.md")));
+  assert.match(run(), /Verified 0 changes/);
+} finally {
+  rmSync(project, { recursive: true, force: true });
+}

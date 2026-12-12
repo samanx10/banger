@@ -4,17 +4,16 @@ WEBVTT
 You don’t need to know design. Install Banger once,
 and your coding agent handles those decisions.
 
-00:00:06.300 --> 00:00:10.594
-Open Auto mode. Choose Project,
-and check your operating system.
+00:00:06.300 --> 00:00:10.231
+Open a terminal in your project.
+Copy the install command.
 
-00:00:10.900 --> 00:00:15.727
-Copy the setup prompt, then paste it
-into your agent with the project open.
+00:00:10.900 --> 00:00:13.935
+Run it once. If prompted, confirm the package.
 
-00:00:16.000 --> 00:00:20.632
-It checks the installer, previews the
-changes, and applies them if safe.
+00:00:16.000 --> 00:00:19.782
+Banger adds the skills and
+verifies the files. That’s it.
 
 00:00:21.000 --> 00:00:25.166
 Start a new session. Build a landing

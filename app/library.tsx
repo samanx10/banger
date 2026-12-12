@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import Markdown from "react-markdown";
 import gfm from "remark-gfm";
-import { CopyButton, setupPrompt } from "./setup";
+import { CopyButton, installCommand, setupPrompt } from "./setup";
 import Workflow, { example } from "./workflow";
 
 const sections = {
@@ -334,13 +334,11 @@ export default function Library({ entries }: { entries: Entry[] }) {
               </a>
               <CopyButton
                 label="Copy agent prompt"
-                value={() =>
-                  setupPrompt(
-                    location.origin + "/kits/banger.mjs",
-                    "the current operating system",
-                  )
-                }
+                value={() => setupPrompt()}
               />
+            </div>
+            <div className="command">
+              <CopyButton label={installCommand} value={installCommand} />
             </div>
           </div>
           <a className="read" href="#walkthrough">

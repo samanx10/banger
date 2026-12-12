@@ -2,6 +2,16 @@
 
 Install Banger once and describe what you want to build in plain language. Your coding agent reads the project instructions and uses the kit to design, build and review the UI. The website packages skills, prompts, reference cards and guides directly from this repository.
 
+## Install once
+
+Run this in your project folder with Node.js 22+ and Git.
+
+```sh
+npx github:samanx10/ui-lab#cli-v1
+```
+
+Confirm the package if prompted. Start a new agent session and describe the UI you want. Add `--preview` to inspect changes first or `--global` for your user account. The installer stops on file conflicts. Review and commit project installs to share them via Git.
+
 ## Use the library
 
 - Open **Auto mode** to set up a project, a cloned GitHub repository or a user account. Copy the agent prompt or download the self-contained Node installer. Review its preview before using `--apply`. A project install travels with Git once you review and commit the files. Device installs need repeating on each computer.
