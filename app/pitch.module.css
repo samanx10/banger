@@ -1,0 +1,255 @@
+.stack {
+  --sheet: #fffaf0;
+  --back: #f5ecd9;
+  --line: #815e2310;
+  --pen: #123b2c;
+  --hand: "Caveat Variable", cursive;
+  width: min(78%, clamp(680px, 56vw, 910px));
+  margin: clamp(42px, 6svh, 86px) auto 125px;
+  isolation: isolate;
+  position: relative;
+  color: var(--pen);
+  text-align: center;
+}
+:global(.night) .stack {
+  --sheet: #17213f;
+  --back: #303856;
+  --line: #ffffff0b;
+  --pen: #fff4da;
+}
+.stack:before,
+.paper {
+  border-radius: clamp(20px, 2vw, 36px);
+  box-shadow:
+    0 1px 3px #573e2833,
+    0 12px 32px #2226121a;
+}
+.stack:before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: var(--back);
+  transform: rotate(-3.6deg);
+  z-index: -1;
+}
+.paper {
+  position: relative;
+  padding: clamp(32px, 4.8svh, 58px) 22px 26px;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) center / 22px 22px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) center / 22px 22px,
+    var(--sheet);
+}
+.hand {
+  font: 600 clamp(21px, 1.75vw, 29px)/1 var(--hand);
+  transform: rotate(-1.5deg);
+  margin-bottom: clamp(20px, 3.3svh, 35px);
+}
+.hand:before,
+.hand:after {
+  content: "✧";
+  margin-inline: 12px;
+  color: #5ca46b;
+}
+.hand:before {
+  display: inline-block;
+  transform: translateY(-4px) rotate(-18deg);
+}
+.paper h1 {
+  font-size: clamp(70px, 6.1vw, 98px);
+  font-weight: 595;
+  line-height: 0.99;
+}
+.paper h1 em {
+  font-size: 0.82em;
+  font-weight: 460;
+}
+.paper p {
+  font-size: clamp(16px, 1.18vw, 19px);
+  line-height: 1.45;
+  margin: 16px auto 24px;
+  text-wrap: balance;
+}
+.command button {
+  width: min(100%, 29rem);
+  border: 2px solid var(--pen);
+  border-radius: 40px;
+  padding: 5px 6px 5px 21px;
+  margin: auto;
+  gap: 0;
+  background: var(--sheet);
+  color: var(--sheet);
+  transition: box-shadow 0.18s;
+}
+.command button:hover {
+  background: var(--sheet);
+  box-shadow: 0 3px 0 var(--pen);
+}
+.command code {
+  margin-right: auto;
+  color: var(--pen);
+  font: 500 clamp(12px, 1.1vw, 16px) monospace;
+  letter-spacing: -0.04em;
+}
+.command svg,
+.command span {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  background: var(--pen);
+}
+.command svg {
+  box-sizing: content-box;
+  height: 16px;
+  padding: 11px 8px 11px 16px;
+  border-radius: 24px 0 0 24px;
+}
+.command span {
+  padding-right: 16px;
+  border-radius: 0 24px 24px 0;
+}
+.agent button,
+.agent button:hover {
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin: 9px auto 0;
+  padding: 10px;
+}
+.agent svg {
+  display: none;
+}
+.note,
+.daisy,
+.pencil {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(1px 4px 3px #32250d38);
+}
+.note {
+  background: linear-gradient(132deg, #fff294, #ffda36);
+  color: #213923;
+  font: 700 clamp(24px, 2vw, 34px)/0.89 var(--hand);
+  width: 4em;
+  padding: 0.4em 0 0.87em;
+  top: -0.66em;
+  left: -1.04em;
+  transform: rotate(-14deg);
+  border-radius: 3px 3px 0.73em 3px;
+}
+.note:before {
+  content: "";
+  position: absolute;
+  width: 61%;
+  height: 5px;
+  border-top: 2px solid;
+  bottom: 0.43em;
+  left: 18%;
+  border-radius: 50%;
+  transform: rotate(-4deg);
+}
+.note:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0.73em;
+  height: 0.73em;
+  background: linear-gradient(135deg, #fff397, #e7b311 50%, transparent 51%);
+  border-radius: 6px 0 0.73em;
+}
+.daisy {
+  width: 12%;
+  top: -3%;
+  right: -2%;
+  transform: rotate(11deg);
+}
+.pencil {
+  width: 5.6%;
+  bottom: -2%;
+  right: 0;
+  transform: rotate(31deg);
+}
+@media (max-width: 850px) {
+  .stack {
+    width: 84%;
+  }
+  .paper h1 {
+    font-size: 8.5vw;
+  }
+  .note {
+    font-size: 2.9vw;
+  }
+  .pencil {
+    right: -2%;
+  }
+}
+@media (max-width: 650px) {
+  .stack {
+    width: 89%;
+    margin: 53px auto 145px;
+  }
+  .paper {
+    padding: 34px 12px 15px;
+  }
+  .hand {
+    font-size: clamp(17px, 5vw, 23px);
+    margin-bottom: 19px;
+  }
+  .hand:before,
+  .hand:after {
+    margin-inline: 4px;
+  }
+  .paper h1 {
+    font-size: clamp(40px, 12vw, 62px);
+    line-height: 1.02;
+  }
+  .paper h1 em {
+    display: inline-block;
+    font-size: 0.94em;
+    max-width: 7.4em;
+    text-wrap: balance;
+  }
+  .paper p {
+    font-size: 14px;
+    max-width: 30ch;
+    margin: 13px auto 20px;
+  }
+  .note {
+    font-size: 17px;
+    left: -0.25em;
+    top: -2em;
+  }
+  .daisy {
+    width: 64px;
+    right: -0.4em;
+    top: -1.8em;
+  }
+  .pencil {
+    width: 20px;
+    bottom: -8%;
+    right: 7%;
+    transform: rotate(53deg);
+  }
+  .command button {
+    padding: 4px 4px 4px 9px;
+  }
+  .command code {
+    font-size: clamp(10px, 3.18vw, 14px);
+  }
+  .command svg {
+    padding: 10px;
+    border-radius: 50%;
+  }
+  .command span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+  }
+  .agent button {
+    font-size: 13px;
+  }
+}

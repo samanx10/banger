@@ -14,7 +14,8 @@ import {
   Play,
 } from "lucide-react";
 import dynamic from "next/dynamic";
-import { CopyButton, installCommand, setupPrompt } from "./setup";
+import Pitch from "./pitch";
+import { CopyButton } from "./setup";
 import type { Entry } from "./catalog";
 import Workflow, { example } from "./workflow";
 
@@ -307,29 +308,7 @@ export default function Library({
               </button>
             </div>
           </header>
-          <div className="pitch">
-            <h1>
-              Install once.
-              <br />
-              <em>Stop worrying about UI.</em>
-            </h1>
-            <p>
-              Tell your coding agent what to build. It uses Banger’s design
-              skills to choose the layout, type and spacing for you.
-            </p>
-            <div className="cta">
-              <a className="primary" href="/auto/">
-                Install Banger <ArrowUpRight size={17} />
-              </a>
-              <CopyButton
-                label="Copy agent prompt"
-                value={() => setupPrompt()}
-              />
-            </div>
-            <div className="command">
-              <CopyButton label={installCommand} value={installCommand} />
-            </div>
-          </div>
+          <Pitch />
           <a className="read" href="#walkthrough">
             <Play size={15} /> Watch setup · 45s
           </a>

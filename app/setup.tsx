@@ -8,7 +8,9 @@ export function setupPrompt(command = installCommand) {
 export function CopyButton({
   value,
   label,
+  children,
 }: {
+  children?: React.ReactNode;
   value: string | (() => string);
   label: string;
 }) {
@@ -28,6 +30,7 @@ export function CopyButton({
         setTimeout(() => set(""), 2000);
       }}
     >
+      {children}
       {status === "Copied" ? <Check size={18} /> : <Copy size={18} />}
       <span aria-live="polite">{status || label}</span>
     </button>
