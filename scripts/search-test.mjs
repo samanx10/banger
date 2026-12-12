@@ -1,0 +1,70 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+
+const read = (path) => readFileSync("out" + path, "utf8");
+const resources = readdirSync("out/library", { withFileTypes: true })
+  .filter((item) => item.isDirectory())
+  .map((item) => "/library/" + item.name + "/");
+const paths = ["/", "/auto/", "/library/", ...resources];
+const index = read("/library/index.html");
+const home = read("/index.html");
+const origin = home.match(
+  /<link rel="canonical" href="(https?:\/\/[^/]+)\/"\/>/,
+)?.[1];
+const titles = new Set(),
+  descriptions = new Set();
+assert.equal(resources.length, JSON.parse(read("/content/index.json")).length);
+for (const path of paths) {
+  const html = read(path + "index.html");
+  const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+  const description = html.match(
+    /<meta name="description" content="([^"]+)"/,
+  )?.[1];
+  assert.ok(title && !titles.has(title), path);
+  assert.ok(description && !descriptions.has(description), path);
+  titles.add(title);
+  descriptions.add(description);
+  assert.equal(html.match(/<h1\b/g)?.length, 1, path);
+  assert.doesNotMatch(html, /name="robots" content="noindex/);
+  if (origin) {
+    assert.ok(
+      html.includes('rel="canonical" href="' + origin + path + '"'),
+      path,
+    );
+    assert.ok(
+      html.includes(
+        'property="og:image" content="' + origin + '/banger-social.jpg"',
+      ),
+      path,
+    );
+  }
+  const schema = Array.from(
+    html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+    (m) => JSON.parse(m[1]),
+  );
+  if (resources.includes(path)) {
+    assert.ok(index.includes('href="' + path + '"'), path);
+    assert.match(html, /<article>[\s\S]{200,}<\/article>/);
+    assert.equal(schema[0]["@type"], "TechArticle");
+  }
+  if (path === "/" && origin)
+    assert.ok(
+      schema.some((item) => item["@type"] === "VideoObject" && item.transcript),
+    );
+}
+const urls = Array.from(
+  read("/sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g),
+  (m) => m[1],
+);
+if (origin) {
+  assert.deepEqual(urls.sort(), paths.map((path) => origin + path).sort());
+  assert.ok(
+    read("/robots.txt").includes("Sitemap: " + origin + "/sitemap.xml"),
+  );
+} else {
+  assert.equal(urls.length, 0);
+  console.warn(
+    "SITE_URL missing at build time. Configure the canonical domain before submitting a sitemap.",
+  );
+}
+console.log("Checked", paths.length, "exported pages.");

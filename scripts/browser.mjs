@@ -102,7 +102,9 @@ try {
   await guide.scrollIntoViewIfNeeded();
   assert.equal(await guide.evaluate((video) => video.controls), true);
   assert.equal(
-    await page.getByText("Open Auto mode").getAttribute("href"),
+    await page
+      .getByRole("link", { name: "Open Auto mode" })
+      .getAttribute("href"),
     "/auto/",
   );
   await page.getByText("Manual setup", { exact: true }).click();
@@ -116,7 +118,7 @@ try {
   );
   await page.keyboard.press("Escape");
   await page.getByRole("searchbox").fill("taste engine");
-  await page.locator('a[href="#taste-engine"]').click();
+  await page.locator('a[href="/library/taste-engine/"]').click();
   await page.getByText("Copy skill").click();
   assert.match(
     await page.evaluate(() => navigator.clipboard.readText()),
@@ -149,7 +151,7 @@ try {
     await page.evaluate(() => navigator.clipboard.readText()),
     "Build a landing page for my writing retreat.",
   );
-  await page.getByText("Open Auto mode").click();
+  await page.getByRole("link", { name: "Open Auto mode" }).click();
   await page.getByText("Copy setup prompt").waitFor();
   await check();
   await page.getByText("This device").click();

@@ -26,6 +26,12 @@ Use Node 24 and pnpm 12. Run `pnpm install --frozen-lockfile`, then `pnpm dev`. 
 
 Connect this repository to Workers Builds, select main and use the repository root. Use `pnpm build` as the build command and `pnpm exec wrangler deploy` as the deploy command. Use the Worker name `ui-lab` and set NODE_VERSION to 24 and PNPM_VERSION to 12.16.1. The static export lives in `out/`. No application secrets or database are required. Verify packaging locally with `pnpm exec wrangler deploy --dry-run`.
 
+## Search and link previews
+
+Set `SITE_URL` in the Cloudflare **build** variables to the public HTTPS origin that should appear in search results. Rebuild when changing domains. Redirect alternate hosts to that origin, preserving the path and query. Local builds without this variable omit canonical links, absolute social images and sitemap entries.
+
+Run `SITE_URL=https://banger.example pnpm build && pnpm test` to exercise the metadata locally. Never deploy that example origin. The tests inspect exported HTML, resource links, structured data and sitemap coverage. After deployment check `/robots.txt`, `/sitemap.xml` and `/library/ui-director/` on the public domain.
+
 ## Original kit notes
 
 # UI Excellence System

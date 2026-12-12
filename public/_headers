@@ -1,0 +1,4 @@
+/content/*
+  X-Robots-Tag: noindex
+/kits/*
+  X-Robots-Tag: noindex

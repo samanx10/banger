@@ -13,11 +13,12 @@ import {
   Sun,
   Play,
 } from "lucide-react";
-import Markdown from "react-markdown";
-import gfm from "remark-gfm";
+import dynamic from "next/dynamic";
 import { CopyButton, installCommand, setupPrompt } from "./setup";
+import type { Entry } from "./catalog";
 import Workflow, { example } from "./workflow";
 
+const Article = dynamic(() => import("./markdown"));
 const sections = {
   Skills: [
     "UI skills",
@@ -37,7 +38,7 @@ const sections = {
   ],
 };
 type Group = keyof typeof sections;
-type Entry = { id: string; title: string; description: string; group: Group };
+
 const repo = "https://github.com/samanx10/ui-lab";
 const groups = Object.keys(sections) as Group[];
 const start = "quick-start";
@@ -150,38 +151,26 @@ function Reader({ item }: { item: Entry }) {
               value={source}
               label={skill ? "Copy skill" : "Copy Markdown"}
             />
+            <a href={"/library/" + item.slug + "/"}>Full page</a>
             <a download={skill ? "SKILL.md" : item.id + ".md"} href={url}>
               <Download size={18} /> Download
             </a>
           </div>
-          <article>
-            <Markdown
-              remarkPlugins={[gfm]}
-              components={{
-                a: ({ href, children }) => (
-                  <a
-                    href={
-                      href?.startsWith("http")
-                        ? href
-                        : repo + "/blob/main/docs/" + href
-                    }
-                  >
-                    {children}
-                  </a>
-                ),
-              }}
-            >
-              {source
-                .replace(/^---\n[\s\S]*?\n---\n/, "")
-                .replace(/^# .*\n/, "")}
-            </Markdown>
-          </article>
+          <Article source={source} />
         </>
       )}
     </>
   );
 }
-export default function Library({ entries }: { entries: Entry[] }) {
+export default function Library({
+  entries,
+  children,
+  transcript,
+}: {
+  entries: Entry[];
+  children: React.ReactNode;
+  transcript: string;
+}) {
   const [compact, setCompact] = useState(false);
   useEffect(() => {
     const sync = () => setCompact(window.scrollY > 0);
@@ -368,6 +357,10 @@ export default function Library({ entries }: { entries: Entry[] }) {
             />
             <a href="/setup.mp4">Download the walkthrough</a>
           </video>
+          <details className="transcript">
+            <summary>Read the walkthrough transcript</summary>
+            <p>{transcript}</p>
+          </details>
           <div className="cta">
             <a className="primary" href="/auto/">
               Open Auto mode <ArrowUpRight size={17} />
@@ -394,7 +387,8 @@ export default function Library({ entries }: { entries: Entry[] }) {
           <div className="intro">
             <h2>Inside the system</h2>
             <p>
-              Your agent picks the skills. Explore them here if you’re curious.
+              Your agent picks the skills.{" "}
+              <a href="/library/">Browse the full library ↗</a>
             </p>
             <div className="actions">
               <a href="#quick-start" onClick={() => setTool("standard")}>
@@ -455,7 +449,23 @@ export default function Library({ entries }: { entries: Entry[] }) {
           )}
           <div className={"grid " + (list ? "list" : "")}>
             {visible.map((entry, i) => (
-              <a className="card" key={entry.id} href={"#" + entry.id}>
+              <a
+                className="card"
+                key={entry.id}
+                href={"/library/" + entry.slug + "/"}
+                onClick={(event) => {
+                  if (
+                    event.button !== 0 ||
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.altKey ||
+                    event.shiftKey
+                  )
+                    return;
+                  event.preventDefault();
+                  location.hash = entry.id;
+                }}
+              >
                 <span className="index">{String(i + 1).padStart(2, "0")}</span>
                 <span className="info">
                   <strong>
@@ -471,6 +481,7 @@ export default function Library({ entries }: { entries: Entry[] }) {
             ))}
           </div>
         </section>
+        {children}
       </main>
       <footer>
         <a className="brand" href="/">

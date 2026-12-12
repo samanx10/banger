@@ -1040,3 +1040,88 @@ html {
 .auto summary {
   cursor: pointer;
 }
+.reader {
+  max-width: 1080px;
+}
+.reader .sheet {
+  max-width: 830px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.reader h1 {
+  margin: 40px 0 18px;
+  font-size: clamp(38px, 5vw, 68px);
+  text-wrap: balance;
+}
+.reader h2 {
+  margin: 44px 0 18px;
+}
+.reader article {
+  border-block: 1px solid var(--rule);
+  margin: 32px 0;
+  padding: 6px 0 28px;
+}
+.reader pre {
+  overflow: auto;
+}
+.reader :is(nav, p) a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reader .note {
+  background: #eff3ec;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+.reader .grid {
+  margin-bottom: 42px;
+}
+.reader footer {
+  margin-top: 44px;
+}
+.answers,
+.transcript {
+  max-width: 760px;
+  text-align: left;
+  margin: 0 auto 28px;
+}
+.answers {
+  width: var(--width);
+  padding-bottom: 56px;
+}
+.answers h2 {
+  font-size: clamp(32px, 4vw, 46px);
+  margin-bottom: 28px;
+}
+.answers details {
+  border-top: 1px solid var(--rule);
+}
+.answers summary,
+.transcript summary {
+  font-weight: 550;
+  cursor: pointer;
+  padding: 16px 0;
+}
+.answers p,
+.transcript p {
+  line-height: 1.7;
+  color: #42534b;
+  margin-bottom: 18px;
+}
+.transcript summary {
+  text-align: center;
+  padding: 0;
+  font-size: 14px;
+}
+.transcript p {
+  margin-top: 12px;
+}
+.reader nav {
+  gap: 10px;
+}
+#system .intro p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
