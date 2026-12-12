@@ -985,45 +985,37 @@ html {
 .night .read:hover {
   background: #333457;
 }
-.story {
-  width: min(88%, 675px);
+#walkthrough {
+  scroll-margin-top: -84px;
+  width: min(90%, 900px);
   margin: 0 auto;
-  padding: 76px 0 36px;
-  color: #20312d;
+  text-align: center;
+  padding: 96px 0 48px;
 }
-.dateline {
-  display: flex;
+#walkthrough video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  background: #102f26;
+  margin: 28px auto;
+  box-shadow: 0 16px 40px #153d2717;
+}
+#walkthrough .cta {
+  margin: 0;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+#walkthrough .cta a + a {
+  box-shadow: none;
+  padding: 0;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  padding-bottom: 15px;
-  border-bottom: 1px solid #c4cfc6;
-  font:
-    13px ui-monospace,
-    monospace;
-  color: #486458;
-  margin-bottom: 40px;
+  gap: 6px;
+  font-size: 14px;
 }
-.story h2 {
-  font-size: clamp(36px, 4vw, 52px);
-  line-height: 1.07;
-  text-wrap: balance;
-  margin-bottom: 24px;
-}
-.story p {
-  font-size: clamp(16px, 1.32vw, 19px);
-  color: #38423e;
-  line-height: 1.72;
-  letter-spacing: -0.012em;
-}
-.story p + p {
-  margin-top: 18px;
-}
-.story a {
+#walkthrough .cta a + a:hover {
   text-decoration: underline;
-  text-underline-offset: 3px;
-}
-#process {
-  padding-bottom: 0;
 }
 .agents {
   width: min(88%, 675px);
@@ -1072,12 +1064,6 @@ html {
     bottom: 16px;
     left: 16px;
     font-size: 11px;
-  }
-  .story {
-    padding: 50px 0 16px;
-  }
-  .dateline {
-    margin-bottom: 28px;
   }
   .agents {
     margin-top: 16px;

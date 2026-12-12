@@ -97,8 +97,17 @@ try {
       .locator("#process")
       .screenshot({ path: process.env.SHOTS + "process.png" });
   await page.setViewportSize({ width: 1487, height: 1058 });
-  await page.getByText("Read the announcement").click();
-  await page.getByText("Introducing Banger").waitFor();
+  await page.getByText("Watch setup · 45s").click();
+  const guide = page.locator("#walkthrough video");
+  await guide.scrollIntoViewIfNeeded();
+  assert.equal(await guide.evaluate((video) => video.controls), true);
+  assert.equal(
+    await page.getByText("Open Auto mode").getAttribute("href"),
+    "/auto/",
+  );
+  await page.getByText("Manual setup", { exact: true }).click();
+  await page.getByLabel("Kit", { exact: true }).waitFor();
+  await page.keyboard.press("Escape");
   await page.getByText("Quick start").click();
   await page.getByLabel("Kit", { exact: true }).selectOption("codex");
   assert.equal(

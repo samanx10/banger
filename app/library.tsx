@@ -11,7 +11,7 @@ import {
   Menu,
   Moon,
   Sun,
-  ArrowDown,
+  Play,
 } from "lucide-react";
 import Markdown from "react-markdown";
 import gfm from "remark-gfm";
@@ -273,7 +273,7 @@ export default function Library({ entries }: { entries: Entry[] }) {
               className={menu ? "open" : ""}
               onClick={() => setMenu(false)}
             >
-              <a href="#announcement">Announcement</a>
+              <a href="#walkthrough">Setup guide</a>
               <a href="#process">How it works</a>
               <a href="#system">System</a>
               <a
@@ -346,55 +346,43 @@ export default function Library({ entries }: { entries: Entry[] }) {
               />
             </div>
           </div>
-          <a className="read" href="#announcement">
-            <ArrowDown size={15} /> Read the announcement
+          <a className="read" href="#walkthrough">
+            <Play size={15} /> Watch setup · 45s
           </a>
         </section>
-        <article id="announcement" className="story">
-          <div className="dateline">
-            <span>Introducing Banger</span>
-            <time dateTime="2026-12-12">12 Dec 2026</time>
+        <section id="walkthrough" aria-labelledby="guide-heading">
+          <h2 id="guide-heading">
+            Set up Banger in <em>45 seconds.</em>
+          </h2>
+          <video
+            aria-label="Banger installation walkthrough"
+            controls
+            playsInline
+            preload="none"
+            width="1280"
+            height="720"
+            poster="/setup.jpg"
+            src="/setup.mp4"
+          >
+            <track
+              kind="captions"
+              src="/setup.vtt"
+              srcLang="en"
+              label="English"
+              default
+            />
+            <a href="/setup.mp4">Download the walkthrough</a>
+          </video>
+          <div className="cta">
+            <a className="primary" href="/auto/">
+              Open Auto mode <ArrowUpRight size={17} />
+            </a>
+            <a href="#quick-start" onClick={() => setTool("standard")}>
+              Manual setup <ArrowRight size={16} />
+            </a>
           </div>
-          <h2>“Make it look better” is a hard way to build software.</h2>
-          <p>
-            You ask for an invoice screen. You get a dashboard with four charts,
-            a welcome message and a row of totals. On your phone you still have
-            to scroll to find out who owes you money.
-          </p>
-          <p>
-            Today we’re releasing <strong>Banger</strong>, a set of design
-            skills your coding agent can use across sessions. You describe the
-            job. The agent figures out what belongs on the screen, builds it
-            using your project’s conventions, then checks the result in a
-            browser.
-          </p>
-          <p>
-            Take that invoice. A freelancer checking a payment between calls
-            needs a name, a balance and a way to mark it paid. Everything else
-            can wait. Try it below.
-          </p>
-        </article>
+        </section>
         <Workflow />
-        <div className="story">
-          <h2>Take it to your next project.</h2>
-          <p>
-            The kit has ten skills and five roles. The director turns your
-            request into a brief, the designer sets the visual rules and the
-            builder writes the interface. A reviewer checks the design while a
-            QA pass tests the actual interactions.
-          </p>
-          <p>
-            Open <a href="/auto/">Auto mode</a> to install Banger in a project
-            or on your device. If you work across machines, commit the project
-            setup with your code. Your next session starts with the same
-            instructions.
-          </p>
-          <p>
-            Prefer to set it up by hand? Pick your tool for a downloadable kit.
-            Other coding agents can read the Markdown files directly. Browser
-            checks require browser access.
-          </p>
-        </div>
         <div className="agents" aria-label="Included adapters">
           {["Claude Code", "Codex", "Gemini CLI", "Grok Build"].map((name) => (
             <a
