@@ -77,11 +77,11 @@ AI personas are **not real users** — they catch obvious confusion cheaply; the
 
 ## 4. Owner taste interview (no design vocabulary needed)
 
-A 10-minute, once-only interview so the system knows *your* taste without you learning design words:
+This optional interview takes about ten minutes. Run it only when requested. Without a profile, the agent uses the product brief and project conventions.
 - **10 A/B picks** from the taste library ("Which feels more like something you'd trust with your money?"). Each pair is chosen to isolate one dimension: density, colour energy, type personality, corner roundness, motion amount, photo vs. illustration, dark vs. light, playful vs. serious, minimal vs. rich, editorial vs. tool.
 - **5 quick questions** in plain English ("Name 3 apps you enjoy using. What do you like about them?", "What would make you feel a product is cheap?").
 - Output: `design-intel/owner-taste.md` — a **soft input** for creative direction. The brief and users still win over your personal taste when they conflict (you may not be the target user), and the director must say so in the direction doc.
-- Re-run yearly or when you feel the output "isn't you".
+- You can request a new interview if your preferences change.
 
 ---
 

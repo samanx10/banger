@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Download } from "lucide-react";
+import { example } from "../workflow";
 import { CopyButton, setupPrompt } from "../setup";
 
 export default function Auto() {
@@ -39,8 +40,8 @@ export default function Auto() {
       <div className="intro">
         <h1>Auto mode</h1>
         <p>
-          Describe what you want to build. Let your coding agent choose the
-          layout, typography and interaction details.
+          Install once, then ask for UI in your own words. Your coding agent
+          uses Banger’s skills to make the design decisions.
         </p>
       </div>
       <div className="setup">
@@ -99,18 +100,22 @@ export default function Auto() {
         </aside>
       </div>
       <section>
-        <h2>Check your setup</h2>
+        <h2>Start building</h2>
         <p>
-          Start a new session and ask “Where is the ui-director skill? Use it to
-          plan a mobile invoice screen.” If your tool doesn’t discover skills,
-          point it to{" "}
-          <code>
-            {machine ? "~/.banger/" : ""}.agents/skills/ui-director/SKILL.md
-          </code>
-          . The installer includes the library’s skills, role files, guides,
-          templates and references. Browser tools, MCP servers, hooks and
-          account sync are separate. Tool support varies.
+          Open a fresh session in your project. Try this request or write your
+          own.
         </p>
+        <blockquote>{example}</blockquote>
+        <CopyButton label="Copy request" value={example} />
+        <details>
+          <summary>What if my agent skips Banger?</summary>
+          <p>
+            Automatic use depends on your tool loading project instructions. Ask
+            it to read{" "}
+            <code>{machine ? "~/.banger/" : ".banger/"}AGENTS.md</code> and
+            follow the linked skills. Browser checks require browser access.
+          </p>
+        </details>
       </section>
     </main>
   );

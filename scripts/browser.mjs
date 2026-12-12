@@ -89,7 +89,7 @@ try {
     .getByRole("link", { name: /Master Intelligence Report/ })
     .waitFor();
   await page
-    .getByText("How it works", { exact: true })
+    .getByRole("heading", { name: /Same request/ })
     .last()
     .scrollIntoViewIfNeeded();
   if (process.env.SHOTS)
@@ -134,14 +134,16 @@ try {
     "claude",
   );
   await page.keyboard.press("Escape");
-  await page.getByText("Build the UI").click();
-  await page.getByText("Mark paid").click();
-  await page.getByText("Payments", { exact: true }).click();
-  await page.getByText("Payment received", { exact: false }).waitFor();
-  await page.getByText("Check the result").click();
-  await page.getByText("Undo payment").click();
-  await page.getByText("Mark paid").waitFor();
-  await page.getByText("Auto mode").click();
+  await page.getByText("Without Banger", { exact: true }).click();
+  await page.locator(".basic").waitFor();
+  await page.getByText("With Banger", { exact: true }).click();
+  await page.locator(".retreat").waitFor();
+  await page.getByText("Copy request").click();
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    "Build a landing page for my writing retreat.",
+  );
+  await page.getByText("Open Auto mode").click();
   await page.getByText("Copy setup prompt").waitFor();
   await check();
   await page.getByText("This device").click();

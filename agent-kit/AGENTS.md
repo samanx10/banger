@@ -17,7 +17,7 @@ If your tool can't spawn subagents, play each role in turn — but the critic an
 **Cross-model critique is preferred:** when more than one tool is available, run `design-critic` on a different model family from the one that built the UI.
 
 ## Skills (canonical in `.agents/skills/`; mirrored to `.claude/skills/` for Claude Code & Grok Build)
-`ui-director` (workflow) · `taste-engine` (references) · `design-system-builder` · `product-completeness` (supporting surfaces, legal, share, feedback, 404, domain packs) · `ux-writing` · `visual-qa-loop` · `usability-test` (mystery users) · `ruthless-critic` · `ui-retro` · `owner-taste` (once-off owner interview) · plus `impeccable`, `web-design-guidelines`, `playwright-cli`.
+`ui-director` (workflow) · `taste-engine` (references) · `design-system-builder` · `product-completeness` (supporting surfaces, legal, share, feedback, 404, domain packs) · `ux-writing` · `visual-qa-loop` · `usability-test` (mystery users) · `ruthless-critic` · `ui-retro` · `owner-taste` (optional owner interview) · plus `impeccable`, `web-design-guidelines`, `playwright-cli`.
 
 ## Definition of done (hard rule)
 Never say a UI is done, finished, ready, polished or complete unless ALL are true:

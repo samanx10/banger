@@ -1,6 +1,6 @@
 ---
 name: owner-taste
-description: Runs a once-off, plain-English taste interview with the non-designer owner (10 A/B picks from the taste library + 5 simple questions) and saves an owner taste profile used as a soft input to creative direction. Use when design-intel/owner-taste.md is missing, older than a year, or the owner says results don't feel like them.
+description: Runs a once-off, plain-English taste interview with the non-designer owner (10 A/B picks from the taste library + 5 simple questions) and saves an owner taste profile used as a soft input to creative direction. Use only when the owner explicitly requests a preference interview. A missing profile never blocks UI work.
 ---
 
 # Owner Taste Interview

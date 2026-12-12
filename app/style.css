@@ -44,8 +44,7 @@ p {
 h1,
 h2,
 .brand,
-.agents,
-.topline strong {
+.agents {
   font-family: var(--serif);
   line-height: 1.02;
   letter-spacing: -0.045em;
@@ -195,242 +194,147 @@ header .primary {
 }
 #process {
   display: grid;
-  grid-template-columns: 30% 1fr;
-  gap: 2%;
-  padding: 40px 0 60px;
-}
-.steps {
-  padding: 30px 15px 0 0;
-}
-.steps h2 {
-  margin-bottom: 26px;
-}
-.steps button {
-  position: relative;
-  display: grid;
-  grid-template-columns: 2.5em auto;
-  text-align: left;
-  width: 100%;
-  padding: 13px 0 13px 22px;
-  font-size: clamp(16px, 1.36vw, 20px);
-  color: #565b59;
+  grid-template-columns: 32% 1fr;
   align-items: center;
+  gap: 6%;
+  padding: 48px 0 74px;
 }
-.steps span {
-  font-size: 0.8em;
-  font-variant-numeric: tabular-nums;
+.explain blockquote {
+  font: italic 26px/1.25 var(--serif);
+  margin: 28px 0 12px;
 }
-.steps [aria-pressed="true"] {
-  font-weight: 660;
-  color: var(--ink);
-}
-.steps [aria-pressed="true"]:before {
-  content: "";
-  position: absolute;
-  background: var(--ink);
-  left: 0;
-  top: 11px;
-  height: 1.8em;
-  border-radius: 3px;
-  width: 3px;
-}
-.steps small {
-  grid-column: 2;
+.explain .copy {
   font-size: 14px;
-  font-weight: 400;
-  color: #545d57;
-  line-height: 1.55;
-  margin-top: 6px;
-  max-width: 30ch;
 }
-.stage {
-  display: grid;
-  place-items: center;
-  background: #dce8d4;
-  border-radius: 16px;
-  padding: 32px 7%;
-  min-width: 0;
+.explain p,
+.decision {
+  color: #45564e;
+  margin-top: 18px;
 }
-.invoice {
+.decision a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.decision + small {
+  color: #53635b;
+}
+.compare {
   display: flex;
-  flex-wrap: wrap;
-  align-content: start;
-  width: 100%;
-  min-height: 338px;
-  overflow: hidden;
-  background: white;
-  border-radius: 10px;
-  box-shadow:
-    0 2px 8px #13231020,
-    0 14px 35px #21311c0d;
-  font-size: 12px;
-  letter-spacing: -0.01em;
-  container-type: inline-size;
+  gap: 4px;
+  padding: 4px;
+  background: #eff2ed;
+  width: fit-content;
+  border-radius: 30px;
+  margin: 0 auto 16px;
 }
-.side {
-  width: 21%;
-  padding: 20px 10px;
-  background: #fafbf8;
-  border-right: 1px solid var(--rule);
+.compare button {
+  padding: 9px 14px;
+  font-size: 13px;
+  border-radius: 30px;
 }
-.side .brand {
-  font-size: 18px;
-  margin: 0 0 32px 10px;
-}
-.side button,
-.topline button,
-.topline a,
-.crumb {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.side button {
-  padding: 8px 10px;
-  width: 100%;
-  border-radius: 6px;
-  margin-bottom: 4px;
-}
-.side [aria-pressed="true"],
-.bill span,
-.crumb span {
-  background: var(--sage);
-}
-.side button:hover {
-  background: #eef2e9;
-}
-.detail {
-  flex: 1;
-  min-width: 0;
-}
-.crumb {
-  border-bottom: 1px solid var(--rule);
-  padding: 11px 5%;
-  font-size: 11px;
-}
-.crumb span,
-.bill span {
-  margin-left: auto;
-  border-radius: 12px;
-  padding: 2px 9px;
-}
-.paper {
-  padding: 20px 5%;
-  font-variant-numeric: tabular-nums;
-}
-.topline,
-.bill {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.topline strong {
-  display: block;
-  font-size: 25px;
-}
-.topline a,
-.topline button {
-  padding: 6px 10px;
-  font-size: 11px;
-  border: 1px solid var(--rule);
-  border-radius: 5px;
-  font-weight: 520;
-}
-.topline a {
-  margin-left: auto;
-}
-.topline button {
-  background: #242d20;
+.compare button[aria-pressed="true"] {
+  background: var(--ink);
   color: white;
 }
-.bill {
-  border-top: 1px solid var(--rule);
-  margin: 13px 0;
-  padding-top: 12px;
-  font-size: 11px;
+.sample {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 8px 26px #112f2614;
 }
-.bill div:last-child {
-  text-align: right;
+.basic,
+.retreat {
+  height: 54cqw;
+  display: flex;
+  align-items: center;
+  text-align: center;
 }
-.bill b {
+.basic {
+  flex-direction: column;
+  justify-content: center;
+  background: #eff1ff;
+  color: #282056;
+  gap: 1.3cqw;
+  font-size: 2.6cqw;
+}
+.basic strong {
+  font-size: 6cqw;
+  letter-spacing: -0.05em;
+}
+.basic span {
+  background: #5541ca;
+  color: white;
+  padding: 1.3cqw 3cqw;
+  border-radius: 1cqw;
+  margin-top: 1cqw;
+}
+.retreat {
+  background: #fff7e4;
+  color: #303f20;
+  justify-content: space-evenly;
+}
+.retreat strong {
   display: block;
-  font-size: 13px;
-  margin: 2px 0;
+  font: 500 10cqw/0.91 var(--serif);
+  letter-spacing: -0.06em;
+  margin: 4cqw 0;
 }
-.invoice table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 11px;
+.retreat small {
+  text-transform: uppercase;
+  font-size: 1.7cqw;
+  letter-spacing: 0.1em;
+  font-weight: 600;
 }
-.invoice :is(td, th) {
-  border: 0;
-  border-bottom: 1px solid var(--rule);
-  min-width: 0;
-  padding: 6px;
-  text-align: right;
+.retreat span {
+  display: inline-block;
+  background: #354423;
+  color: white;
+  padding: 1.5cqw 3cqw;
+  border-radius: 5cqw;
+  font-size: 2.2cqw;
 }
-.invoice :is(thead, tbody) :first-child:is(td, th) {
-  text-align: left;
+.valley {
+  width: 41cqw;
+  height: 47cqw;
+  background: url(/day.webp) 85% bottom / auto 135%;
+  border-radius: 24cqw 24cqw 0 0;
 }
-.invoice thead {
-  background: #f5f6f3;
-}
-.invoice thead th {
-  font-weight: 500;
-}
-.stage1 .bill,
-.stage1 tfoot {
-  background: #fff6d5;
-}
-.stage2 .topline button {
-  outline: 3px solid #b4d396;
-  outline-offset: 2px;
-}
-.stage3 .invoice {
-  max-width: 348px;
-}
-@container (max-width:570px) {
-  .side {
-    display: flex;
-    width: 100%;
-    padding: 5px;
-    gap: 4px;
+@container (width < 440px) {
+  .retreat,
+  .basic {
+    height: 102cqw;
   }
-  .side .brand,
-  .side svg {
-    display: none;
+  .retreat {
+    flex-direction: column;
+    padding: 4cqw 0 0;
+    font-size: 4cqw;
   }
-  .side button {
-    padding: 8px 0;
-    justify-content: center;
-    margin: 0;
-    font-size: 11px;
+  .retreat small,
+  .basic small {
+    font-size: 3cqw;
   }
-  .detail {
-    flex-basis: 100%;
+  .retreat strong {
+    font-size: 13cqw;
   }
-  .paper {
-    padding: 16px;
+  .retreat span,
+  .basic span {
+    font-size: 4cqw;
+    padding: 2cqw 5cqw;
   }
-  .topline {
-    flex-wrap: wrap;
+  .valley {
+    width: 90cqw;
+    height: 39cqw;
+    border-radius: 50% 50% 0 0;
+    background-size: cover;
+    background-position: center 80%;
+    margin-top: auto;
   }
-  .topline div {
-    width: 100%;
+  .basic {
+    font-size: 4cqw;
+    gap: 3cqw;
   }
-  .topline a {
-    margin: 0;
-  }
-  .topline :is(a, button) {
-    padding: 8px;
-    font-size: 11px;
-  }
-  .invoice table {
-    font-size: 10px;
-  }
-  .invoice :is(th, td) {
-    padding: 5px 3px;
+  .basic strong {
+    font-size: 8cqw;
   }
 }
 #system {
@@ -709,9 +613,6 @@ dialog h2 {
   margin-bottom: 20px;
 }
 @media (max-width: 1000px) {
-  .stage {
-    padding: 24px;
-  }
   .intro .actions {
     position: static;
     margin-top: 24px;
@@ -721,10 +622,6 @@ dialog h2 {
   }
   .grid {
     column-gap: 18px;
-  }
-  .steps button {
-    padding-left: 13px;
-    grid-template-columns: 2em auto;
   }
   .tabs {
     gap: 18px;
@@ -741,18 +638,6 @@ dialog h2 {
   }
   #process {
     padding: 36px 0;
-  }
-  .steps {
-    padding: 0;
-  }
-  .steps h2 {
-    margin-bottom: 15px;
-  }
-  .steps button {
-    padding-block: 10px;
-  }
-  .steps small {
-    max-width: none;
   }
   .bar {
     flex-wrap: wrap;
@@ -834,9 +719,6 @@ dialog h2 {
   .agents a {
     padding: 12px 0;
   }
-  .stage {
-    padding: 14px;
-  }
   #system {
     padding: 36px 0;
   }
@@ -869,12 +751,6 @@ dialog h2 {
   }
   .intro .actions {
     flex-wrap: wrap;
-  }
-  .stage {
-    padding: 8px;
-  }
-  .paper {
-    padding: 12px;
   }
 }
 .hero header {

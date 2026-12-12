@@ -48,7 +48,7 @@ const skills = {
   ],
   "owner-taste": [
     "Owner Taste",
-    "Learn visual preferences through a short interview using real product examples.",
+    "Optional interview for people who want to share design preferences.",
   ],
   "ux-writing": [
     "UX Writing",

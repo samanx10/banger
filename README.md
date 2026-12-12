@@ -1,6 +1,6 @@
 # Banger
 
-Install a reusable UI design and review process for your coding agent. The website packages skills, prompts, reference cards and guides directly from this repository.
+Install Banger once and describe what you want to build in plain language. Your coding agent reads the project instructions and uses the kit to design, build and review the UI. The website packages skills, prompts, reference cards and guides directly from this repository.
 
 ## Use the library
 

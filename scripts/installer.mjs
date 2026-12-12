@@ -98,6 +98,6 @@ function install(files) {
   console.log(
     "Verified " +
       changes.length +
-      " changes. Start a new session and ask your tool to locate ui-director.",
+      " changes. Start a new session and describe the UI you want to build.",
   );
 }

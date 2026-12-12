@@ -53,6 +53,18 @@ for (const global of [true, false]) {
     assert.match(run("--apply"), /Verified 0 changes/);
     const file = join(cwd, ".agents/skills/ui-director/SKILL.md");
     assert.ok(existsSync(file));
+    for (const tool of [".agents", ".claude"]) {
+      const director = join(cwd, tool, "skills/ui-director/SKILL.md");
+      assert.match(
+        readFileSync(director, "utf8"),
+        /Continue without a taste profile/,
+      );
+    }
+    const instructions = global ? ".codex/AGENTS.md" : "AGENTS.md";
+    assert.match(
+      readFileSync(join(cwd, instructions), "utf8"),
+      /For UI work, use Banger/,
+    );
     if (!global)
       assert.ok(
         readFileSync(join(cwd, "AGENTS.md"), "utf8").startsWith("Preserve me."),

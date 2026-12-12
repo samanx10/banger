@@ -283,7 +283,6 @@ function context(input) {
   const prog = readText(join(root, 'PROGRESS_LOG.md'));
   const pending = prog.split('\n').filter((l) => /⏳|⚠️/.test(l));
   if (pending.length) parts.push('Open items in PROGRESS_LOG.md:\n' + pending.slice(0, 3).map((l) => l.slice(0, 160)).join('\n'));
-  if (!existsSync(join(root, 'design-intel', 'owner-taste.md'))) parts.push('Owner taste profile missing — run the owner-taste skill once before the next creative direction.');
   if (!parts.length) silentAllow();
   emitContext(('UI Excellence System — session context\n' + parts.join('\n\n')).slice(0, 2500));
 }

@@ -1,42 +1,37 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.500
-Banger gives your coding agent a design process,
-from the first brief to a browser check.
+00:00:00.000 --> 00:00:06.107
+You don’t need to know design. Install Banger once,
+and your coding agent handles those decisions.
 
-00:00:05.500 --> 00:00:09.000
-Open Auto mode. Pick
-Project for one folder.
+00:00:06.300 --> 00:00:10.594
+Open Auto mode. Choose Project,
+and check your operating system.
 
-00:00:09.000 --> 00:00:14.500
-For a GitHub repo, open your local clone.
-Review and commit the setup to share it.
+00:00:10.900 --> 00:00:15.727
+Copy the setup prompt, then paste it
+into your agent with the project open.
 
-00:00:14.500 --> 00:00:18.000
-Or choose This device for future
-projects on this computer.
+00:00:16.000 --> 00:00:20.632
+It checks the installer, previews the
+changes, and applies them if safe.
 
-00:00:18.000 --> 00:00:21.500
-Check your operating system.
-Copy the setup prompt.
+00:00:21.000 --> 00:00:25.166
+Start a new session. Build a landing
+page for my writing retreat.
 
-00:00:21.500 --> 00:00:25.000
-Paste it into your coding tool
-with the target folder open.
+00:00:25.500 --> 00:00:30.327
+Your agent follows the installed
+instructions. No special prompt needed.
 
-00:00:25.000 --> 00:00:30.500
-With Node.js 22 or newer, your agent
-previews changes, then applies them if safe.
+00:00:30.600 --> 00:00:34.809
+It puts the dates up front and gives
+visitors one clear way to book.
 
-00:00:30.500 --> 00:00:34.500
-Start a fresh session. Ask it
-to find the ui-director skill.
+00:00:35.100 --> 00:00:40.119
+Same request, with Banger. Your agent writes
+the code and can check it in a browser.
 
-00:00:34.500 --> 00:00:38.000
-Then give it a job. Show who
-owes me money on mobile.
-
-00:00:38.000 --> 00:00:42.000
-Give it browser access, and ask
-it to test the payment button.
+00:00:41.000 --> 00:00:43.886
+Open Auto mode to try it in your project.
 

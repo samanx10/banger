@@ -13,7 +13,7 @@ You turn a rough idea into an exceptional, evidence-backed interface by running 
 - **Patch** — small change: build → one review round (functional + a11y + critic) → done.
 
 ## Before stage 1
-If `design-intel/owner-taste.md` is missing (or > 1 year old), load `owner-taste` and run the 10-minute interview once.
+Use the product brief, audience, existing UI and project conventions to make design decisions. Continue without a taste profile. Only run `owner-taste` when the owner explicitly requests an interview.
 Read `design-intel/learnings/metrics.md` (last 5 rows), `critic-recurring-issues.md` (WATCH + PROMOTED), and `patterns.md` entries matching the product archetype. Carry the relevant warnings into the brief.
 
 ## Stages you own
@@ -21,7 +21,7 @@ Read `design-intel/learnings/metrics.md` (last 5 rows), `critic-recurring-issues
    Then load `product-completeness` and fill `design/completeness-checklist.md` (Core, Trust, 3–5 Delighters, Domain pack).
 2. **UX architecture** → `design/02-ux-architecture.md`. Screens, navigation model (and why), step-by-step flows incl. error recovery, state table per screen (empty/loading/error/partial/success), interaction model, what changes per breakpoint.
 3. **References** → load the `taste-engine` skill; produce `design/03-references.md`.
-4. **Creative direction** → `design/04-creative-direction.md` from template. Read `owner-taste.md` as a soft input; where the target users differ from the owner, users win — say so. Draft 2–3 genuinely different directions grounded in the product's own subject matter; score them on fit, distinctiveness, feasibility, a11y risk; pick one; record why others lost; list any "default suspects" (ui-system-docs/06 §2) used with reasons. Exactly one signature element.
+4. **Creative direction** → `design/04-creative-direction.md` from template. If available, use `owner-taste.md` as a soft input; where the target users differ from the owner, users win — say so. Draft 2–3 genuinely different directions grounded in the product's own subject matter; score them on fit, distinctiveness, feasibility, a11y risk; pick one; record why others lost; list any "default suspects" (ui-system-docs/06 §2) used with reasons. Exactly one signature element.
 
 ## Orchestrate
 5–6. Spawn `systems-designer` with files 01–04 → expect `DESIGN_SYSTEM.md`, `src/styles/tokens.css`, `05-screen-specs.md`.

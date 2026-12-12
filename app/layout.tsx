@@ -5,7 +5,7 @@ import "./style.css";
 export const metadata = {
   title: "Banger | A UI design system for coding agents",
   description:
-    "Give your coding agent a design process for every project, from the first layout to the final visual check.",
+    "Install Banger once. Describe what you want, and your coding agent uses the kit to design and build your UI.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

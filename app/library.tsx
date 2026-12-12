@@ -16,7 +16,7 @@ import {
 import Markdown from "react-markdown";
 import gfm from "remark-gfm";
 import { CopyButton, setupPrompt } from "./setup";
-import Workflow from "./workflow";
+import Workflow, { example } from "./workflow";
 
 const sections = {
   Skills: [
@@ -43,14 +43,12 @@ const groups = Object.keys(sections) as Group[];
 const start = "quick-start";
 function QuickStart({ tool }: { tool: string }) {
   const [mode, set] = useState(tool);
-  const prompt =
-    "Use the ui-director skill. I’m building an invoicing app for freelancers. Help them see overdue invoices on a phone. Inspect the project first, use the existing design system where possible, and verify the result in a browser.";
   return (
     <>
       <h2>Quick start</h2>
       <p>
-        For a single task, open a workflow and copy the prompt into your chat.
-        For ongoing projects, install a kit.
+        Install the kit once. Your agent reads the design instructions when you
+        ask it to build UI.
       </p>
       <h3>1. Choose a kit</h3>
       <select
@@ -97,12 +95,11 @@ function QuickStart({ tool }: { tool: string }) {
       </pre>
       <h3>3. Start a fresh session</h3>
       <p>
-        Open the project in your coding tool. Ask it to read AGENTS.md and list
-        the available skills. If discovery is unavailable, point it to the skill
-        file above. Adapt this example to your product.
+        Open your project and ask for what you want in your own words. If your
+        tool skips project instructions, ask it to read AGENTS.md first.
       </p>
-      <blockquote>{prompt}</blockquote>
-      <CopyButton label="Copy example" value={prompt} />
+      <blockquote>{example}</blockquote>
+      <CopyButton label="Copy example" value={example} />
       <p>
         Browser checks and external integrations need separate setup. See guide
         03 in Docs for prerequisites. Check commands against your tool version
@@ -328,8 +325,8 @@ export default function Library({ entries }: { entries: Entry[] }) {
               <em>Stop worrying about UI.</em>
             </h1>
             <p>
-              Banger gives your coding agent a design process for every build,
-              from the first layout to the final visual check.
+              Tell your coding agent what to build. It uses Banger’s design
+              skills to choose the layout, type and spacing for you.
             </p>
             <div className="cta">
               <a className="primary" href="/auto/">
@@ -352,10 +349,10 @@ export default function Library({ entries }: { entries: Entry[] }) {
         </section>
         <section id="walkthrough" aria-labelledby="guide-heading">
           <h2 id="guide-heading">
-            Set up Banger in <em>45 seconds.</em>
+            From one request to <em>a finished page.</em>
           </h2>
           <video
-            aria-label="Banger installation walkthrough"
+            aria-label="How Banger guides your coding agent"
             controls
             playsInline
             preload="none"
@@ -398,7 +395,9 @@ export default function Library({ entries }: { entries: Entry[] }) {
         <section id="system">
           <div className="intro">
             <h2>Inside the system</h2>
-            <p>Choose a skill, borrow a workflow or take the entire kit.</p>
+            <p>
+              Your agent picks the skills. Explore them here if you’re curious.
+            </p>
             <div className="actions">
               <a href="#quick-start" onClick={() => setTool("standard")}>
                 Quick start
