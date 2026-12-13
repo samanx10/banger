@@ -15,10 +15,10 @@
 
 ## Get started
 
-Run this from your project folder with Node.js 22+, npm and Git installed.
+With Node.js 22+, npm and Git installed, run this in your project folder to install there directly. From your home folder, choose all projects, enter an existing project path or cancel.
 
 ```sh
-npx github:samanx10/ui-lab#cli-v1
+npx github:samanx10/ui-lab#cli-v2
 ```
 
 Start a fresh session with your coding agent and try the prompt from the demo.
@@ -33,9 +33,9 @@ Prefer to have your agent handle setup? [Open Auto mode](https://lab.samanp.xyz/
 
 | Goal | What to do |
 | --- | --- |
-| Check the changes first | Run `npx github:samanx10/ui-lab#cli-v1 --preview`. |
+| Check the changes first | Run `npx github:samanx10/ui-lab#cli-v2 --preview`. |
 | Share the setup with your team | Run the default command in the repo. Review and commit the added files so they travel with every clone. |
-| Use it across projects on one computer | Run `npx github:samanx10/ui-lab#cli-v1 --global` once per device. |
+| Use it across projects on one computer | Run `npx github:samanx10/ui-lab#cli-v2 --global` once per device. |
 | Install by hand | [Download the standard kit](https://lab.samanp.xyz/kits/standard.zip), unzip it in a temporary folder and merge the files into your project. Include hidden folders. |
 
 The project installer appends guidance to `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. It preserves existing instructions and stops before writing if it finds a conflicting kit file.

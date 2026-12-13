@@ -125,7 +125,7 @@ try {
     /name: taste-engine/,
   );
   await page.keyboard.press("Escape");
-  const command = "npx github:samanx10/ui-lab#cli-v1";
+  const command = "npx github:samanx10/ui-lab#cli-v2";
   await page.getByText(command, { exact: true }).click();
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
@@ -134,8 +134,22 @@ try {
   await page.getByText("Copy agent prompt").click();
   assert.match(
     await page.evaluate(() => navigator.clipboard.readText()),
-    /npx github:samanx10\/ui-lab#cli-v1 --preview/,
+    /npx github:samanx10\/ui-lab#cli-v2 --preview/,
   );
+  const scope = page.getByRole("group", { name: "Install location" });
+  await scope.getByText("This device").click();
+  await page.getByText(command + " --global", { exact: true }).click();
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    command + " --global",
+  );
+  await page.getByText("Copy agent prompt").click();
+  assert.ok(
+    (await page.evaluate(() => navigator.clipboard.readText())).includes(
+      command + " --global --preview",
+    ),
+  );
+  await scope.getByText("Project", { exact: true }).click();
   await page.getByText("Claude Code", { exact: true }).click();
   assert.equal(
     await page.getByLabel("Kit", { exact: true }).inputValue(),

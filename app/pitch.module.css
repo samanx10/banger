@@ -67,11 +67,32 @@
 .paper p {
   font-size: clamp(16px, 1.18vw, 19px);
   line-height: 1.45;
-  margin: 16px auto 24px;
+  margin: 16px auto 18px;
   text-wrap: balance;
 }
+.scope {
+  display: inline-flex;
+  border-radius: 24px;
+  padding: 3px;
+  background: var(--back);
+  margin-bottom: 12px;
+}
+.scope button {
+  background: transparent;
+  color: var(--pen);
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 22px;
+}
+.scope button:hover {
+  background: var(--sheet);
+}
+.scope button[aria-pressed="true"] {
+  background: var(--pen);
+  color: var(--sheet);
+}
 .command button {
-  width: min(100%, 29rem);
+  width: min(100%, 32rem);
   border: 2px solid var(--pen);
   border-radius: 40px;
   padding: 5px 6px 5px 21px;
@@ -87,8 +108,11 @@
 }
 .command code {
   margin-right: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   color: var(--pen);
-  font: 500 clamp(12px, 1.1vw, 16px) monospace;
+  font: 500 clamp(12px, 1.1vw, 15px) monospace;
   letter-spacing: -0.04em;
 }
 .command svg,

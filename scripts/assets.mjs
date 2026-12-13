@@ -193,11 +193,11 @@ for (const mode of [
     );
     const installer =
       read("scripts/installer.mjs") + "\ninstall(" + JSON.stringify(payload);
-    write("kits/banger.mjs", installer + ")\n");
+    write("kits/banger.mjs", installer + ").catch(reportError)\n");
     mkdirSync(".cli", { recursive: true });
     writeFileSync(
       ".cli/banger.mjs",
-      "#!/usr/bin/env node\n" + installer + ", true)\n",
+      "#!/usr/bin/env node\n" + installer + ", true).catch(reportError)\n",
       { mode: 0o755 },
     );
     writeFileSync(
@@ -205,7 +205,7 @@ for (const mode of [
       JSON.stringify(
         {
           name: "banger-ui-kit",
-          version: "1.0.0",
+          version: "2.0.0",
           private: true,
           bin: { banger: "banger.mjs" },
           engines: { node: ">=22" },

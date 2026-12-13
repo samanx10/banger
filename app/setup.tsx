@@ -2,7 +2,7 @@
 import { track } from "./analytics";
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
-export const installCommand = "npx github:samanx10/ui-lab#cli-v1";
+export const installCommand = "npx github:samanx10/ui-lab#cli-v2";
 export function setupPrompt(command = installCommand) {
   return `Set up Banger for ${command.includes("--global") ? "my account on this device" : "this project"}. Check Node.js 22+ and Git. Run \`${command} --preview\` first. If there are no conflicts or unexpected changes, run \`${command}\`. Preserve existing rules, verify the installation, and tell me when to start a fresh session. Do not commit or push.`;
 }

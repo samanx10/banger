@@ -85,6 +85,22 @@ try {
       cwd: project,
       encoding: "utf8",
     });
+  const fromHome = (...args) =>
+    execFileSync(process.execPath, [cli, ...args], {
+      cwd: project,
+      encoding: "utf8",
+      stdio: "pipe",
+      env: { ...process.env, HOME: project, USERPROFILE: project },
+    });
+  assert.throws(
+    () => fromHome(),
+    (error) => {
+      assert.match(error.stderr, /add --global/);
+      assert.doesNotMatch(error.stderr, /at install/);
+      return true;
+    },
+  );
+  assert.match(fromHome("--global", "--preview"), /Preview only/);
   assert.match(run("--preview"), /Preview only/);
   assert.equal(readdirSync(project).length, 0);
   assert.match(run(), /Banger installed/);

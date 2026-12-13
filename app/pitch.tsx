@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { track } from "./analytics";
 import "@fontsource-variable/caveat";
 import { CopyButton, installCommand, setupPrompt } from "./setup";
 import styles from "./pitch.module.css";
@@ -57,6 +59,8 @@ function Pencil() {
   );
 }
 export default function Pitch() {
+  const [scope, setScope] = useState("Project");
+  const command = installCommand + (scope === "This device" ? " --global" : "");
   return (
     <div className={styles.stack}>
       <div className={styles.paper}>
@@ -77,16 +81,42 @@ export default function Pitch() {
           Tell your coding agent what to build.
           <br /> Banger guides the layout, typography and spacing.
         </p>
-        <div className={styles.command}>
-          <CopyButton label="Copy" method="command" value={installCommand}>
-            <code>{installCommand}</code>
+        <div
+          className={styles.scope}
+          role="group"
+          aria-label="Install location"
+        >
+          {["Project", "This device"].map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={scope === name}
+              onClick={() => {
+                setScope(name);
+                track("setup_scope_selected", { scope: name });
+              }}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <div className={styles.command} key={command}>
+          <CopyButton
+            label="Copy"
+            method="command"
+            scope={scope}
+            value={command}
+          >
+            <code>{command}</code>
           </CopyButton>
         </div>
         <div className={styles.agent}>
           <CopyButton
             label="Copy agent prompt"
             method="agent_prompt"
-            value={() => setupPrompt()}
+            key={scope}
+            scope={scope}
+            value={() => setupPrompt(command)}
           />
         </div>
       </div>
