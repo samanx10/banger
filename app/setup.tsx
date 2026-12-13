@@ -1,4 +1,5 @@
 "use client";
+import { track } from "./analytics";
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
 export const installCommand = "npx github:samanx10/ui-lab#cli-v1";
@@ -8,8 +9,12 @@ export function setupPrompt(command = installCommand) {
 export function CopyButton({
   value,
   label,
+  method,
+  scope = "Project",
   children,
 }: {
+  method?: "command" | "agent_prompt";
+  scope?: string;
   children?: React.ReactNode;
   value: string | (() => string);
   label: string;
@@ -24,8 +29,11 @@ export function CopyButton({
             typeof value === "function" ? value() : value,
           );
           set("Copied");
+          if (method) track("setup_copied", { method, scope });
+          else track("resource_copied", { label });
         } catch {
           set("Select text to copy");
+          track("copy_failed", { label });
         }
         setTimeout(() => set(""), 2000);
       }}

@@ -1,4 +1,5 @@
 "use client";
+import { track } from "../analytics";
 import { useState } from "react";
 import { ArrowLeft, Download } from "lucide-react";
 import { example } from "../workflow";
@@ -32,7 +33,14 @@ export default function Auto() {
           <h2>Where should it work?</h2>
           <div className="choices">
             {["Project", "GitHub repo", "This device"].map((v) => (
-              <button key={v} aria-pressed={scope === v} onClick={() => set(v)}>
+              <button
+                key={v}
+                aria-pressed={scope === v}
+                onClick={() => {
+                  set(v);
+                  track("setup_scope_selected", { scope: v });
+                }}
+              >
                 {v}
               </button>
             ))}
@@ -45,7 +53,12 @@ export default function Auto() {
                 : "Open your project folder. Instructions and skills stay there for future sessions. Other projects are unchanged."}
           </p>
           <pre>{cmd}</pre>
-          <CopyButton label="Copy install command" value={cmd} />
+          <CopyButton
+            label="Copy install command"
+            value={cmd}
+            method="command"
+            scope={scope}
+          />
           <p>
             Run once in your terminal with Node.js 22+ and Git. Confirm the
             package if prompted. Works on macOS, Windows and Linux.
@@ -73,7 +86,12 @@ export default function Auto() {
               Paste the setup prompt into your coding tool. Your agent can
               preview the changes and run the installer for you.
             </p>
-            <CopyButton label="Copy setup prompt" value={prompt} />
+            <CopyButton
+              label="Copy setup prompt"
+              value={prompt}
+              method="agent_prompt"
+              scope={scope}
+            />
             <details>
               <summary>Read the prompt</summary>
               <blockquote>{prompt}</blockquote>

@@ -78,12 +78,16 @@ export default function Pitch() {
           <br /> Banger guides the layout, typography and spacing.
         </p>
         <div className={styles.command}>
-          <CopyButton label="Copy" value={installCommand}>
+          <CopyButton label="Copy" method="command" value={installCommand}>
             <code>{installCommand}</code>
           </CopyButton>
         </div>
         <div className={styles.agent}>
-          <CopyButton label="Copy agent prompt" value={() => setupPrompt()} />
+          <CopyButton
+            label="Copy agent prompt"
+            method="agent_prompt"
+            value={() => setupPrompt()}
+          />
         </div>
       </div>
     </div>

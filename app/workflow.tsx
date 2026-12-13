@@ -1,3 +1,4 @@
+import { track } from "./analytics";
 import { useState } from "react";
 import { CopyButton } from "./setup";
 
@@ -24,7 +25,10 @@ export default function Workflow() {
             <button
               key={label}
               aria-pressed={enabled === Boolean(i)}
-              onClick={() => setEnabled(Boolean(i))}
+              onClick={() => {
+                setEnabled(Boolean(i));
+                track("comparison_selected", { version: label });
+              }}
             >
               {label}
             </button>

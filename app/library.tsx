@@ -1,4 +1,5 @@
 "use client";
+import { track } from "./analytics";
 import { useState, useEffect, useRef } from "react";
 import {
   Download,
@@ -56,7 +57,10 @@ function QuickStart({ tool }: { tool: string }) {
       <select
         aria-label="Kit"
         value={mode}
-        onChange={(e) => set(e.target.value)}
+        onChange={(e) => {
+          set(e.target.value);
+          track("kit_selected", { kit: e.target.value });
+        }}
       >
         {Object.entries({
           standard: "All tools",
@@ -200,6 +204,9 @@ export default function Library({
         search("");
       }
       if (match && !input.current?.value) change(match.group);
+      if (match)
+        track("resource_opened", { slug: match.slug, group: match.group });
+      if (hash === start) track("quick_start_opened");
       select(match || hash === start ? hash : "");
     }
     function shortcut(e: KeyboardEvent) {
@@ -319,6 +326,10 @@ export default function Library({
           </h2>
           <video
             aria-label="How Banger guides your coding agent"
+            onPlay={(e) => {
+              if (e.currentTarget.currentTime < 1) track("demo_started");
+            }}
+            onEnded={() => track("demo_completed")}
             controls
             playsInline
             preload="none"
@@ -387,7 +398,10 @@ export default function Library({
                 type="search"
                 aria-label="Search library"
                 placeholder="Search library"
-                onChange={(e) => search(e.target.value)}
+                onChange={(e) => {
+                  if (!query && e.target.value) track("library_search_started");
+                  search(e.target.value);
+                }}
               />
               {!query && <kbd>/</kbd>}
             </label>
