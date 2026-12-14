@@ -139,9 +139,11 @@ function collect(dir, prefix) {
 }
 collect("docs", "ui-system-docs/");
 collect("agent-kit", "");
-for (const id of Object.keys(skills))
-  files[".claude/skills/" + id + "/SKILL.md"] =
-    files[".agents/skills/" + id + "/SKILL.md"];
+const kit = ".agents/skills/banger-ui/";
+const pointer = `<!-- banger-ui:v2 -->
+For UI work or when asked to use Banger, read ${kit}SKILL.md and follow its instructions. Resolve kit resources relative to that file. Respect project rules.
+<!-- /banger-ui -->
+`;
 for (const mode of [
   "standard",
   "strict",
@@ -151,48 +153,55 @@ for (const mode of [
   "grok",
 ]) {
   const pack = {};
+  const family = mode === "grok" ? "claude" : mode;
+  const shared = ["standard", "strict"].includes(mode);
   for (const [key, data] of Object.entries(files)) {
+    if (key === "CLAUDE.md" || key.startsWith(".claude/skills/")) continue;
+    if (/^\.(claude|gemini|codex)\/(settings|hooks)\.json$/.test(key)) {
+      if (mode === "strict")
+        pack[key] = Buffer.from(
+          data.toString().replaceAll(".ui-hooks/", kit + ".ui-hooks/"),
+        );
+      continue;
+    }
+    if (key.startsWith(".ui-hooks/") && mode !== "strict") continue;
     if (
-      mode !== "strict" &&
-      /^(\.ui-hooks\/|\.codex\/hooks.json|\.(claude|gemini)\/settings.json)/.test(
-        key,
-      )
+      !shared &&
+      key.includes("/agents/") &&
+      !key.startsWith("." + family + "/")
     )
       continue;
-    if (!["standard", "strict"].includes(mode)) {
-      const family = mode === "grok" ? "claude" : mode;
-      if (
-        key.startsWith(".") &&
-        !key.startsWith("." + family + "/") &&
-        !(family !== "claude" && key.startsWith(".agents/"))
-      )
-        continue;
-      if (key === "CLAUDE.md" && family !== "claude") continue;
-    }
-    pack[key] = data;
-  }
-  if (mode !== "strict") {
-    pack["AGENTS.md"] = Buffer.from(
-      clean(
-        pack["AGENTS.md"]
-          .toString()
-          .replace(
-            /^This is enforced by hooks.*$/m,
-            "This kit uses manual reviews. Hooks are available separately in the strict download.",
-          ),
-      ),
+    const dest = key.replace(
+      /^\.agents\/skills\/(.+)\/SKILL\.md$/,
+      "skills/$1.md",
     );
-    if (["standard", "gemini"].includes(mode))
-      pack[".gemini/settings.json"] = Buffer.from(
-        JSON.stringify({ context: { fileName: "AGENTS.md" } }),
-      );
+    pack[kit + dest] = data;
   }
+  let rules = clean(files["AGENTS.md"].toString()).replace(
+    /^## Skills .+$/m,
+    "## Skills (read skills/<name>.md inside the kit)",
+  );
+  if (mode !== "strict")
+    rules = rules.replace(
+      /^This is enforced by hooks.*$/m,
+      "This kit uses manual reviews. Hooks are available separately in the strict download.",
+    );
+  pack[kit + "AGENTS.md"] = Buffer.from(rules);
+  pack["AGENTS.md"] = Buffer.from(pointer);
+  if (shared || family === "claude") pack["CLAUDE.md"] = Buffer.from(pointer);
+  if (shared || family === "gemini") pack["GEMINI.md"] = Buffer.from(pointer);
   if (mode === "standard") {
     const payload = Object.fromEntries(
-      Object.entries(pack).map(([name, data]) => [name, data.toString()]),
+      Object.entries(pack)
+        .filter(([path]) => path.startsWith(kit))
+        .map(([path, data]) => [path, data.toString()]),
     );
     const installer =
-      read("scripts/installer.mjs") + "\ninstall(" + JSON.stringify(payload);
+      read("scripts/installer.mjs") +
+      "\ninstall(" +
+      JSON.stringify(payload) +
+      ", " +
+      JSON.stringify(pointer);
     write("kits/banger.mjs", installer + ").catch(reportError)\n");
     mkdirSync(".cli", { recursive: true });
     writeFileSync(
@@ -205,7 +214,7 @@ for (const mode of [
       JSON.stringify(
         {
           name: "banger-ui-kit",
-          version: "2.0.0",
+          version: "3.0.0",
           private: true,
           bin: { banger: "banger.mjs" },
           engines: { node: ">=22" },

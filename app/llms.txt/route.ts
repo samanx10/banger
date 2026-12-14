@@ -15,7 +15,7 @@ export function GET() {
       origin +
       "/auto/): Project or user account setup for macOS, Windows and Linux.",
     "- [Library](" + origin + "/library/): HTML versions of all resources.",
-    "- [Source](https://github.com/samanx10/ui-lab): Source code and release tags.",
+    "- [Source](https://github.com/samanx10/banger): Source code and release tags.",
   ];
   for (const group of ["Skills", "Workflows", "References", "Docs"]) {
     text.push(

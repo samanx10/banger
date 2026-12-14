@@ -18,7 +18,7 @@
 With Node.js 22+, npm and Git installed, run this in your project folder to install there directly. From your home folder, choose all projects, enter an existing project path or cancel.
 
 ```sh
-npx github:samanx10/ui-lab#cli-v2
+npx github:samanx10/banger#cli-v3
 ```
 
 Start a fresh session with your coding agent and try the prompt from the demo.
@@ -33,12 +33,24 @@ Prefer to have your agent handle setup? [Open Auto mode](https://lab.samanp.xyz/
 
 | Goal | What to do |
 | --- | --- |
-| Check the changes first | Run `npx github:samanx10/ui-lab#cli-v2 --preview`. |
+| Check the changes first | Run `npx github:samanx10/banger#cli-v3 --preview`. |
 | Share the setup with your team | Run the default command in the repo. Review and commit the added files so they travel with every clone. |
-| Use it across projects on one computer | Run `npx github:samanx10/ui-lab#cli-v2 --global` once per device. |
+| Use it across projects on one computer | Run `npx github:samanx10/banger#cli-v3 --global` once per device. |
 | Install by hand | [Download the standard kit](https://lab.samanp.xyz/kits/standard.zip), unzip it in a temporary folder and merge the files into your project. Include hidden folders. |
 
-The project installer appends guidance to `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. It preserves existing instructions and stops before writing if it finds a conflicting kit file.
+## One kit, one entry point
+
+Say **“Use Banger to build a landing page for my writing retreat.”** Your agent starts at `.agents/skills/banger-ui/SKILL.md` in the project or `~/.agents/skills/banger-ui/SKILL.md` for a device install. All ten skills, role definitions, templates and references live together.
+
+The CLI adds short pointers to `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` in the project, or to the corresponding files under `~/.codex`, `~/.claude` and `~/.gemini`. Use `--kit-only` to leave those files alone. Tools without shared skill discovery will need the entry path above.
+
+| Option | What it does |
+| --- | --- |
+| `--cwd "path/to/project"` | Install into an existing folder from anywhere. |
+| `--dry-run` | Preview changes. Add `--verbose` to list every file. |
+| `--check` | Check the installation without writing. Include the same scope and `--kit-only` if used. |
+
+**Upgrading from v1 or v2?** Run the new command in the same scope. It replaces unmodified Banger instruction blocks, preserves your rules and leaves the old files in place. Review older copies before removing them. Conflicting edits stop installation.
 
 ## What your agent does
 
@@ -49,5 +61,3 @@ Banger’s [10 skills and 5 roles](https://lab.samanp.xyz/library/) guide three 
 3. **Review the result.** Check mobile layouts, keyboard navigation and interaction states. Give your agent browser access if you want it to inspect the rendered UI.
 
 The kit includes adapters for Claude Code, Codex, Gemini CLI and Grok Build. Other tools can read the Markdown instructions directly. No MCP server or runtime dependency is required.
-
-**If your agent skips Banger**, ask it to read `.banger/AGENTS.md` for a project install, `~/.banger/AGENTS.md` for a global install or `AGENTS.md` for the manual kit.

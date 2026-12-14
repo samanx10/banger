@@ -69,7 +69,7 @@ export default function Page() {
           name: "Banger",
           description,
           url: absolute("/"),
-          codeRepository: "https://github.com/samanx10/ui-lab",
+          codeRepository: "https://github.com/samanx10/banger",
           programmingLanguage: "JavaScript",
         }}
       />

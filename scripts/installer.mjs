@@ -4,9 +4,13 @@ import {
   readFileSync,
   writeFileSync,
   mkdirSync,
+  renameSync,
+  rmSync,
   lstatSync,
   realpathSync,
 } from "node:fs";
+import { parseArgs } from "node:util";
+import { randomUUID } from "node:crypto";
 import { homedir } from "node:os";
 import { resolve, dirname, relative, sep } from "node:path";
 
@@ -55,94 +59,161 @@ async function chooseScope() {
   }
 }
 
-async function install(files, cli = false) {
-  const args = process.argv.slice(2);
-  const flags = cli ? ["--global", "--preview"] : ["--global", "--apply"];
-  if (args.includes("--help") || args.some((a) => !flags.includes(a))) {
-    console.log(
-      cli
-        ? "banger [--global] [--preview]\nInstalls in the current project. Use --global for this account or --preview to inspect changes."
-        : "node banger.mjs [--global] [--apply]",
+function projectFolder(input, home) {
+  const folder =
+    input === "~" ? home : input.replace(/^~[\\/]/, () => home + "/");
+  if (!input || !statSync(folder, { throwIfNoEntry: false })?.isDirectory())
+    throw Error("Choose an existing project folder. No files written.");
+  const root = realpathSync(folder);
+  if (root === home || root === dirname(root))
+    throw Error(
+      "Choose a project folder or add --global for this account. No files written.",
     );
-    if (!args.includes("--help")) process.exitCode = 1;
-    return;
-  }
-  let global = args.includes("--global");
-  const apply = cli ? !args.includes("--preview") : args.includes("--apply");
+  return root;
+}
+
+async function destination(options) {
   const home = realpathSync(homedir());
-  let root = global ? home : realpathSync(process.cwd());
-  if (!global && (root === home || root === dirname(root))) {
-    if (!process.stdin.isTTY || !process.stdout.isTTY) {
-      console.error(
-        "Run from a project folder or add --global for this account. No files written.",
-      );
-      process.exitCode = 1;
-      return;
-    }
-    const choice = await chooseScope();
-    if (choice === 2) return console.log("Cancelled. No files written.");
-    global = choice === 0;
-    if (global) root = home;
-    else {
-      const reader = createInterface({
-        input: process.stdin,
-        output: process.stdout,
-      });
+  if (options.global) return { root: home, global: true };
+  if (options.cwd !== undefined)
+    return { root: projectFolder(options.cwd, home), global: false };
+  const root = realpathSync(process.cwd());
+  if (root !== home && root !== dirname(root)) return { root, global: false };
+  if (!process.stdin.isTTY || !process.stdout.isTTY || options.check)
+    throw Error(
+      "Use --cwd <project> or add --global for this account. No files written.",
+    );
+  const choice = await chooseScope();
+  if (choice === 2) return;
+  if (choice === 0) return { root: home, global: true };
+  const reader = createInterface({
+    input: process.stdin,
+    output: process.stdout,
+  });
+  try {
+    while (true) {
+      const input = (
+        await reader.question("Project folder (blank to cancel): ")
+      )
+        .trim()
+        .replace(/^(["'])(.*)\1$/, "$2");
+      if (!input) return;
       try {
-        const input = (
-          await reader.question("Project folder (blank to cancel): ")
-        )
-          .trim()
-          .replace(/^(["'])(.*)\1$/, "$2");
-        if (!input) return console.log("Cancelled. No files written.");
-        const folder =
-          input === "~" ? home : input.replace(/^~[\\/]/, () => home + "/");
-        if (!existsSync(folder) || !statSync(folder).isDirectory())
-          throw Error("Choose an existing project folder. No files written.");
-        root = realpathSync(folder);
-        if (root === home || root === dirname(root))
-          throw Error(
-            "Choose a project folder other than your home or filesystem root. No files written.",
-          );
-      } finally {
-        reader.close();
+        return { root: projectFolder(input, home), global: false };
+      } catch (error) {
+        console.error(error.message);
       }
     }
+  } finally {
+    reader.close();
   }
-  const kit = global ? ".banger/" : "";
-  const instructions = [
+}
+
+function updatePointer(old, instructions, global) {
+  const eol = old.includes("\r\n") ? "\r\n" : "\n";
+  const block = instructions.trimEnd().replaceAll("\n", eol);
+  const markers = old.match(/<!-- banger-ui:/g)?.length ?? 0;
+  if (!markers) return (old ? old + eol + eol : "") + block + eol;
+  if (markers !== 1) return null;
+  if (old.includes(block)) return old;
+  const legacy = [
+    "<!-- banger-ui:v1 -->",
     "For UI work, use Banger. Read " +
-      (global ? "~/.banger/" : "./.banger/") +
-      "AGENTS.md and follow the ui-director skill. Respect the current project rules.",
+      (global ? "~/" : "./") +
+      ".banger/AGENTS.md and follow the ui-director skill. Respect the current project rules.",
     global
       ? "Read shared guides, templates, references and skills under ~/.banger/. Keep project outputs and learnings in the current workspace."
       : "Use the project templates, design-intel and ui-system-docs folders.",
     "Choose the design for the user, preserve existing product conventions, and verify changes in a browser. Report any unavailable tools or missing evidence.",
-  ].join("\n");
-  const targets = new Map();
-  for (const [name, data] of Object.entries(files)) {
-    if (name === "AGENTS.md") {
-      targets.set(".banger/AGENTS.md", data);
-      continue;
+  ].join(eol);
+  if (!(eol + old + eol).includes(eol + legacy + eol)) return null;
+  return old.replace(legacy, block);
+}
+
+function writeChange({ path, data, old }) {
+  mkdirSync(dirname(path), { recursive: true });
+  if (old === null) {
+    writeFileSync(path, data, { flag: "wx" });
+  } else {
+    const tmp = path + "." + randomUUID() + ".tmp";
+    const stat = lstatSync(path);
+    if (
+      !stat.isFile() ||
+      stat.nlink !== 1 ||
+      readFileSync(path, "utf8") !== old
+    )
+      throw Error("Cannot safely update " + path);
+    writeFileSync(tmp, data, { flag: "wx", mode: stat.mode });
+    try {
+      renameSync(tmp, path);
+    } finally {
+      rmSync(tmp, { force: true });
     }
-    if (name === "CLAUDE.md" || name.endsWith("settings.json")) continue;
-    targets.set(kit + name, data);
   }
-  if (global) {
-    for (const [name, data] of Object.entries(files)) {
-      if (
-        name.startsWith(".agents/skills/") ||
-        name.startsWith(".claude/skills/")
-      )
-        targets.set(name, data);
-    }
+  if (readFileSync(path, "utf8") !== data)
+    throw Error("Verification failed: " + path);
+}
+
+async function install(files, pointer, cli = false) {
+  const flag = { type: "boolean" };
+  const { values: options } = parseArgs({
+    options: {
+      help: { ...flag, short: "h" },
+      version: { ...flag, short: "v" },
+      global: flag,
+      cwd: { type: "string" },
+      preview: flag,
+      "dry-run": flag,
+      check: flag,
+      verbose: flag,
+      "kit-only": flag,
+      ...(!cli && { apply: flag }),
+    },
+  });
+  if (options.version) return console.log("Banger UI 3.0.0");
+  if (options.help) {
+    console.log(
+      [
+        "Banger UI  ·  Install once, then ask for UI in your own words.",
+        cli
+          ? "banger [options]     Install in the current project."
+          : "node banger.mjs     Preview first. Add --apply to install.",
+        "  --global           All projects for this user on this device",
+        "  --cwd <folder>     Choose an existing project from anywhere",
+        "  --kit-only         Skip provider instruction files",
+        "  --preview          Show changes without writing (also --dry-run)",
+        "  --verbose          List every changed file",
+        "  --check            Verify the installation without writing",
+        "  -v, --version      Print the installer version",
+        "  -h, --help         Show this help",
+      ].join("\n"),
+    );
+    return;
   }
-  const rules = global
-    ? [".codex/AGENTS.md", ".claude/CLAUDE.md", ".gemini/GEMINI.md"]
-    : ["AGENTS.md", "CLAUDE.md", "GEMINI.md"];
-  const marker = "<!-- banger-ui:v1 -->";
+  if (options.global && options.cwd !== undefined)
+    throw Error("Choose either --cwd or --global.");
+  const preview = options.preview || options["dry-run"];
+  if ([options.apply, options.check, preview].filter(Boolean).length > 1)
+    throw Error("Choose one of --apply, --preview or --check.");
+  const apply = !options.check && !preview && (cli || options.apply);
+  const target = await destination(options);
+  if (!target) return console.log("Cancelled. No files written.");
+  const { root, global } = target;
+  const kit = ".agents/skills/banger-ui/";
+  const instructions = global ? pointer.replace(kit, "~/" + kit) : pointer;
+  const rules = options["kit-only"]
+    ? []
+    : global
+      ? [".codex/AGENTS.md", ".claude/CLAUDE.md", ".gemini/GEMINI.md"]
+      : ["AGENTS.md", "CLAUDE.md", "GEMINI.md"];
+  console.log(
+    "\nBanger UI  ·  " +
+      (options.check ? "Verify" : apply ? "Install" : "Preview"),
+  );
+  console.log(global ? "This device:" : "Project:", root);
+  console.log("Entry point:", resolve(root, kit, "SKILL.md"));
   const changes = [];
-  for (const name of [...targets.keys(), ...rules]) {
+  for (const name of [...Object.keys(files), ...rules]) {
     const path = resolve(root, name);
     const rel = relative(root, path);
     if (rel.startsWith("..") || resolve(root, rel) !== path)
@@ -150,55 +221,83 @@ async function install(files, cli = false) {
     let current = root;
     for (const part of rel.split(sep)) {
       current = resolve(current, part);
-      if (lstatSync(current, { throwIfNoEntry: false })?.isSymbolicLink())
-        throw Error("Refusing symlink " + current);
+      const stat = lstatSync(current, { throwIfNoEntry: false });
+      if (!stat) break;
+      if (stat.isSymbolicLink()) throw Error("Refusing symlink " + current);
+      if (
+        current === path
+          ? !stat.isFile() || stat.nlink !== 1
+          : !stat.isDirectory()
+      )
+        throw Error("Unsafe file or directory: " + current);
     }
     const old = existsSync(path) ? readFileSync(path, "utf8") : null;
-    const append = rules.includes(name);
-    if (append && old?.includes(marker)) continue;
-    const data = append
-      ? (old ? "\n\n" : "") + marker + "\n" + instructions + "\n"
-      : targets.get(name);
-    if (!append && old !== null) {
-      if (old !== data) {
-        console.error("Conflict, kept existing:", name);
-        process.exitCode = 1;
-      }
+    const rule = rules.includes(name);
+    const data = rule
+      ? updatePointer(old ?? "", instructions, global)
+      : files[name];
+    if (old === data && data !== null) continue;
+    if (data === null || (!rule && old !== null)) {
+      console.error("Conflict, kept existing:", name);
+      process.exitCode = 1;
       continue;
     }
-    changes.push({ path, name, data, old, append });
+    changes.push({ path, name, data, old, rule });
   }
-  console.log(global ? "This device:" : "Project:", root);
-  if (!apply || !cli)
-    for (const change of changes)
-      console.log(change.old === null ? "Add" : "Append", change.name);
+  const additions = changes.filter((c) => !c.rule).length;
+  console.log("Kit: 10 skills · 5 roles · templates and references");
+  if (additions) console.log("  Add", additions, "files under", kit);
+  for (const change of changes) {
+    if (change.rule || options.verbose)
+      console.log(change.old === null ? "  Add" : "  Update", change.name);
+  }
+  if (existsSync(resolve(root, ".banger/AGENTS.md")))
+    console.log(
+      "Older Banger files were left in place. Review them before removing any local changes.",
+    );
   if (process.exitCode) {
-    console.error("No files written. Resolve conflicts first.");
+    console.error("No files written. Review the conflicting files and retry.");
+    return;
+  }
+  if (options.check) {
+    if (changes.length) {
+      process.exitCode = 1;
+      console.error(
+        "Incomplete installation. Rerun without --check to install missing files.",
+      );
+    } else
+      console.log(
+        "Banger verified. All kit files and requested pointers match.",
+      );
     return;
   }
   if (!apply) {
     console.log(
       cli
-        ? "Preview only. Remove --preview to install."
+        ? "Preview only. Remove --preview or --dry-run to install."
         : "Preview only. Repeat with --apply to install.",
     );
     return;
   }
-  for (const { path, data, old } of changes) {
-    mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, data, { flag: old === null ? "wx" : "a" });
-    if (readFileSync(path, "utf8") !== (old ?? "") + data)
-      throw Error("Verification failed: " + path);
-  }
+  for (const change of changes) writeChange(change);
   console.log(
-    (cli ? "Banger installed. " : "") +
-      "Verified " +
-      changes.length +
-      " changes. Start a new session and describe the UI you want to build.",
+    changes.length ? "Banger installed." : "Banger is already installed.",
+    "Verified",
+    changes.length,
+    "changes.",
   );
+  console.log(
+    "Start a fresh session and try “Use Banger to improve the home page.”",
+  );
+  if (!rules.length)
+    console.log(
+      "If your tool skips skills, point it to the entry point above.",
+    );
 }
 
 function reportError(error) {
   console.error("Banger:", error.message);
+  if (error.code?.startsWith("ERR_PARSE_ARGS"))
+    console.error("Run with --help to see supported options.");
   process.exitCode = 1;
 }

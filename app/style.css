@@ -545,6 +545,9 @@ select {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.auto pre span {
+  white-space: nowrap;
+}
 .auto h2 {
   font-size: 1.6em;
   margin: 1.3em 0 0.6em;

@@ -17,7 +17,7 @@ export default function LibraryLayout({
       <footer>
         <a href="/">Home</a>
         <a href="/library/">Library</a>
-        <a href="https://github.com/samanx10/ui-lab">GitHub ↗</a>
+        <a href="https://github.com/samanx10/banger">GitHub ↗</a>
       </footer>
     </main>
   );

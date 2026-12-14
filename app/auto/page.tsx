@@ -11,6 +11,17 @@ export default function Auto() {
     git = scope === "GitHub repo";
   const cmd = installCommand + (machine ? " --global" : "");
   const prompt = setupPrompt(cmd);
+  const displayCommand = (
+    <>
+      {installCommand}
+      {machine && (
+        <>
+          {" "}
+          <span>--global</span>
+        </>
+      )}
+    </>
+  );
   return (
     <main className="auto">
       <header>
@@ -52,7 +63,7 @@ export default function Auto() {
                 ? "Open a local clone first. After installation, review the diff and commit the kit with your project. Pull it on other devices to share the same setup."
                 : "Open your project folder. Instructions and skills stay there for future sessions. Other projects are unchanged."}
           </p>
-          <pre>{cmd}</pre>
+          <pre>{displayCommand}</pre>
           <CopyButton
             label="Copy install command"
             value={cmd}
@@ -64,8 +75,27 @@ export default function Auto() {
             package if prompted. Works on macOS, Windows and Linux.
           </p>
           <details>
+            <summary>Where does it install?</summary>
+            <p>
+              All skills, roles and references live in{" "}
+              <code>{machine ? "~/" : ""}.agents/skills/banger-ui/</code>. Short
+              instructions point your tools there. Add <code>--kit-only</code>{" "}
+              to skip those instructions.
+            </p>
+            <p>Run this to check the installation without changing anything.</p>
+            <pre>
+              {displayCommand} <span>--check</span>
+            </pre>
+            <CopyButton
+              label="Copy verification command"
+              value={cmd + " --check"}
+            />
+          </details>
+          <details>
             <summary>Preview changes or install offline</summary>
-            <pre>{cmd} --preview</pre>
+            <pre>
+              {displayCommand} <span>--preview</span>
+            </pre>
             <p>
               To skip npx, download the standalone installer. Run the following
               from the folder where you want to install, replacing the filename
@@ -75,7 +105,16 @@ export default function Auto() {
               <Download size={16} />
               Download installer
             </a>
-            <pre>node banger.mjs{machine ? " --global" : ""} --apply</pre>
+            <pre>
+              node banger.mjs
+              {machine && (
+                <>
+                  {" "}
+                  <span>--global</span>
+                </>
+              )}{" "}
+              <span>--apply</span>
+            </pre>
           </details>
         </section>
         <aside>
@@ -102,8 +141,8 @@ export default function Auto() {
       <section>
         <h2>Start building</h2>
         <p>
-          Open a fresh session in your project. Try this request or write your
-          own.
+          Start a fresh session. Say “Use Banger” and describe the screen you
+          want. You can also ask for UI in your own words.
         </p>
         <blockquote>{example}</blockquote>
         <CopyButton label="Copy request" value={example} />
@@ -112,8 +151,8 @@ export default function Auto() {
           <p>
             Automatic use depends on your tool loading project instructions. Ask
             it to read{" "}
-            <code>{machine ? "~/.banger/" : ".banger/"}AGENTS.md</code> and
-            follow the linked skills. Browser checks require browser access.
+            <code>{machine ? "~/" : ""}.agents/skills/banger-ui/SKILL.md</code>{" "}
+            and follow the linked skills. Browser checks require browser access.
           </p>
         </details>
       </section>

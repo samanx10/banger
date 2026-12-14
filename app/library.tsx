@@ -41,7 +41,7 @@ const sections = {
 };
 type Group = keyof typeof sections;
 
-const repo = "https://github.com/samanx10/ui-lab";
+const repo = "https://github.com/samanx10/banger";
 const groups = Object.keys(sections) as Group[];
 const start = "quick-start";
 function QuickStart({ tool }: { tool: string }) {
@@ -79,7 +79,7 @@ function QuickStart({ tool }: { tool: string }) {
         Includes ten skills, five roles, project templates, references and
         guides.{" "}
         {mode === "strict"
-          ? "Includes executable hooks that can block actions or stop a session from finishing. Review .ui-hooks and tool settings before enabling. Requires Node.js and Git."
+          ? "Includes executable hooks that can block actions or stop a session from finishing. Review the kit’s .ui-hooks folder and tool settings before enabling. Requires Node.js and Git."
           : "No automatic hooks. Run reviews manually."}
       </p>
       <a className="primary" download href={"/kits/" + mode + ".zip"}>
@@ -89,20 +89,20 @@ function QuickStart({ tool }: { tool: string }) {
       <h3>2. Add it to your project</h3>
       <p>
         Extract the ZIP into a temporary folder. Show hidden files, then copy
-        the contents into your project root alongside your source. Merge
-        existing instruction and settings files by hand to preserve your rules.
+        the contents into your project root alongside your source. Merge the
+        included instruction and settings files with your own to preserve your
+        rules.
       </p>
       <pre>
-        {mode === "claude" || mode === "grok"
-          ? ".claude/skills/"
-          : ".agents/skills/"}
-        ui-director/SKILL.md{"\n"}AGENTS.md{"\n"}templates/{"\n"}design-intel/
-        {"\n"}ui-system-docs/
+        {
+          ".agents/skills/banger-ui/\n  SKILL.md\n  skills/\n  templates/\n  design-intel/\n  ui-system-docs/"
+        }
       </pre>
       <h3>3. Start a fresh session</h3>
       <p>
         Open your project and ask for what you want in your own words. If your
-        tool skips project instructions, ask it to read AGENTS.md first.
+        tool skips project instructions, point it to
+        .agents/skills/banger-ui/SKILL.md.
       </p>
       <blockquote>{example}</blockquote>
       <CopyButton label="Copy example" value={example} />
