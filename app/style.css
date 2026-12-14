@@ -122,6 +122,12 @@ footer a:hover,
 .actions {
   gap: 20px;
 }
+.github {
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
 .primary,
 .copy {
   background: var(--ink);
@@ -905,7 +911,7 @@ html {
 .mobile-menu {
   display: none;
 }
-@media (max-width: 940px) {
+@media (max-width: 1100px) {
   .hero header nav {
     display: none;
   }
