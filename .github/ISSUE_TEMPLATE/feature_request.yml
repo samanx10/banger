@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest a new skill, command, agent adapter or website improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and where does Banger fall short today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: Describe the change. For a new skill, say when an agent should use it and what "done" looks like.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Skills / kit
+        - Roles or slash commands
+        - Installer (install, update, uninstall, doctor)
+        - Quality hooks (strict mode)
+        - Website / library
+        - Other
+    validations:
+      required: true

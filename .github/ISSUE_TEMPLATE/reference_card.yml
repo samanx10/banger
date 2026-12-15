@@ -1,0 +1,53 @@
+name: Submit a design reference card
+description: Propose a new reference card for the library (a pattern, layout or product style worth learning from).
+labels: [reference-card]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reference cards describe *why* a design works, in our own words. Please read the
+        "Proposing a reference card" section of CONTRIBUTING.md first.
+
+        **Original diagrams only.** Do not attach screenshots, logos or assets from third-party
+        products. Describe the product and link to it; any image must be a diagram you made yourself.
+  - type: input
+    id: title
+    attributes:
+      label: Card title
+      placeholder: e.g. Dense data tables that stay readable
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Product or source it is based on
+      description: Name and public URL.
+    validations:
+      required: true
+  - type: textarea
+    id: lessons
+    attributes:
+      label: What an agent should learn from it
+      description: Concrete, checkable rules (spacing, hierarchy, states, motion), not adjectives.
+    validations:
+      required: true
+  - type: textarea
+    id: when
+    attributes:
+      label: When to use it and when not to
+    validations:
+      required: true
+  - type: textarea
+    id: diagram
+    attributes:
+      label: Diagram (optional)
+      description: Attach or sketch an original diagram (ASCII, SVG or an image you drew). No screenshots.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: Everything I attached is my own work, with no third-party screenshots or brand assets.
+          required: true
+        - label: I am fine with this card being published under the repo's MIT license.
+          required: true
