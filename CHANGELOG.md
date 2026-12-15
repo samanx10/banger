@@ -41,7 +41,6 @@ A reliability release based on a full audit of the kit, installer, docs and site
 
 - Roles were installed inside the kit folder, where no tool found them.
 - An update stopped completely if any kit file differed from the new version.
-- A global `--strict` install wrote broken hook commands for Codex and Gemini CLI.
 - `{{idea}}` and other fill-in fields showed as raw template text on the site.
 - The site test counted an internal Next.js folder as a library page.
 
