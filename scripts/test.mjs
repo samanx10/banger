@@ -264,12 +264,66 @@ test("--strict merges hooks into existing settings", () => {
   assert.ok(JSON.stringify(JSON.parse(read(project, ".codex/hooks.json"))).includes(KIT + ".ui-hooks/"));
   assert.ok(JSON.stringify(JSON.parse(read(project, ".gemini/settings.json"))).includes(KIT + ".ui-hooks/"));
   assert.match(run(), /already up to date/, "strict is remembered and not merged twice");
+  assert.match(run("doctor"), /Strict hooks: .*hook script found/);
+  for (const command of hookCommands(settings).filter((c) => c.includes(".ui-hooks/")))
+    assert.ok(command.includes("${CLAUDE_PROJECT_DIR}/" + KIT + ".ui-hooks/ui-hooks.mjs"), command);
+  for (const command of hookCommands(JSON.parse(read(project, ".codex/hooks.json"))))
+    assert.ok(command.includes("join(r,'" + KIT + ".ui-hooks/ui-hooks.mjs')"), command);
   assert.equal(read(project, ".claude/settings.json"), JSON.stringify(settings, null, 2) + "\n");
   writeFileSync(join(project, ".gemini/settings.json"), "{ not json");
   assert.match(run("update"), /\.gemini\/settings\.json: it is not valid JSON/);
   run("uninstall");
   assert.deepEqual(JSON.parse(read(project, ".claude/settings.json")), mine);
   assert.ok(!existsSync(join(project, ".codex/hooks.json")));
+});
+
+// Every hook command string (command and Codex's commandWindows) in a merged settings file.
+function hookCommands(settings) {
+  return Object.values(settings.hooks).flatMap((groups) =>
+    groups.flatMap((group) => group.hooks.flatMap((hook) => [hook.command, hook.commandWindows].filter(Boolean))),
+  );
+}
+
+test("--strict --global points every tool's hooks at the absolute kit script", () => {
+  const home = folder("strict-global-home");
+  for (const dir of [".claude", ".codex", ".gemini"]) mkdirSync(join(home, dir));
+  writeFileSync(join(home, ".gemini/settings.json"), JSON.stringify({ theme: "Dracula" })); // no "context" key
+  const run = runner(fixture, home, home);
+  run("--global", "--strict");
+  const script = home.replaceAll("\\", "/") + "/" + KIT + ".ui-hooks/ui-hooks.mjs";
+  assert.ok(existsSync(script));
+  const claude = JSON.parse(read(home, ".claude/settings.json"));
+  const codex = JSON.parse(read(home, ".codex/hooks.json"));
+  const gemini = JSON.parse(read(home, ".gemini/settings.json"));
+  assert.equal(gemini.theme, "Dracula");
+  assert.ok(!("context" in gemini), "no context key is added to Gemini settings");
+  assert.ok(claude.hooks.PreToolUse[0].hooks[0].onFailure === "continue", "onFailure is preserved");
+  assert.ok(codex.hooks.PreToolUse[0].hooks[0].commandWindows, "Codex commandWindows is preserved");
+  for (const [tool, settings] of [["claude", claude], ["codex", codex], ["gemini", gemini]]) {
+    const commands = hookCommands(settings);
+    assert.ok(commands.length >= 4, tool);
+    for (const command of commands) {
+      assert.ok(command.includes(script), tool + ": " + command);
+      assert.ok(!command.includes("CLAUDE_PROJECT_DIR") && !command.includes("join(r,"), tool + ": " + command);
+    }
+  }
+  // The rewritten node -e launchers still parse and run the absolute script (fails open with a note if not).
+  const repo = folder("strict-global-repo");
+  const input = JSON.stringify({ session_id: "t", cwd: repo, tool_name: "Bash", agent_type: "design-critic", tool_input: { command: "echo x > notes.txt" } });
+  for (const hook of [codex.hooks.PreToolUse[0].hooks[0], gemini.hooks.BeforeTool[0].hooks[0]]) {
+    const command = process.platform === "win32" && hook.commandWindows ? hook.commandWindows : hook.command;
+    const result = spawnSync(command, { shell: true, cwd: repo, input, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    assert.doesNotMatch(result.stderr, /ui-hooks not run|SyntaxError/, result.stderr);
+    assert.match(result.stdout, /deny/, "the hook ran: " + result.stdout + result.stderr);
+  }
+  const doctor = run("doctor", "--global");
+  assert.match(doctor, /Strict hooks: node not on PATH/, "the test PATH has no node");
+  assert.match(doctor, /hook script found/);
+  rmSync(join(home, KIT, ".ui-hooks/ui-hooks.mjs"));
+  assert.match(run("doctor", "--global"), /hook script not found/);
+  run("uninstall", "--global");
+  assert.deepEqual(JSON.parse(read(home, ".gemini/settings.json")), { theme: "Dracula" });
 });
 
 test("CRLF checkouts are not conflicts", () => {

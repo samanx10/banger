@@ -14,7 +14,7 @@ import {
 import { parseArgs } from "node:util";
 import { randomUUID, createHash } from "node:crypto";
 import { homedir } from "node:os";
-import { resolve, dirname, relative, sep, join, delimiter } from "node:path";
+import { resolve, dirname, relative, sep, join, delimiter, isAbsolute } from "node:path";
 
 import { emitKeypressEvents } from "node:readline";
 import { createInterface } from "node:readline/promises";
@@ -225,10 +225,16 @@ function stripPointer(old) {
 }
 
 // Hook commands point at .ui-hooks/; the scripts live inside the kit.
+// Three command forms: Claude `node "${CLAUDE_PROJECT_DIR}/.ui-hooks/…"`, and the Codex/Gemini
+// `node -e "…join(r,'.ui-hooks/ui-hooks.mjs')…"` launcher (also in Codex's commandWindows).
+// A global install points every form at the absolute ~/.agents/skills/banger-ui/.ui-hooks/ path.
+const LAUNCHER = /require\('path'\)\.join\(r,'\.ui-hooks\/([^']*)'\)/g;
 function hookSettings(text, global, home) {
   const base = global ? home.replaceAll("\\", "/") + "/" + KIT : null;
   const fix = (value) => {
     if (typeof value === "string") {
+      if (global && value.includes("join(r,'.ui-hooks/"))
+        return value.replace(LAUNCHER, (_, file) => "'" + (base + ".ui-hooks/" + file).replaceAll("'", "\\x27") + "'");
       if (global)
         return /"[^"]*\.ui-hooks\//.test(value)
           ? value.replace(/"[^"]*\.ui-hooks\//g, '"' + base + ".ui-hooks/")
@@ -243,6 +249,27 @@ function hookSettings(text, global, home) {
     return value;
   };
   return { hooks: fix(JSON.parse(text).hooks ?? {}) };
+}
+
+// Script paths named by the Banger hook commands in a merged settings file, resolved against the project.
+function hookScripts(root, text) {
+  let json;
+  try {
+    json = JSON.parse(text ?? "");
+  } catch {
+    return [];
+  }
+  const found = new Set();
+  const walk = (value, key) => {
+    if (typeof value === "string" && (key === "command" || key === "commandWindows"))
+      for (const [, path] of value.matchAll(/([^"'\s(,]*banger-ui\/\.ui-hooks\/ui-hooks\.mjs)/g)) {
+        const p = path.replace(/^\$\{?CLAUDE_PROJECT_DIR\}?/, root).replaceAll("\\x27", "'");
+        found.add(isAbsolute(p) ? p : resolve(root, p));
+      }
+    else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) walk(v, k);
+  };
+  walk(json);
+  return [...found];
 }
 
 const commandsIn = (group) => (group?.hooks ?? []).map((hook) => hook.command);
@@ -661,6 +688,32 @@ async function doctor(B, options, cli) {
         }
         parts.push(onPath(BINARIES[tool]) ? "installed on PATH" : "not on PATH");
         console.log("  " + TOOLS[tool] + ": " + parts.join(" · "));
+      }
+      if (manifest?.strict) {
+        // Hooks fail open, so a broken hook is silent in the agent. This is the only place it shows.
+        const scripts = [
+          ...new Set(
+            Object.keys(B.settings)
+              .filter((r) => tools.includes(toolOf(r)))
+              .flatMap((r) => hookScripts(root, readText(resolve(root, r)))),
+          ),
+        ];
+        const lost = scripts.filter((p) => !existsSync(p));
+        const node = onPath("node");
+        console.log(
+          "  Strict hooks: " +
+            (node ? "node on PATH" : "node not on PATH (the hooks can't run)") +
+            " · " +
+            (!scripts.length
+              ? "no hook commands found"
+              : lost.length
+                ? "hook script not found: " + lost.join(", ")
+                : "hook script found (" + scripts.map((p) => p.replaceAll("\\", "/")).join(", ") + ")"),
+        );
+        if (!node || lost.length || !scripts.length) {
+          problems++;
+          console.log("    Hooks fail open: until this is fixed they let every action through without checking it.");
+        }
       }
       console.log(
         "  Grok Build: no native Banger files (its agent folders are not verified); uses the AGENTS.md pointer if it reads one · " +
