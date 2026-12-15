@@ -96,7 +96,8 @@ Read every screen aloud; cut 30%; replace vague words; confirm empty/error/succe
 All of: critic total ≥ 85; no category below 60% of its weight; all QA hard gates pass; on the Full track, the latest usability test has no Blocker; director confirms the result matches the brief. (Quick track: no Gate 2; the builder's self-check evidence is the release check.) Director cannot override a failing critic score.
 
 ## Stage 12 — Retro & learn  *(ui-director with `ui-retro`)*
-- Write `design/RETRO.md`; update `design-intel/learnings/`; add strong new references to the taste library; propose (not silently apply) rule changes.
+Runs at the end of every Standard or Full task (not on Quick).
+- Write `design/RETRO.md`; update the project's `design-intel/learnings/` and append lessons that apply beyond this project to `~/.banger/learnings.md`; add strong new references to the taste library; propose (not silently apply) rule changes.
 - Deliver to you: summary, live/preview link, final screenshots, scores, known limitations.
 
 ---
