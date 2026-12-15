@@ -216,6 +216,19 @@ test('track: Standard does not require a usability report', () => {
   passingRound(r, 20);
   assert.equal(run(r, 'claude', 'gate', { stop_hook_active: false }).out, '');
 });
+test('track: design/TRACK "quick" (written by /banger-quick over a leftover file) skips the gate', () => {
+  const r = makeRepo(); startSession(r); put(r, 'design/TRACK', 'quick\n');
+  put(r, 'design/01-brief.md', '# 01 — Brief\n\nTrack: standard\n');
+  agentWrite(r, 'src/App.tsx', bigTsx, 10);
+  assert.equal(run(r, 'claude', 'gate', { stop_hook_active: false }).out, '', 'design/TRACK wins over the brief');
+});
+test('track: a "Track:" line in design/01-brief.md (template format) is honoured without design/TRACK', () => {
+  const tpl = readFileSync(join(REPO, 'agent-kit/templates/project-brief.md'), 'utf8').replace('{{standard|full}}', 'standard');
+  const r = makeRepo(); startSession(r); put(r, 'design/01-brief.md', tpl);
+  agentWrite(r, 'src/App.tsx', bigTsx, 10);
+  const res = run(r, 'claude', 'gate', { stop_hook_active: false });
+  assert.ok(blocked(res)); assert.match(res.json.reason, /standard track/);
+});
 test('escalation: an empty/touched ESCALATION.md does not bypass the gate', () => {
   const r = makeRepo(); startSession(r); put(r, 'design/TRACK', 'standard\n');
   agentWrite(r, 'src/App.tsx', bigTsx, 10);
