@@ -1,6 +1,7 @@
 # 01 — Brief: {{project}}
 
-Track: {{quick|standard|full}} (see AGENTS.md; also written to `design/TRACK`)
+Track: {{standard|full}}
+<!-- One of quick, standard, full (see AGENTS.md). Standard and Full also write the same word to design/TRACK, which wins if both exist; strict-mode hooks read design/TRACK, then this line. -->
 
 ## Product in one sentence
 

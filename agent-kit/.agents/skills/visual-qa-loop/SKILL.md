@@ -48,6 +48,8 @@ Dead/fake controls · placeholder content · emoji icons · serious/critical axe
 
 ## 6. Report
 `reviews/qa-round-N.md`: Gate summary line `hard_gates: PASS` or `hard_gates: FAIL` (the director checks it; strict-mode hooks read it if installed), a list of checks that couldn't run and what replaced them, hard-gate table (pass/fail + evidence path), defects with repro steps, screenshot index. Facts only — visual taste scoring belongs to the critic.
+**Evidence paths are mandatory:** cite every screenshot, axe file and log as a project-relative path written exactly as it exists, for example `evidence/round-N/home__default__375.png`, `evidence/round-N/axe.json` (or `axe-<screen>.json`), `evidence/round-N/console.txt`. Cite the axe JSON files whenever axe ran. Strict-mode hooks, if installed, reject a round whose reports cite files that don't exist, and any cited `axe*.json` with serious or critical violations.
+Who saves it: the Claude Code and Codex `qa-auditor` writes `reviews/qa-round-N.md` itself; the Gemini CLI one has no write tools, so it returns the text and the director saves it unchanged.
 
 ## Never
-Report "looks good" without file paths. Skip mobile. Capture only the happy path. Edit source code while acting as qa-auditor.
+Report "looks good" without project-relative `evidence/` file paths. Skip mobile. Capture only the happy path. Edit source code while acting as qa-auditor.

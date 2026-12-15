@@ -26,7 +26,7 @@ The installer registers these as native agents: `.claude/agents/<role>.md` (Clau
 | **Standard** | One new or reworked screen or feature, or a single page. | Short brief → adopt or check the design system → build → QA round → critic → fix → repeat | Yes, every round | Optional |
 | **Full** | New product, major flow, full redesign, a new product's landing page. | All `ui-director` stages 1–12: Gate 1, review rounds, Gate 2, retro | Yes, Gate 1 + every round | **Required** before release |
 
-For Standard and Full, write the track to `design/TRACK` (one word: `standard` or `full`). Move up a track as soon as the work grows: a Quick fix that needs a new screen becomes Standard; a Standard task that adds several screens or a new flow becomes Full. The owner can name a track ("quick", `/banger-quick`); honour it unless the change clearly doesn't fit it, and then say why.
+For Standard and Full, write the track to `design/TRACK` (one word: `standard` or `full`). Quick writes no design files; if `design/TRACK` is left over from an earlier task, set it to `quick`. Move up a track as soon as the work grows: a Quick fix that needs a new screen becomes Standard; a Standard task that adds several screens or a new flow becomes Full. The owner can name a track ("quick", `/banger-quick`); honour it unless the change clearly doesn't fit it, and then say why.
 
 ## Definition of done (hard rule)
 Never say a UI is done, finished, ready, polished or complete unless the items for its track are true. Each track includes the items of the tracks above it.
@@ -40,7 +40,8 @@ Never say a UI is done, finished, ready, polished or complete unless the items f
 **No browser tool at all?** Ask the owner for screenshots at 375 and 1440 (or to run the checks), and label the result "not visually verified". Never call it done.
 **No independent critic possible** (one tool, no subagents, no second session)? Deliver it as "built and self-checked; independent review pending" and tell the owner to run `/banger-critique <url>` in a fresh session or another tool.
 
-Quality hooks are **optional**. They are installed only in strict mode (`--strict`). Then stopping after UI changes without passing evidence is blocked, and you must write any owner question to `design/ESCALATION.md` before stopping. Without strict mode nothing enforces these rules but you. Never bypass or edit the hooks without owner approval.
+Quality hooks are **optional**. They are installed only in strict mode (`--strict`). Then stopping after Standard or Full UI changes is blocked until the latest review round passes and cites evidence that exists (project-relative paths such as `evidence/round-N/home__375.png`). To stop for an owner decision instead, write `design/ESCALATION.md` with a line `question: <the decision you need>` (20+ characters). Without strict mode nothing enforces these rules but you. Never bypass or edit the hooks without owner approval.
+**Who writes the reports:** in Claude Code the `design-critic` agent writes `reviews/critic-round-N.md` itself (strict mode rejects a critic report written by anyone else). In Gemini CLI and Codex the critic returns its text and the director saves it unchanged. Critic and QA reports cite every piece of evidence as a project-relative path under `evidence/` (screenshots, and `axe*.json` files when available).
 
 If you are not done, keep working. Do not stop to ask for review of partial work unless an approval gate below applies.
 
@@ -66,7 +67,7 @@ Before designing, look at the project: framework, styling approach, component li
 Templates are in the kit's `templates/`; copy them into the project before editing. If an input file a role needs is missing or incomplete, reject the hand-off and say what's missing — don't guess.
 
 ## Review loop (Standard and Full)
-Max 5 official rounds. Each round the builder fixes all hard-gate failures + the critic's top 5 (+ usability Blockers on Full). If the score rises < 2 points over two rounds, the critic must recommend a structural change. After 5 rounds without passing, `ui-director` escalates to the owner with screenshots, score history and two options.
+Max 5 official rounds. Each round the builder fixes all hard-gate failures + the critic's top 5 (+ usability Blockers on Full). If the score rises < 2 points over two rounds, the critic must recommend a structural change. After 5 rounds without passing, `ui-director` escalates to the owner with screenshots, score history and two options, writing the decision needed to `design/ESCALATION.md` as a `question:` line.
 `ui-director` cannot override a failing critic score.
 
 ## Approval gates — stop and ask the owner first

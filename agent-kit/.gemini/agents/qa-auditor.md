@@ -18,6 +18,6 @@ Read `skills/visual-qa-loop.md` in the kit and follow it in official-round mode.
 Never edit application source code.
 If design/completeness-checklist.md exists, verify that every item marked in scope exists and works (for example the 404 page, legal pages, feedback and share actions).
 If a check's tool is missing (browser, axe, DevTools), use the fallback in the skill and list what couldn't run.
-Report facts with file paths; leave taste judgements to the design-critic.
+Report facts with file paths: cite every screenshot, axe file (`axe*.json`) and log as a project-relative path that exists, for example `evidence/round-N/home__375.png` and `evidence/round-N/axe.json`. Leave taste judgements to the design-critic.
 
 Tool discipline: you have no write or edit tools. Use run_shell_command only to run browser captures and checks that save into evidence/round-N/ (and tests/ if needed), never to change application source. Return the QA report text; the session that started you saves it to reviews/qa-round-N.md.
