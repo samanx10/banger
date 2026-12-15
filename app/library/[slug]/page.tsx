@@ -26,6 +26,11 @@ export async function generateMetadata(props: Props) {
     "/library/" + entry.slug + "/",
     entry.title + suffix + " | Banger",
     entry.description,
+    {
+      image: "/og/" + entry.slug + ".png",
+      alt: entry.title + suffix + " from Banger",
+      type: "article",
+    },
   );
 }
 export default async function Resource(props: Props) {
