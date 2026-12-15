@@ -1,0 +1,789 @@
+{
+ "tags": [
+  "cli-v1",
+  "cli-v2",
+  "cli-v3"
+ ],
+ "files": {
+  ".agents/skills/banger-ui/.claude/agents/design-critic.md": [
+   "7a3861db508584f6d85dc874dc9d0e32a2568bbee27b1aca347b539053a4b74c"
+  ],
+  ".agents/skills/banger-ui/.claude/agents/qa-auditor.md": [
+   "a480076ec93e5e1f6a3281cbebc6a2634768a37523faccc5b54b62c54fa50164"
+  ],
+  ".agents/skills/banger-ui/.claude/agents/systems-designer.md": [
+   "c34e258d6ff8551bbe3782ee74ba69891400e36b6d0b92e10601c4555e9cd520"
+  ],
+  ".agents/skills/banger-ui/.claude/agents/ui-builder.md": [
+   "735c7f2a33f46f7a7bb2d78e9a51e89dfd3ad1dfa8b17f3cbf43a39dd7ce5913"
+  ],
+  ".agents/skills/banger-ui/.claude/agents/ui-director.md": [
+   "9314c56edf0353fa70bd86b6a13a0733fc0a4cdde2c0223739bcadfe22a1a4be"
+  ],
+  ".agents/skills/banger-ui/.codex/agents/design-critic.toml": [
+   "d0c04fc8ec2fca37f664a575f2f6d3c87d1673032d937a9055e273933c1e0d47"
+  ],
+  ".agents/skills/banger-ui/.codex/agents/qa-auditor.toml": [
+   "22213b3ffaf4a2a3a40662e4470ccb247f1ebcb55ccfe5bfdbd8aba3d87bbabd"
+  ],
+  ".agents/skills/banger-ui/.codex/agents/systems-designer.toml": [
+   "3bc00e5e6360bc90ea155f50a8846014c1d3de7dfac189b72c2e7bb24b057642"
+  ],
+  ".agents/skills/banger-ui/.codex/agents/ui-builder.toml": [
+   "6f4394cf2615e26f26174ff80e0422dba526c82015d202efefce44f6bddc0d64"
+  ],
+  ".agents/skills/banger-ui/.codex/agents/ui-director.toml": [
+   "fc8d09c2882d5f2a81438c827b45a88a8ef42f053147f08d8156bf83611d1ada"
+  ],
+  ".agents/skills/banger-ui/.gemini/agents/design-critic.md": [
+   "8e8e5a580a0d6eb35da36a3f2139d413ccd5d5988ece2455cdba34c6fb81b8d3"
+  ],
+  ".agents/skills/banger-ui/.gemini/agents/qa-auditor.md": [
+   "02f3b475ea9d50aa299a6915fc4707ed21021500a80ef87da70aa86e1f370d8b"
+  ],
+  ".agents/skills/banger-ui/.gemini/agents/systems-designer.md": [
+   "b4eca0a7315f40184502dc2bbb0a710d394dd4aedb24fced4309d9312620bc3f"
+  ],
+  ".agents/skills/banger-ui/.gemini/agents/ui-builder.md": [
+   "fcc7c64d3f7b21d33c2733d3f966ad388a12c14bd5300a7aa7de4316c4632dd6"
+  ],
+  ".agents/skills/banger-ui/.gemini/agents/ui-director.md": [
+   "34afb20b989accc19fec9bfa7905d46dd06b327a3b99840b0baee7f45dbc5712"
+  ],
+  ".agents/skills/banger-ui/AGENTS.md": [
+   "27407978d4376a3b9b7a30077e5bbe88d98d6b587aa21e31d2596c0e3d1489cd"
+  ],
+  ".agents/skills/banger-ui/SKILL.md": [
+   "a9799b5079132a94bf79e8add114cc02aed6652a01eb39fef9e142497febbc76"
+  ],
+  ".agents/skills/banger-ui/design-intel/learnings/LEARNINGS.md": [
+   "aff57f6b89e5d8d1b514f70bd124f834ec72c68cbb735267c02f04cd57414a27"
+  ],
+  ".agents/skills/banger-ui/design-intel/learnings/component-catalogue.md": [
+   "da0843d816b5d60a8cb19e6d92e377e5d5133cdd36eac9c1a8010fdc00c89925"
+  ],
+  ".agents/skills/banger-ui/design-intel/learnings/critic-recurring-issues.md": [
+   "d87e2ee50ac871bbfbc8b609b71e91353ccdb0f44802f4d38d8519fe3ffdc7b6"
+  ],
+  ".agents/skills/banger-ui/design-intel/learnings/instruction-changelog.md": [
+   "96dfa5c943b222dbe62eb03646f923bc27d31cceb8fe924f91dac95b0d159d92"
+  ],
+  ".agents/skills/banger-ui/design-intel/learnings/metrics.md": [
+   "45028b13b9807f4d4a5abc48586d555e47d4ee09a9b27f9a58f809168d51d6b4"
+  ],
+  ".agents/skills/banger-ui/design-intel/learnings/patterns.md": [
+   "91a24792f1d05bfa07a1b2b3261ec0b0f263d0aa75da7170782f1ddde051f674"
+  ],
+  ".agents/skills/banger-ui/design-intel/learnings/tool-scorecard.md": [
+   "1786cbe5242ee0852a7ccd8759ae7980fa14fd0e1fd0bb05c58f1fe1b7eaaa50"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/INDEX.md": [
+   "6fb2ef28672caf418ae4d76a21e7c70fa09745b8ee3223d22fd08b590dccfa22"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/README.md": [
+   "54ffbfb8a99be93bf761c13456c6996506ca738448e450fc433862aa3a6dd9e2"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/TAXONOMY.md": [
+   "303c82788883d48e7116f605bc9afc70d7bc802e593397557521130253565472"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/_TEMPLATE_card.md": [
+   "2bc667200b8072a44afed0170317127b2308bdd610754321b21fb7165c7057f6"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-001-linear-calm-density.md": [
+   "5bd567fde03bd69de038fb67e6abcaf90bdb44d1b901c98755a5ab3732ddfdcf"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-002-stripe-docs-progressive.md": [
+   "70c164edbccebbc83878053e56952504db147597290b89de826ec812a817cbf6"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-003-vercel-mono-accent.md": [
+   "2ed8815d606a41e8a1fdccb51e9cd3d891a11a8a651793518703b869aced371a"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-004-raycast-palette-delight.md": [
+   "561935b678fb3f07d39cdb227a456f462d8a80e82fd1a409eb49bcb9081a0136"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-005-apple-one-idea.md": [
+   "866b70b7545c4bc5547f2bda6e01a2247e2150e04c3d5ae7946c22bb310eb583"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-006-notion-blocks-empty.md": [
+   "647190947acab6c8b056abf351eed5fd7e10aa837add5edd8c59cb90e049ba03"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-007-teenage-engineering-system.md": [
+   "fb3d0dcb4a799caf150eeacf508209757682182a2284d26065f4bb6740451948"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-008-mercury-calm-money.md": [
+   "3fea860ab832c0b8f5c18d011fd502375f4dffd1a69bc4ddc410b019ef923a0e"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-009-attio-flexible-records.md": [
+   "215875d00e8745ad015bd9e88f86e62ca66e2cdabe81ad38b8c6410470a53fa2"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-010-superhuman-speed-teaching.md": [
+   "6949faa2c79a6c05239248911fa5e77399b0e7303d150858a84389b2a2c48c74"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-011-arc-rethink-pattern.md": [
+   "3b7e225e11342b3627ffe42c701708c3212aeffdb90d0b7429812ad2197fba1f"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-012-airbnb-trust-photography.md": [
+   "95f777f534bf5bc1dd054f78db4f562793eaf8ee609bd272123ef1996e9c442f"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-013-resend-editorial-devmarketing.md": [
+   "27671b65bec2ac98b6a7c47a55a97c478a37771d0c1a98fd6f90e2a4d5bcb414"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-014-cron-time-grid.md": [
+   "a71ace673240e70b188848ecf675eb221037145d8db6c71124de0632416c699c"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-015-framer-narrative-motion.md": [
+   "b9c73a233979438fd761a70eda19db24bc989ff96eefd4daa6329a39dcd0ce5a"
+  ],
+  ".agents/skills/banger-ui/design-intel/references/cards/seed-016-rauno-invisible-details.md": [
+   "309fc8c6e1ebf4935818ff00eb3c85a50f752a5f53f2460a84287f758c0f3821"
+  ],
+  ".agents/skills/banger-ui/skills/design-system-builder.md": [
+   "0998e33bc0944f3c4cefae5b9844738fd33660c8c2afb783d10806946d3a4c90"
+  ],
+  ".agents/skills/banger-ui/skills/owner-taste.md": [
+   "f70b5b134010dd09181be593819aecff9615115eb6d1af63e58b8f26132f3a2a"
+  ],
+  ".agents/skills/banger-ui/skills/product-completeness.md": [
+   "43156437e1375478b55c858148bd3f91a973fe9796dd1db685a926d8a7c8df02"
+  ],
+  ".agents/skills/banger-ui/skills/ruthless-critic.md": [
+   "bbd9c108d8e5f79a85fbe063a1ef75405eeb1b3b5423f18d7c50fe5ad0989bfe"
+  ],
+  ".agents/skills/banger-ui/skills/taste-engine.md": [
+   "14216c4502c872f0376bf80880efad201bf9622a81547a00399963fa577efeb1"
+  ],
+  ".agents/skills/banger-ui/skills/ui-director.md": [
+   "1a8c8f7ffe73870ee771d17fd07b100c11413f6e0c0e0202318fec20edd084ff"
+  ],
+  ".agents/skills/banger-ui/skills/ui-retro.md": [
+   "8424e3c471d7ede34b8ad1e714eb49df94445fbe65d7b29a737972bf43864570"
+  ],
+  ".agents/skills/banger-ui/skills/usability-test.md": [
+   "9b559a8e9fadf50a2cbdfb62072a8b527298e2373d8ae54c28214a716f624ddd"
+  ],
+  ".agents/skills/banger-ui/skills/ux-writing.md": [
+   "9ddd342d9b978d3c821bf7871278514d8ff312942923ae5606a2b0ab9c8af63c"
+  ],
+  ".agents/skills/banger-ui/skills/visual-qa-loop.md": [
+   "267d5252bdc60aefb21aa36a08726849b224901b8936fd6a07173c0643a22554"
+  ],
+  ".agents/skills/banger-ui/templates/DESIGN_SYSTEM.md": [
+   "2b61746b03ea6fcc4db988bf0980a21dea9e376990c6b6fc9dfa12583202fa24"
+  ],
+  ".agents/skills/banger-ui/templates/completeness-checklist.md": [
+   "20efa9007aff815404a6107e902e04ee0259168f7fa860c0afef9270b1372edb"
+  ],
+  ".agents/skills/banger-ui/templates/creative-direction.md": [
+   "49a7faed4b8113321890aff8782f751d196f0c465378f2b72748e55bef276d3c"
+  ],
+  ".agents/skills/banger-ui/templates/critic-report.md": [
+   "b288a5a4012a6e15556f67d6de7e9b26983da1f64e6e96c3b9d66469eee396b4"
+  ],
+  ".agents/skills/banger-ui/templates/golden-briefs.md": [
+   "dc5932beba3c46db51eba183828bf411a25212c8c180e29b6d70be25f8c3e406"
+  ],
+  ".agents/skills/banger-ui/templates/owner-taste.md": [
+   "2e93de464ede1d64263a0b5dbba2b15e94031322a3c527a9cf50da54a330c69f"
+  ],
+  ".agents/skills/banger-ui/templates/project-brief.md": [
+   "d42dc492bb30e73a7b03b01640b663404629f1734ae573c5d499a5585f9b009c"
+  ],
+  ".agents/skills/banger-ui/templates/qa-evidence.md": [
+   "60b1d7f7b524f1811300bd5b3e6a9fc917aaa50ba1431ac59e09cc57a7c285c2"
+  ],
+  ".agents/skills/banger-ui/templates/retro.md": [
+   "7a91609a91b41128bfefda216981a2844881260ce24f496e5c8247613616b5b6"
+  ],
+  ".agents/skills/banger-ui/templates/usability-report.md": [
+   "43fc0dccd3c8fcba2ec6f8d3844186de8e42a833d0827630b32ef5ca3b0d2f73"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/01_MASTER_INTELLIGENCE_REPORT.md": [
+   "2689b6647910d587c794d505faca8351ac31d9fb4ce90696f1deead4947bf85a"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/02_BEST_UI_CAPABILITY_STACK.md": [
+   "530fb0a791ccfb0c7448c55beb754d8949f047cac0f3680348f1ae12b7e54535"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/03_INSTALLATION_AND_SETUP.md": [
+   "7cd924ad8e7893dc3d676891444b32a75b069a4a68c5fb8630595bde552ded97"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/04_AGENT_ORCHESTRATION_ARCHITECTURE.md": [
+   "28a686495595fc1f6d55ea26f864f89d2704f3f14f6eaba6ee356d6ffbeedfed"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/05_MASTER_UI_WORKFLOW.md": [
+   "245df2d0928b824d011e2e80872af542f5a8a6676883421f7ab838208e0b3048"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/06_ANTI_SLOP_STANDARD.md": [
+   "02b2ca28511035f94995c9f90533eff8bc3454a04d4103ae137cdeffe6d45307"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/07_VISUAL_QA_AND_SCORING.md": [
+   "244168ef1ca4ee64701f10c0977b8237cf1fe5247231ec73ea5696a595343d9b"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/08_MASTER_PROMPT_LIBRARY.md": [
+   "426b4eef78a71aa11dd0a7aedca5f2d1e3aad943324013475233dd18c62734de"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/09_DESIGN_SYSTEM_PLAYBOOK.md": [
+   "2062cbb924eff5766424a60229cd20ea3574f8b85616d3ba905750cdb49957a2"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/10_2026_2027_UI_INTELLIGENCE_RADAR.md": [
+   "a8a9d3db0e59071669bf08d4b8bb824722ee41a593aacd8026abe110e85eaa4a"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/11_CAPABILITY_INVENTORY.md": [
+   "ed57277891e3a1d0ac35d67a3c3c361b756d9e296dece8cc4c424e0413dd9cf7"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/12_EXECUTIVE_QUICKSTART.md": [
+   "cb26b6060ff8eb7338f15f5023c9c2f0fc9f6e4369777d6021186a35e808599e"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/13_VISUAL_TASTE_ENGINE.md": [
+   "9792363e8e61a4fe61091f11a876e9e1448e632fc04cc907dc33650bd4a502f3"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/14_SELF_IMPROVING_INTELLIGENCE.md": [
+   "7ecae802ee5ee322f63515bcc8c5f0342f56fe5ac816464a64760f88001edf72"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/15_PRODUCT_COMPLETENESS_CATALOGUE.md": [
+   "2370f37fb10a3a2ada93b80d0eab7f310db99451acb3f7b9c2ca72bd2408af07"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/16_CROSS_TOOL_COMPATIBILITY.md": [
+   "a1f6788a9659ae22a7da6473b70c5d64876900846ceb216c43e24546aaf8b7aa"
+  ],
+  ".agents/skills/banger-ui/ui-system-docs/17_CHERRY_ON_TOP_UPGRADES.md": [
+   "50e93f199b958b1beafa7b433cf6534462d9bd31b73bf36519f72b2dbd577a85"
+  ],
+  ".agents/skills/design-system-builder/SKILL.md": [
+   "0998e33bc0944f3c4cefae5b9844738fd33660c8c2afb783d10806946d3a4c90"
+  ],
+  ".agents/skills/owner-taste/SKILL.md": [
+   "f70b5b134010dd09181be593819aecff9615115eb6d1af63e58b8f26132f3a2a"
+  ],
+  ".agents/skills/product-completeness/SKILL.md": [
+   "43156437e1375478b55c858148bd3f91a973fe9796dd1db685a926d8a7c8df02"
+  ],
+  ".agents/skills/ruthless-critic/SKILL.md": [
+   "bbd9c108d8e5f79a85fbe063a1ef75405eeb1b3b5423f18d7c50fe5ad0989bfe"
+  ],
+  ".agents/skills/taste-engine/SKILL.md": [
+   "14216c4502c872f0376bf80880efad201bf9622a81547a00399963fa577efeb1"
+  ],
+  ".agents/skills/ui-director/SKILL.md": [
+   "1a8c8f7ffe73870ee771d17fd07b100c11413f6e0c0e0202318fec20edd084ff"
+  ],
+  ".agents/skills/ui-retro/SKILL.md": [
+   "8424e3c471d7ede34b8ad1e714eb49df94445fbe65d7b29a737972bf43864570"
+  ],
+  ".agents/skills/usability-test/SKILL.md": [
+   "9b559a8e9fadf50a2cbdfb62072a8b527298e2373d8ae54c28214a716f624ddd"
+  ],
+  ".agents/skills/ux-writing/SKILL.md": [
+   "9ddd342d9b978d3c821bf7871278514d8ff312942923ae5606a2b0ab9c8af63c"
+  ],
+  ".agents/skills/visual-qa-loop/SKILL.md": [
+   "267d5252bdc60aefb21aa36a08726849b224901b8936fd6a07173c0643a22554"
+  ],
+  ".banger/.agents/skills/design-system-builder/SKILL.md": [
+   "0998e33bc0944f3c4cefae5b9844738fd33660c8c2afb783d10806946d3a4c90"
+  ],
+  ".banger/.agents/skills/owner-taste/SKILL.md": [
+   "f70b5b134010dd09181be593819aecff9615115eb6d1af63e58b8f26132f3a2a"
+  ],
+  ".banger/.agents/skills/product-completeness/SKILL.md": [
+   "43156437e1375478b55c858148bd3f91a973fe9796dd1db685a926d8a7c8df02"
+  ],
+  ".banger/.agents/skills/ruthless-critic/SKILL.md": [
+   "bbd9c108d8e5f79a85fbe063a1ef75405eeb1b3b5423f18d7c50fe5ad0989bfe"
+  ],
+  ".banger/.agents/skills/taste-engine/SKILL.md": [
+   "14216c4502c872f0376bf80880efad201bf9622a81547a00399963fa577efeb1"
+  ],
+  ".banger/.agents/skills/ui-director/SKILL.md": [
+   "1a8c8f7ffe73870ee771d17fd07b100c11413f6e0c0e0202318fec20edd084ff"
+  ],
+  ".banger/.agents/skills/ui-retro/SKILL.md": [
+   "8424e3c471d7ede34b8ad1e714eb49df94445fbe65d7b29a737972bf43864570"
+  ],
+  ".banger/.agents/skills/usability-test/SKILL.md": [
+   "9b559a8e9fadf50a2cbdfb62072a8b527298e2373d8ae54c28214a716f624ddd"
+  ],
+  ".banger/.agents/skills/ux-writing/SKILL.md": [
+   "9ddd342d9b978d3c821bf7871278514d8ff312942923ae5606a2b0ab9c8af63c"
+  ],
+  ".banger/.agents/skills/visual-qa-loop/SKILL.md": [
+   "267d5252bdc60aefb21aa36a08726849b224901b8936fd6a07173c0643a22554"
+  ],
+  ".banger/.claude/agents/design-critic.md": [
+   "7a3861db508584f6d85dc874dc9d0e32a2568bbee27b1aca347b539053a4b74c"
+  ],
+  ".banger/.claude/agents/qa-auditor.md": [
+   "a480076ec93e5e1f6a3281cbebc6a2634768a37523faccc5b54b62c54fa50164"
+  ],
+  ".banger/.claude/agents/systems-designer.md": [
+   "c34e258d6ff8551bbe3782ee74ba69891400e36b6d0b92e10601c4555e9cd520"
+  ],
+  ".banger/.claude/agents/ui-builder.md": [
+   "735c7f2a33f46f7a7bb2d78e9a51e89dfd3ad1dfa8b17f3cbf43a39dd7ce5913"
+  ],
+  ".banger/.claude/agents/ui-director.md": [
+   "9314c56edf0353fa70bd86b6a13a0733fc0a4cdde2c0223739bcadfe22a1a4be"
+  ],
+  ".banger/.claude/skills/design-system-builder/SKILL.md": [
+   "0998e33bc0944f3c4cefae5b9844738fd33660c8c2afb783d10806946d3a4c90"
+  ],
+  ".banger/.claude/skills/owner-taste/SKILL.md": [
+   "f70b5b134010dd09181be593819aecff9615115eb6d1af63e58b8f26132f3a2a"
+  ],
+  ".banger/.claude/skills/product-completeness/SKILL.md": [
+   "43156437e1375478b55c858148bd3f91a973fe9796dd1db685a926d8a7c8df02"
+  ],
+  ".banger/.claude/skills/ruthless-critic/SKILL.md": [
+   "bbd9c108d8e5f79a85fbe063a1ef75405eeb1b3b5423f18d7c50fe5ad0989bfe"
+  ],
+  ".banger/.claude/skills/taste-engine/SKILL.md": [
+   "14216c4502c872f0376bf80880efad201bf9622a81547a00399963fa577efeb1"
+  ],
+  ".banger/.claude/skills/ui-director/SKILL.md": [
+   "1a8c8f7ffe73870ee771d17fd07b100c11413f6e0c0e0202318fec20edd084ff"
+  ],
+  ".banger/.claude/skills/ui-retro/SKILL.md": [
+   "8424e3c471d7ede34b8ad1e714eb49df94445fbe65d7b29a737972bf43864570"
+  ],
+  ".banger/.claude/skills/usability-test/SKILL.md": [
+   "9b559a8e9fadf50a2cbdfb62072a8b527298e2373d8ae54c28214a716f624ddd"
+  ],
+  ".banger/.claude/skills/ux-writing/SKILL.md": [
+   "9ddd342d9b978d3c821bf7871278514d8ff312942923ae5606a2b0ab9c8af63c"
+  ],
+  ".banger/.claude/skills/visual-qa-loop/SKILL.md": [
+   "267d5252bdc60aefb21aa36a08726849b224901b8936fd6a07173c0643a22554"
+  ],
+  ".banger/.codex/agents/design-critic.toml": [
+   "d0c04fc8ec2fca37f664a575f2f6d3c87d1673032d937a9055e273933c1e0d47"
+  ],
+  ".banger/.codex/agents/qa-auditor.toml": [
+   "22213b3ffaf4a2a3a40662e4470ccb247f1ebcb55ccfe5bfdbd8aba3d87bbabd"
+  ],
+  ".banger/.codex/agents/systems-designer.toml": [
+   "3bc00e5e6360bc90ea155f50a8846014c1d3de7dfac189b72c2e7bb24b057642"
+  ],
+  ".banger/.codex/agents/ui-builder.toml": [
+   "6f4394cf2615e26f26174ff80e0422dba526c82015d202efefce44f6bddc0d64"
+  ],
+  ".banger/.codex/agents/ui-director.toml": [
+   "fc8d09c2882d5f2a81438c827b45a88a8ef42f053147f08d8156bf83611d1ada"
+  ],
+  ".banger/.gemini/agents/design-critic.md": [
+   "8e8e5a580a0d6eb35da36a3f2139d413ccd5d5988ece2455cdba34c6fb81b8d3"
+  ],
+  ".banger/.gemini/agents/qa-auditor.md": [
+   "02f3b475ea9d50aa299a6915fc4707ed21021500a80ef87da70aa86e1f370d8b"
+  ],
+  ".banger/.gemini/agents/systems-designer.md": [
+   "b4eca0a7315f40184502dc2bbb0a710d394dd4aedb24fced4309d9312620bc3f"
+  ],
+  ".banger/.gemini/agents/ui-builder.md": [
+   "fcc7c64d3f7b21d33c2733d3f966ad388a12c14bd5300a7aa7de4316c4632dd6"
+  ],
+  ".banger/.gemini/agents/ui-director.md": [
+   "34afb20b989accc19fec9bfa7905d46dd06b327a3b99840b0baee7f45dbc5712"
+  ],
+  ".banger/AGENTS.md": [
+   "3705fc73414149871fc90522b7477b37405846ff828257cbc86e4fbfc2f9fd54"
+  ],
+  ".banger/design-intel/learnings/LEARNINGS.md": [
+   "aff57f6b89e5d8d1b514f70bd124f834ec72c68cbb735267c02f04cd57414a27"
+  ],
+  ".banger/design-intel/learnings/component-catalogue.md": [
+   "da0843d816b5d60a8cb19e6d92e377e5d5133cdd36eac9c1a8010fdc00c89925"
+  ],
+  ".banger/design-intel/learnings/critic-recurring-issues.md": [
+   "d87e2ee50ac871bbfbc8b609b71e91353ccdb0f44802f4d38d8519fe3ffdc7b6"
+  ],
+  ".banger/design-intel/learnings/instruction-changelog.md": [
+   "96dfa5c943b222dbe62eb03646f923bc27d31cceb8fe924f91dac95b0d159d92"
+  ],
+  ".banger/design-intel/learnings/metrics.md": [
+   "45028b13b9807f4d4a5abc48586d555e47d4ee09a9b27f9a58f809168d51d6b4"
+  ],
+  ".banger/design-intel/learnings/patterns.md": [
+   "91a24792f1d05bfa07a1b2b3261ec0b0f263d0aa75da7170782f1ddde051f674"
+  ],
+  ".banger/design-intel/learnings/tool-scorecard.md": [
+   "1786cbe5242ee0852a7ccd8759ae7980fa14fd0e1fd0bb05c58f1fe1b7eaaa50"
+  ],
+  ".banger/design-intel/references/INDEX.md": [
+   "6fb2ef28672caf418ae4d76a21e7c70fa09745b8ee3223d22fd08b590dccfa22"
+  ],
+  ".banger/design-intel/references/README.md": [
+   "54ffbfb8a99be93bf761c13456c6996506ca738448e450fc433862aa3a6dd9e2"
+  ],
+  ".banger/design-intel/references/TAXONOMY.md": [
+   "303c82788883d48e7116f605bc9afc70d7bc802e593397557521130253565472"
+  ],
+  ".banger/design-intel/references/_TEMPLATE_card.md": [
+   "2bc667200b8072a44afed0170317127b2308bdd610754321b21fb7165c7057f6"
+  ],
+  ".banger/design-intel/references/cards/seed-001-linear-calm-density.md": [
+   "5bd567fde03bd69de038fb67e6abcaf90bdb44d1b901c98755a5ab3732ddfdcf"
+  ],
+  ".banger/design-intel/references/cards/seed-002-stripe-docs-progressive.md": [
+   "70c164edbccebbc83878053e56952504db147597290b89de826ec812a817cbf6"
+  ],
+  ".banger/design-intel/references/cards/seed-003-vercel-mono-accent.md": [
+   "2ed8815d606a41e8a1fdccb51e9cd3d891a11a8a651793518703b869aced371a"
+  ],
+  ".banger/design-intel/references/cards/seed-004-raycast-palette-delight.md": [
+   "561935b678fb3f07d39cdb227a456f462d8a80e82fd1a409eb49bcb9081a0136"
+  ],
+  ".banger/design-intel/references/cards/seed-005-apple-one-idea.md": [
+   "866b70b7545c4bc5547f2bda6e01a2247e2150e04c3d5ae7946c22bb310eb583"
+  ],
+  ".banger/design-intel/references/cards/seed-006-notion-blocks-empty.md": [
+   "647190947acab6c8b056abf351eed5fd7e10aa837add5edd8c59cb90e049ba03"
+  ],
+  ".banger/design-intel/references/cards/seed-007-teenage-engineering-system.md": [
+   "fb3d0dcb4a799caf150eeacf508209757682182a2284d26065f4bb6740451948"
+  ],
+  ".banger/design-intel/references/cards/seed-008-mercury-calm-money.md": [
+   "3fea860ab832c0b8f5c18d011fd502375f4dffd1a69bc4ddc410b019ef923a0e"
+  ],
+  ".banger/design-intel/references/cards/seed-009-attio-flexible-records.md": [
+   "215875d00e8745ad015bd9e88f86e62ca66e2cdabe81ad38b8c6410470a53fa2"
+  ],
+  ".banger/design-intel/references/cards/seed-010-superhuman-speed-teaching.md": [
+   "6949faa2c79a6c05239248911fa5e77399b0e7303d150858a84389b2a2c48c74"
+  ],
+  ".banger/design-intel/references/cards/seed-011-arc-rethink-pattern.md": [
+   "3b7e225e11342b3627ffe42c701708c3212aeffdb90d0b7429812ad2197fba1f"
+  ],
+  ".banger/design-intel/references/cards/seed-012-airbnb-trust-photography.md": [
+   "95f777f534bf5bc1dd054f78db4f562793eaf8ee609bd272123ef1996e9c442f"
+  ],
+  ".banger/design-intel/references/cards/seed-013-resend-editorial-devmarketing.md": [
+   "27671b65bec2ac98b6a7c47a55a97c478a37771d0c1a98fd6f90e2a4d5bcb414"
+  ],
+  ".banger/design-intel/references/cards/seed-014-cron-time-grid.md": [
+   "a71ace673240e70b188848ecf675eb221037145d8db6c71124de0632416c699c"
+  ],
+  ".banger/design-intel/references/cards/seed-015-framer-narrative-motion.md": [
+   "b9c73a233979438fd761a70eda19db24bc989ff96eefd4daa6329a39dcd0ce5a"
+  ],
+  ".banger/design-intel/references/cards/seed-016-rauno-invisible-details.md": [
+   "309fc8c6e1ebf4935818ff00eb3c85a50f752a5f53f2460a84287f758c0f3821"
+  ],
+  ".banger/templates/DESIGN_SYSTEM.md": [
+   "2b61746b03ea6fcc4db988bf0980a21dea9e376990c6b6fc9dfa12583202fa24"
+  ],
+  ".banger/templates/completeness-checklist.md": [
+   "20efa9007aff815404a6107e902e04ee0259168f7fa860c0afef9270b1372edb"
+  ],
+  ".banger/templates/creative-direction.md": [
+   "49a7faed4b8113321890aff8782f751d196f0c465378f2b72748e55bef276d3c"
+  ],
+  ".banger/templates/critic-report.md": [
+   "b288a5a4012a6e15556f67d6de7e9b26983da1f64e6e96c3b9d66469eee396b4"
+  ],
+  ".banger/templates/golden-briefs.md": [
+   "dc5932beba3c46db51eba183828bf411a25212c8c180e29b6d70be25f8c3e406"
+  ],
+  ".banger/templates/owner-taste.md": [
+   "2e93de464ede1d64263a0b5dbba2b15e94031322a3c527a9cf50da54a330c69f"
+  ],
+  ".banger/templates/project-brief.md": [
+   "d42dc492bb30e73a7b03b01640b663404629f1734ae573c5d499a5585f9b009c"
+  ],
+  ".banger/templates/qa-evidence.md": [
+   "60b1d7f7b524f1811300bd5b3e6a9fc917aaa50ba1431ac59e09cc57a7c285c2"
+  ],
+  ".banger/templates/retro.md": [
+   "7a91609a91b41128bfefda216981a2844881260ce24f496e5c8247613616b5b6"
+  ],
+  ".banger/templates/usability-report.md": [
+   "43fc0dccd3c8fcba2ec6f8d3844186de8e42a833d0827630b32ef5ca3b0d2f73"
+  ],
+  ".banger/ui-system-docs/01_MASTER_INTELLIGENCE_REPORT.md": [
+   "2689b6647910d587c794d505faca8351ac31d9fb4ce90696f1deead4947bf85a"
+  ],
+  ".banger/ui-system-docs/02_BEST_UI_CAPABILITY_STACK.md": [
+   "530fb0a791ccfb0c7448c55beb754d8949f047cac0f3680348f1ae12b7e54535"
+  ],
+  ".banger/ui-system-docs/03_INSTALLATION_AND_SETUP.md": [
+   "7cd924ad8e7893dc3d676891444b32a75b069a4a68c5fb8630595bde552ded97"
+  ],
+  ".banger/ui-system-docs/04_AGENT_ORCHESTRATION_ARCHITECTURE.md": [
+   "28a686495595fc1f6d55ea26f864f89d2704f3f14f6eaba6ee356d6ffbeedfed"
+  ],
+  ".banger/ui-system-docs/05_MASTER_UI_WORKFLOW.md": [
+   "245df2d0928b824d011e2e80872af542f5a8a6676883421f7ab838208e0b3048"
+  ],
+  ".banger/ui-system-docs/06_ANTI_SLOP_STANDARD.md": [
+   "02b2ca28511035f94995c9f90533eff8bc3454a04d4103ae137cdeffe6d45307"
+  ],
+  ".banger/ui-system-docs/07_VISUAL_QA_AND_SCORING.md": [
+   "244168ef1ca4ee64701f10c0977b8237cf1fe5247231ec73ea5696a595343d9b"
+  ],
+  ".banger/ui-system-docs/08_MASTER_PROMPT_LIBRARY.md": [
+   "426b4eef78a71aa11dd0a7aedca5f2d1e3aad943324013475233dd18c62734de"
+  ],
+  ".banger/ui-system-docs/09_DESIGN_SYSTEM_PLAYBOOK.md": [
+   "2062cbb924eff5766424a60229cd20ea3574f8b85616d3ba905750cdb49957a2"
+  ],
+  ".banger/ui-system-docs/10_2026_2027_UI_INTELLIGENCE_RADAR.md": [
+   "a8a9d3db0e59071669bf08d4b8bb824722ee41a593aacd8026abe110e85eaa4a"
+  ],
+  ".banger/ui-system-docs/11_CAPABILITY_INVENTORY.md": [
+   "ed57277891e3a1d0ac35d67a3c3c361b756d9e296dece8cc4c424e0413dd9cf7"
+  ],
+  ".banger/ui-system-docs/12_EXECUTIVE_QUICKSTART.md": [
+   "cb26b6060ff8eb7338f15f5023c9c2f0fc9f6e4369777d6021186a35e808599e"
+  ],
+  ".banger/ui-system-docs/13_VISUAL_TASTE_ENGINE.md": [
+   "9792363e8e61a4fe61091f11a876e9e1448e632fc04cc907dc33650bd4a502f3"
+  ],
+  ".banger/ui-system-docs/14_SELF_IMPROVING_INTELLIGENCE.md": [
+   "7ecae802ee5ee322f63515bcc8c5f0342f56fe5ac816464a64760f88001edf72"
+  ],
+  ".banger/ui-system-docs/15_PRODUCT_COMPLETENESS_CATALOGUE.md": [
+   "2370f37fb10a3a2ada93b80d0eab7f310db99451acb3f7b9c2ca72bd2408af07"
+  ],
+  ".banger/ui-system-docs/16_CROSS_TOOL_COMPATIBILITY.md": [
+   "a1f6788a9659ae22a7da6473b70c5d64876900846ceb216c43e24546aaf8b7aa"
+  ],
+  ".banger/ui-system-docs/17_CHERRY_ON_TOP_UPGRADES.md": [
+   "50e93f199b958b1beafa7b433cf6534462d9bd31b73bf36519f72b2dbd577a85"
+  ],
+  ".claude/agents/design-critic.md": [
+   "7a3861db508584f6d85dc874dc9d0e32a2568bbee27b1aca347b539053a4b74c"
+  ],
+  ".claude/agents/qa-auditor.md": [
+   "a480076ec93e5e1f6a3281cbebc6a2634768a37523faccc5b54b62c54fa50164"
+  ],
+  ".claude/agents/systems-designer.md": [
+   "c34e258d6ff8551bbe3782ee74ba69891400e36b6d0b92e10601c4555e9cd520"
+  ],
+  ".claude/agents/ui-builder.md": [
+   "735c7f2a33f46f7a7bb2d78e9a51e89dfd3ad1dfa8b17f3cbf43a39dd7ce5913"
+  ],
+  ".claude/agents/ui-director.md": [
+   "9314c56edf0353fa70bd86b6a13a0733fc0a4cdde2c0223739bcadfe22a1a4be"
+  ],
+  ".claude/skills/design-system-builder/SKILL.md": [
+   "0998e33bc0944f3c4cefae5b9844738fd33660c8c2afb783d10806946d3a4c90"
+  ],
+  ".claude/skills/owner-taste/SKILL.md": [
+   "f70b5b134010dd09181be593819aecff9615115eb6d1af63e58b8f26132f3a2a"
+  ],
+  ".claude/skills/product-completeness/SKILL.md": [
+   "43156437e1375478b55c858148bd3f91a973fe9796dd1db685a926d8a7c8df02"
+  ],
+  ".claude/skills/ruthless-critic/SKILL.md": [
+   "bbd9c108d8e5f79a85fbe063a1ef75405eeb1b3b5423f18d7c50fe5ad0989bfe"
+  ],
+  ".claude/skills/taste-engine/SKILL.md": [
+   "14216c4502c872f0376bf80880efad201bf9622a81547a00399963fa577efeb1"
+  ],
+  ".claude/skills/ui-director/SKILL.md": [
+   "1a8c8f7ffe73870ee771d17fd07b100c11413f6e0c0e0202318fec20edd084ff"
+  ],
+  ".claude/skills/ui-retro/SKILL.md": [
+   "8424e3c471d7ede34b8ad1e714eb49df94445fbe65d7b29a737972bf43864570"
+  ],
+  ".claude/skills/usability-test/SKILL.md": [
+   "9b559a8e9fadf50a2cbdfb62072a8b527298e2373d8ae54c28214a716f624ddd"
+  ],
+  ".claude/skills/ux-writing/SKILL.md": [
+   "9ddd342d9b978d3c821bf7871278514d8ff312942923ae5606a2b0ab9c8af63c"
+  ],
+  ".claude/skills/visual-qa-loop/SKILL.md": [
+   "267d5252bdc60aefb21aa36a08726849b224901b8936fd6a07173c0643a22554"
+  ],
+  ".codex/agents/design-critic.toml": [
+   "d0c04fc8ec2fca37f664a575f2f6d3c87d1673032d937a9055e273933c1e0d47"
+  ],
+  ".codex/agents/qa-auditor.toml": [
+   "22213b3ffaf4a2a3a40662e4470ccb247f1ebcb55ccfe5bfdbd8aba3d87bbabd"
+  ],
+  ".codex/agents/systems-designer.toml": [
+   "3bc00e5e6360bc90ea155f50a8846014c1d3de7dfac189b72c2e7bb24b057642"
+  ],
+  ".codex/agents/ui-builder.toml": [
+   "6f4394cf2615e26f26174ff80e0422dba526c82015d202efefce44f6bddc0d64"
+  ],
+  ".codex/agents/ui-director.toml": [
+   "fc8d09c2882d5f2a81438c827b45a88a8ef42f053147f08d8156bf83611d1ada"
+  ],
+  ".gemini/agents/design-critic.md": [
+   "8e8e5a580a0d6eb35da36a3f2139d413ccd5d5988ece2455cdba34c6fb81b8d3"
+  ],
+  ".gemini/agents/qa-auditor.md": [
+   "02f3b475ea9d50aa299a6915fc4707ed21021500a80ef87da70aa86e1f370d8b"
+  ],
+  ".gemini/agents/systems-designer.md": [
+   "b4eca0a7315f40184502dc2bbb0a710d394dd4aedb24fced4309d9312620bc3f"
+  ],
+  ".gemini/agents/ui-builder.md": [
+   "fcc7c64d3f7b21d33c2733d3f966ad388a12c14bd5300a7aa7de4316c4632dd6"
+  ],
+  ".gemini/agents/ui-director.md": [
+   "34afb20b989accc19fec9bfa7905d46dd06b327a3b99840b0baee7f45dbc5712"
+  ],
+  "design-intel/learnings/LEARNINGS.md": [
+   "aff57f6b89e5d8d1b514f70bd124f834ec72c68cbb735267c02f04cd57414a27"
+  ],
+  "design-intel/learnings/component-catalogue.md": [
+   "da0843d816b5d60a8cb19e6d92e377e5d5133cdd36eac9c1a8010fdc00c89925"
+  ],
+  "design-intel/learnings/critic-recurring-issues.md": [
+   "d87e2ee50ac871bbfbc8b609b71e91353ccdb0f44802f4d38d8519fe3ffdc7b6"
+  ],
+  "design-intel/learnings/instruction-changelog.md": [
+   "96dfa5c943b222dbe62eb03646f923bc27d31cceb8fe924f91dac95b0d159d92"
+  ],
+  "design-intel/learnings/metrics.md": [
+   "45028b13b9807f4d4a5abc48586d555e47d4ee09a9b27f9a58f809168d51d6b4"
+  ],
+  "design-intel/learnings/patterns.md": [
+   "91a24792f1d05bfa07a1b2b3261ec0b0f263d0aa75da7170782f1ddde051f674"
+  ],
+  "design-intel/learnings/tool-scorecard.md": [
+   "1786cbe5242ee0852a7ccd8759ae7980fa14fd0e1fd0bb05c58f1fe1b7eaaa50"
+  ],
+  "design-intel/references/INDEX.md": [
+   "6fb2ef28672caf418ae4d76a21e7c70fa09745b8ee3223d22fd08b590dccfa22"
+  ],
+  "design-intel/references/README.md": [
+   "54ffbfb8a99be93bf761c13456c6996506ca738448e450fc433862aa3a6dd9e2"
+  ],
+  "design-intel/references/TAXONOMY.md": [
+   "303c82788883d48e7116f605bc9afc70d7bc802e593397557521130253565472"
+  ],
+  "design-intel/references/_TEMPLATE_card.md": [
+   "2bc667200b8072a44afed0170317127b2308bdd610754321b21fb7165c7057f6"
+  ],
+  "design-intel/references/cards/seed-001-linear-calm-density.md": [
+   "5bd567fde03bd69de038fb67e6abcaf90bdb44d1b901c98755a5ab3732ddfdcf"
+  ],
+  "design-intel/references/cards/seed-002-stripe-docs-progressive.md": [
+   "70c164edbccebbc83878053e56952504db147597290b89de826ec812a817cbf6"
+  ],
+  "design-intel/references/cards/seed-003-vercel-mono-accent.md": [
+   "2ed8815d606a41e8a1fdccb51e9cd3d891a11a8a651793518703b869aced371a"
+  ],
+  "design-intel/references/cards/seed-004-raycast-palette-delight.md": [
+   "561935b678fb3f07d39cdb227a456f462d8a80e82fd1a409eb49bcb9081a0136"
+  ],
+  "design-intel/references/cards/seed-005-apple-one-idea.md": [
+   "866b70b7545c4bc5547f2bda6e01a2247e2150e04c3d5ae7946c22bb310eb583"
+  ],
+  "design-intel/references/cards/seed-006-notion-blocks-empty.md": [
+   "647190947acab6c8b056abf351eed5fd7e10aa837add5edd8c59cb90e049ba03"
+  ],
+  "design-intel/references/cards/seed-007-teenage-engineering-system.md": [
+   "fb3d0dcb4a799caf150eeacf508209757682182a2284d26065f4bb6740451948"
+  ],
+  "design-intel/references/cards/seed-008-mercury-calm-money.md": [
+   "3fea860ab832c0b8f5c18d011fd502375f4dffd1a69bc4ddc410b019ef923a0e"
+  ],
+  "design-intel/references/cards/seed-009-attio-flexible-records.md": [
+   "215875d00e8745ad015bd9e88f86e62ca66e2cdabe81ad38b8c6410470a53fa2"
+  ],
+  "design-intel/references/cards/seed-010-superhuman-speed-teaching.md": [
+   "6949faa2c79a6c05239248911fa5e77399b0e7303d150858a84389b2a2c48c74"
+  ],
+  "design-intel/references/cards/seed-011-arc-rethink-pattern.md": [
+   "3b7e225e11342b3627ffe42c701708c3212aeffdb90d0b7429812ad2197fba1f"
+  ],
+  "design-intel/references/cards/seed-012-airbnb-trust-photography.md": [
+   "95f777f534bf5bc1dd054f78db4f562793eaf8ee609bd272123ef1996e9c442f"
+  ],
+  "design-intel/references/cards/seed-013-resend-editorial-devmarketing.md": [
+   "27671b65bec2ac98b6a7c47a55a97c478a37771d0c1a98fd6f90e2a4d5bcb414"
+  ],
+  "design-intel/references/cards/seed-014-cron-time-grid.md": [
+   "a71ace673240e70b188848ecf675eb221037145d8db6c71124de0632416c699c"
+  ],
+  "design-intel/references/cards/seed-015-framer-narrative-motion.md": [
+   "b9c73a233979438fd761a70eda19db24bc989ff96eefd4daa6329a39dcd0ce5a"
+  ],
+  "design-intel/references/cards/seed-016-rauno-invisible-details.md": [
+   "309fc8c6e1ebf4935818ff00eb3c85a50f752a5f53f2460a84287f758c0f3821"
+  ],
+  "templates/DESIGN_SYSTEM.md": [
+   "2b61746b03ea6fcc4db988bf0980a21dea9e376990c6b6fc9dfa12583202fa24"
+  ],
+  "templates/completeness-checklist.md": [
+   "20efa9007aff815404a6107e902e04ee0259168f7fa860c0afef9270b1372edb"
+  ],
+  "templates/creative-direction.md": [
+   "49a7faed4b8113321890aff8782f751d196f0c465378f2b72748e55bef276d3c"
+  ],
+  "templates/critic-report.md": [
+   "b288a5a4012a6e15556f67d6de7e9b26983da1f64e6e96c3b9d66469eee396b4"
+  ],
+  "templates/golden-briefs.md": [
+   "dc5932beba3c46db51eba183828bf411a25212c8c180e29b6d70be25f8c3e406"
+  ],
+  "templates/owner-taste.md": [
+   "2e93de464ede1d64263a0b5dbba2b15e94031322a3c527a9cf50da54a330c69f"
+  ],
+  "templates/project-brief.md": [
+   "d42dc492bb30e73a7b03b01640b663404629f1734ae573c5d499a5585f9b009c"
+  ],
+  "templates/qa-evidence.md": [
+   "60b1d7f7b524f1811300bd5b3e6a9fc917aaa50ba1431ac59e09cc57a7c285c2"
+  ],
+  "templates/retro.md": [
+   "7a91609a91b41128bfefda216981a2844881260ce24f496e5c8247613616b5b6"
+  ],
+  "templates/usability-report.md": [
+   "43fc0dccd3c8fcba2ec6f8d3844186de8e42a833d0827630b32ef5ca3b0d2f73"
+  ],
+  "ui-system-docs/01_MASTER_INTELLIGENCE_REPORT.md": [
+   "2689b6647910d587c794d505faca8351ac31d9fb4ce90696f1deead4947bf85a"
+  ],
+  "ui-system-docs/02_BEST_UI_CAPABILITY_STACK.md": [
+   "530fb0a791ccfb0c7448c55beb754d8949f047cac0f3680348f1ae12b7e54535"
+  ],
+  "ui-system-docs/03_INSTALLATION_AND_SETUP.md": [
+   "7cd924ad8e7893dc3d676891444b32a75b069a4a68c5fb8630595bde552ded97"
+  ],
+  "ui-system-docs/04_AGENT_ORCHESTRATION_ARCHITECTURE.md": [
+   "28a686495595fc1f6d55ea26f864f89d2704f3f14f6eaba6ee356d6ffbeedfed"
+  ],
+  "ui-system-docs/05_MASTER_UI_WORKFLOW.md": [
+   "245df2d0928b824d011e2e80872af542f5a8a6676883421f7ab838208e0b3048"
+  ],
+  "ui-system-docs/06_ANTI_SLOP_STANDARD.md": [
+   "02b2ca28511035f94995c9f90533eff8bc3454a04d4103ae137cdeffe6d45307"
+  ],
+  "ui-system-docs/07_VISUAL_QA_AND_SCORING.md": [
+   "244168ef1ca4ee64701f10c0977b8237cf1fe5247231ec73ea5696a595343d9b"
+  ],
+  "ui-system-docs/08_MASTER_PROMPT_LIBRARY.md": [
+   "426b4eef78a71aa11dd0a7aedca5f2d1e3aad943324013475233dd18c62734de"
+  ],
+  "ui-system-docs/09_DESIGN_SYSTEM_PLAYBOOK.md": [
+   "2062cbb924eff5766424a60229cd20ea3574f8b85616d3ba905750cdb49957a2"
+  ],
+  "ui-system-docs/10_2026_2027_UI_INTELLIGENCE_RADAR.md": [
+   "a8a9d3db0e59071669bf08d4b8bb824722ee41a593aacd8026abe110e85eaa4a"
+  ],
+  "ui-system-docs/11_CAPABILITY_INVENTORY.md": [
+   "ed57277891e3a1d0ac35d67a3c3c361b756d9e296dece8cc4c424e0413dd9cf7"
+  ],
+  "ui-system-docs/12_EXECUTIVE_QUICKSTART.md": [
+   "cb26b6060ff8eb7338f15f5023c9c2f0fc9f6e4369777d6021186a35e808599e"
+  ],
+  "ui-system-docs/13_VISUAL_TASTE_ENGINE.md": [
+   "9792363e8e61a4fe61091f11a876e9e1448e632fc04cc907dc33650bd4a502f3"
+  ],
+  "ui-system-docs/14_SELF_IMPROVING_INTELLIGENCE.md": [
+   "7ecae802ee5ee322f63515bcc8c5f0342f56fe5ac816464a64760f88001edf72"
+  ],
+  "ui-system-docs/15_PRODUCT_COMPLETENESS_CATALOGUE.md": [
+   "2370f37fb10a3a2ada93b80d0eab7f310db99451acb3f7b9c2ca72bd2408af07"
+  ],
+  "ui-system-docs/16_CROSS_TOOL_COMPATIBILITY.md": [
+   "a1f6788a9659ae22a7da6473b70c5d64876900846ceb216c43e24546aaf8b7aa"
+  ],
+  "ui-system-docs/17_CHERRY_ON_TOP_UPGRADES.md": [
+   "50e93f199b958b1beafa7b433cf6534462d9bd31b73bf36519f72b2dbd577a85"
+  ]
+ }
+}
