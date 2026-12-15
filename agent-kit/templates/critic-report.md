@@ -1,6 +1,6 @@
 # Critic report — round {{N}} — {{project}}
 
-## Gate summary (machine-read by .ui-hooks — keep these exact keys)
+## Gate summary (keep these exact keys: the director checks them, and strict-mode hooks read them if installed)
 round: {{N}}
 total: {{0-100}}
 verdict: {{PASS|ITERATE|RETHINK}}
