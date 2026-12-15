@@ -5,7 +5,7 @@ All notable changes to Banger are listed here. The format follows
 [Semantic Versioning](https://semver.org/). Each release is installed from its git tag,
 for example `npx github:samanx10/banger#cli-v3.1`.
 
-## [3.1.0] - Unreleased
+## [3.1.0] - 2026-12-15
 
 A reliability release based on a full audit of the kit, installer, docs and site.
 
