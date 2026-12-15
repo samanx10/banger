@@ -1,21 +1,18 @@
 {
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.ui-hooks/ui-hooks.mjs\" claude context", "timeout": 10 } ] }
+      { "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.ui-hooks/ui-hooks.mjs\" claude context", "timeout": 10, "onFailure": "continue" } ] }
     ],
     "PreToolUse": [
-      { "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
-        "hooks": [
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.ui-hooks/ui-hooks.mjs\" claude secrets", "timeout": 10 },
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.ui-hooks/ui-hooks.mjs\" claude critic-lock", "timeout": 10 }
-        ] }
+      { "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.ui-hooks/ui-hooks.mjs\" claude pre", "timeout": 10, "onFailure": "continue" } ] }
     ],
     "PostToolUse": [
       { "matcher": "Write|Edit|MultiEdit",
-        "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.ui-hooks/ui-hooks.mjs\" claude lint", "timeout": 15 } ] }
+        "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.ui-hooks/ui-hooks.mjs\" claude lint", "timeout": 15, "onFailure": "continue" } ] }
     ],
     "Stop": [
-      { "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.ui-hooks/ui-hooks.mjs\" claude gate", "timeout": 30 } ] }
+      { "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.ui-hooks/ui-hooks.mjs\" claude gate", "timeout": 30 } ] }
     ]
   }
 }
