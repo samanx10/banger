@@ -19,4 +19,4 @@ For using Banger, start at the [README](../README.md), [USE.md](../USE.md) and t
 | [v1-executive-quickstart.md](v1-executive-quickstart.md) | The old non-designer quickstart |
 | [v1.2-upgrades.md](v1.2-upgrades.md) | The v1.2 upgrade log with build status at the time |
 
-Version numbers in these files (v1, v1.2, v1.3, CLI v1–v3) are historical. The current release is 4.0.0.
+Version numbers in these files (v1, v1.2, v1.3, CLI v1–v3) are historical. The current release is 3.1.0.

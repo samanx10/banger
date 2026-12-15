@@ -586,7 +586,8 @@ async function latestVersion() {
 }
 
 function installCommand(version, sub = "") {
-  return "npx github:" + REPO + "#cli-v" + version.split(".")[0] + (sub ? " " + sub : "");
+  const [major, minor] = version.split(".");
+  return "npx github:" + REPO + "#cli-v" + major + (minor !== "0" ? "." + minor : "") + (sub ? " " + sub : "");
 }
 
 async function doctor(B, options, cli) {

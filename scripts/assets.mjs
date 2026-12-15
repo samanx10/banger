@@ -63,7 +63,7 @@ export function buildBundle({ kitDir = "agent-kit", docsDir = "docs" } = {}) {
 export function readVersion(root = ".") {
   const { version } = JSON.parse(readFileSync(root + "/package.json", "utf8"));
   if (!/^\d+\.\d+\.\d+/.test(version ?? ""))
-    throw Error('package.json needs a "version" such as "4.0.0".');
+    throw Error('package.json needs a "version" such as "3.1.0".');
   return version;
 }
 

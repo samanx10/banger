@@ -372,7 +372,7 @@ if (tags.includes("cli-v2") && tags.includes("cli-v3")) {
     writeFileSync(path, execFileSync("git", ["show", tag + ":banger.mjs"], { maxBuffer: 1 << 26 }));
     return path;
   };
-  test("v3 to v4 migration", () => {
+  test("v3 to v3.1 migration", () => {
     const project = folder("v3");
     runner(old("cli-v3"), project)();
     assert.ok(existsSync(join(project, KIT, ".claude/agents/ui-builder.md")));

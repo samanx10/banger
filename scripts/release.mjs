@@ -93,7 +93,8 @@ const { version } = JSON.parse(readFileSync("package.json", "utf8"));
 if (!/^\d+\.\d+\.\d+$/.test(version ?? ""))
   throw Error('Set "version" in package.json first.');
 const major = version.split(".")[0];
-const tag = "cli-v" + major;
+const minor = version.split(".")[1];
+const tag = "cli-v" + major + (minor !== "0" ? "." + minor : "");
 const dirty = git("status", "--porcelain");
 if (dirty)
   console.warn("Warning: the working tree has uncommitted changes.\n" + dirty);

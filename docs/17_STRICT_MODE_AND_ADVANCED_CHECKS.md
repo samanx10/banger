@@ -11,7 +11,7 @@ The checks that make Banger harder to fool: optional quality hooks (strict mode)
 Turn it on when you install or update:
 
 ```sh
-npx github:samanx10/banger#cli-v4 --strict
+npx github:samanx10/banger#cli-v3.1 --strict
 ```
 
 It needs Node.js 22+ and a git repository (the gate uses `git status` to see which UI files changed). On Windows, install Git for Windows so Claude Code can run hooks in Git Bash.

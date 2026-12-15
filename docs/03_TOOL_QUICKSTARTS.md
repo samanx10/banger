@@ -1,7 +1,7 @@
 # 03 — Tool Quickstarts
 
 The same install works for every tool. This page says what each tool gets, how to start, and which optional extras
-to add. Install first ([02](02_INSTALL_AND_SETUP.md)): `npx github:samanx10/banger#cli-v4`
+to add. Install first ([02](02_INSTALL_AND_SETUP.md)): `npx github:samanx10/banger#cli-v3.1`
 
 | Tool | Reads Banger from | Roles | Commands |
 |---|---|---|---|
