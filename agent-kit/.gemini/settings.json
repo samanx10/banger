@@ -22,7 +22,7 @@
             "type": "command",
             "command": "node -e \"let r=process.env.GEMINI_PROJECT_DIR||'';if(r===''){try{r=require('child_process').execSync('git rev-parse --show-toplevel',{stdio:['ignore','pipe','ignore']}).toString().trim()}catch(e){r=process.cwd()}}const f=require('path').join(r,'.ui-hooks/ui-hooks.mjs');process.argv.splice(1,0,f);import(require('url').pathToFileURL(f).href).catch(e=>process.stderr.write('ui-hooks not run: '+e.message+String.fromCharCode(10)))\" gemini pre",
             "name": "banger-pre",
-            "description": "Block secrets; record touched UI files",
+            "description": "Keep read-only roles read-only; record touched UI files",
             "timeout": 10000
           }
         ]

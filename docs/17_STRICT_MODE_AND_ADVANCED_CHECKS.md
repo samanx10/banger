@@ -24,7 +24,6 @@ It needs Node.js 22+ and a git repository (the gate uses `git status` to see whi
 | **Lint: slop tripwire** | After each file write or edit | Flags raw hex colours, off-scale values, `lorem`, `TODO`, `href="#"`, emoji used as icons and empty click handlers in the edited file. |
 | **Critic lock** | Before each tool call by `design-critic` | Denies writes outside `reviews/`, so the critic stays read-only even where the tool has no native deny list. |
 | **Context: learnings on start** | Session start | Adds the recurring critic issues and the latest `metrics.md` rows to the session. |
-| **Secrets** | Before file writes and shell commands | Blocks writing API keys and committing `.env` files. |
 
 **Per tool:**
 

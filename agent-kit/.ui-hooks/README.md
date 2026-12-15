@@ -6,7 +6,7 @@ called by Claude Code, Codex and Gemini CLI.
 
 | Check | When it runs | What it does |
 |---|---|---|
-| **pre** | Before a file write, edit or shell command | Blocks secrets (see below), stops read-only roles from writing source, and records which UI files the agent touched and roughly how many lines. |
+| **pre** | Before a file write, edit or shell command | Stops read-only roles from writing source, and records which UI files the agent touched and roughly how many lines. |
 | **lint** | After each file edit | Flags placeholder text, TODOs, dead links, empty handlers, emoji icons, raw colours outside token files, off-scale sizes, filler words and possible false urgency, **only in the lines that edit added**. |
 | **gate** | When the agent tries to finish (Claude/Codex `Stop`, Gemini `AfterAgent`) | If the agent changed UI files on a Standard or Full task, the latest review round must pass with evidence (below). |
 | **context** | When a session starts | Shows known weak spots and recent scores from `design-intel/learnings/`, and records the session start. |
@@ -55,19 +55,18 @@ Only Claude Code tells hooks which agent is running, so this lock works
 there. Codex and Gemini don't pass the agent name to tool hooks; there the role instructions and tool lists are what
 keep the critic read-only.
 
-## Secrets
+## Environment and secret files
 
-Blocked before they happen: API keys and private keys in written content; real-looking values written into `.env*`
-files; **any shell write** to a `.env*` file (`echo … > .env`, `tee`, `cp`); `git add -A` / `git add .` / `--all` /
-`-u` when an un-ignored `.env*` file is dirty; `git add` naming a `.env*` file; `git commit` while a `.env*` file is
-staged, and `git commit -a` with a modified tracked one. `.env.example`, `.env.sample` and `.env.template` are allowed.
+Banger never reads or touches your environment or secret files. The hooks don't inspect `.env*` files, written
+content for keys, or what you stage and commit; they are UI quality checks, not a security tool. (Configs from older
+installs that still call a `secrets` check get a no-op.)
 
 ## Failure policy
 
 Every check **fails open**: if the script crashes, can't be found, or node is missing, the agent's action goes ahead
 and a note is printed. This is deliberate. Strict mode is opt-in, and a hook problem (moved kit, old Node, a Windows
-shell quirk) must never stop every write in your project. The trade-off is that a broken install silently loses the
-secrets check, so run the CLI's `doctor` after installing, and don't treat these hooks as your only secrets defence.
+shell quirk) must never stop every write in your project: a broken hook never blocks edits. The trade-off is that a
+broken install silently stops checking, so run the CLI's `doctor` after installing; it is the only signal.
 In Claude Code the `pre`, `lint` and `context` hooks set `"onFailure": "continue"` so a failure doesn't block a write
 even on Windows without Git Bash.
 

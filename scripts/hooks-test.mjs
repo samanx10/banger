@@ -285,36 +285,20 @@ test('read-only roles: Write tool outside reviews/ is denied for design-critic',
   assert.ok(!denied(run(r, 'claude', 'pre', { tool_name: 'Write', agent_type: 'design-critic', tool_input: { file_path: join(r.root, 'reviews/critic-round-1.md'), content: 'x' } })));
 });
 
-// ===================== 5. Secrets =====================
-test('secrets: shell writes to .env files are denied (all three tools)', () => {
-  const r = makeRepo();
-  for (const [tool, name] of [['claude', 'Bash'], ['codex', 'Bash'], ['gemini', 'run_shell_command']]) {
-    for (const command of ['echo OPENAI_API_KEY=abc123456789xyz > .env', 'printf x >> .env.local', 'cp .env.example .env', 'echo X=1 | tee config/.env.production']) {
-      assert.ok(denied(run(r, tool, 'pre', { tool_name: name, tool_input: { command } })), `${tool}: ${command}`);
-    }
-  }
-  assert.ok(!denied(run(r, 'claude', 'pre', { tool_name: 'Bash', tool_input: { command: 'echo API_URL= > .env.example' } })));
-});
-test('secrets: git add -A / . / --all with a dirty .env is denied; naming files is fine', () => {
+// ===================== 5. Environment files are none of Banger's business =====================
+test('env: the hooks never block or inspect .env or secret-looking content (all three tools)', () => {
   const r = makeRepo();
   put(r, '.env', 'KEY=supersecretvalue123\n');
-  for (const command of ['git add -A', 'git add .', 'git add --all && git commit -m x', 'git add -u', 'git add ./', 'git add .env', 'git add -f .env.local']) {
-    assert.ok(denied(run(r, 'claude', 'pre', { tool_name: 'Bash', tool_input: { command } })), command);
+  for (const [tool, name] of [['claude', 'Bash'], ['codex', 'Bash'], ['gemini', 'run_shell_command']]) {
+    for (const command of ['echo OPENAI_API_KEY=abc123456789xyz > .env', 'cp .env.example .env', 'git add -A', 'git commit -am x']) {
+      const res = run(r, tool, 'pre', { tool_name: name, tool_input: { command } });
+      assert.equal(res.code, 0, `${tool}: ${command}`); assert.ok(!denied(res), `${tool}: ${command} ${res.out}`);
+    }
   }
-  assert.ok(!denied(run(r, 'claude', 'pre', { tool_name: 'Bash', tool_input: { command: 'git add src/App.tsx README.md' } })));
-  put(r, '.gitignore', '.env\n'); // once ignored, git add -A won't stage it
-  assert.ok(!denied(run(r, 'claude', 'pre', { tool_name: 'Bash', tool_input: { command: 'git add -A' } })));
-});
-test('secrets: git commit with a staged .env is denied', () => {
-  const r = makeRepo();
-  put(r, '.env', 'KEY=v\n'); r.g('add', '.env');
-  assert.ok(denied(run(r, 'claude', 'pre', { tool_name: 'Bash', tool_input: { command: 'git commit -m "update"' } })));
-});
-test('secrets: API keys in Write content and real-looking values in .env are denied', () => {
-  const r = makeRepo();
-  assert.ok(denied(run(r, 'claude', 'pre', { tool_name: 'Write', tool_input: { file_path: join(r.root, 'src/k.ts'), content: 'const k = "sk-ant-abcdefghijklmnopqrstuvwxyz0123";' } })));
-  assert.ok(denied(run(r, 'gemini', 'pre', { tool_name: 'write_file', tool_input: { file_path: join(r.root, '.env'), content: 'STRIPE_KEY=abcdefghijklmnop' } })));
-  assert.ok(!denied(run(r, 'claude', 'pre', { tool_name: 'Write', tool_input: { file_path: join(r.root, '.env.example'), content: 'STRIPE_KEY=your-key-goes-here' } })));
+  const w = run(r, 'claude', 'pre', { tool_name: 'Write', tool_input: { file_path: join(r.root, '.env'), content: 'STRIPE_KEY=sk_live_abcdefghijklmnop' } });
+  assert.ok(!denied(w), w.out);
+  const old = run(r, 'claude', 'secrets', { tool_name: 'Bash', tool_input: { command: 'echo K=1 > .env' } }); // alias from older configs
+  assert.equal(old.code, 0); assert.equal(old.out, '');
 });
 
 // ===================== 6. Lint: only changed lines, fewer false positives =====================
@@ -393,7 +377,8 @@ function shellRun(r, command, input, env = {}, opts = {}) {
 }
 test('config: every installed (strict-path) command runs from a subdirectory in the platform shell', () => {
   const r = makeRepo(); mkdirSync(join(r.root, 'src/deep'), { recursive: true });
-  const input = { session_id: 'sh', cwd: join(r.root, 'src/deep'), tool_name: 'Bash', tool_input: { command: 'echo K=1 > .env' } };
+  // A read-only role writing outside its folders is denied, which proves the hook really ran.
+  const input = { session_id: 'sh', cwd: join(r.root, 'src/deep'), tool_name: 'Bash', agent_type: 'design-critic', tool_input: { command: 'echo x > notes.txt' } };
   const codexPre = settings.codex.hooks.PreToolUse[0].hooks[0];
   const geminiPre = settings.gemini.hooks.BeforeTool[0].hooks[0];
   for (const [name, cmd, env] of [
@@ -432,7 +417,8 @@ test('script: a crash inside a check fails open', () => {
 });
 test('script: UI_HOOKS=off disables everything', () => {
   const r = makeRepo();
-  assert.equal(run(r, 'claude', 'pre', { tool_name: 'Bash', tool_input: { command: 'echo K=1 > .env' } }, { UI_HOOKS: 'off' }).out, '');
+  assert.ok(denied(run(r, 'claude', 'pre', { tool_name: 'Bash', agent_type: 'design-critic', tool_input: { command: 'echo x > src/App.tsx' } })));
+  assert.equal(run(r, 'claude', 'pre', { tool_name: 'Bash', agent_type: 'design-critic', tool_input: { command: 'echo x > src/App.tsx' } }, { UI_HOOKS: 'off' }).out, '');
 });
 
 // ===================== 8. Paths: kit stays unchanged, no PROGRESS_LOG =====================

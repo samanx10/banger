@@ -99,8 +99,8 @@ blocks are in place (and the hooks, if you used `--strict`), and says how to fix
 
 **Hooks are optional and off by default.** Without them, the agent follows Banger's review steps because its
 instructions tell it to. With `--strict`, your coding tool also runs small checks at fixed moments: it sends the
-agent back if it tries to finish UI work without a passing review, flags placeholder content as it's written,
-keeps the critic read-only and blocks committing secrets.
+agent back if it tries to finish UI work without a passing review, flags placeholder content as it's written
+and, in Claude Code, keeps the critic and QA roles from editing your source.
 
 ```sh
 npx github:samanx10/banger#cli-v3.1 --strict
@@ -136,8 +136,9 @@ its contents into your project, including hidden folders (names that start with 
 Cmd+Shift+. in Finder to show them; on Windows, tick "Hidden items" in File Explorer's View menu. The zip doesn't
 place roles or commands where your tool looks for them, so prefer the command when you can.
 
-## 9. Secrets and safety
+## 9. Safety
 
+- Banger never reads or touches your environment or secret files, with or without strict mode.
 - Banger doesn't ask for keys. If you add optional tools that need one, keep it in user-level config or an
   environment variable, never in a committed file. Keep `.env*` in `.gitignore`.
 - Read any third-party skill's `SKILL.md` and scripts before installing it: skills can run commands.

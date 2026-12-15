@@ -5,7 +5,8 @@
 // Usage (called by each tool's hook config):
 //   node .ui-hooks/ui-hooks.mjs <tool> <check>
 //   tool:  claude | codex | gemini
-//   check: pre | lint | gate | context        (secrets and critic-lock are kept as aliases of pre)
+//   check: pre | lint | gate | context        (critic-lock is kept as an alias of pre; secrets is a no-op
+//                                             kept so configs from older installs keep working)
 //
 // Turn everything off for one session:   UI_HOOKS=off
 // Turn off permanently:                   set "enabled": false in .ui-hooks/config.json
@@ -22,7 +23,9 @@ import { createHash } from 'node:crypto';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const [, , TOOL = 'claude', CHECK_ARG = ''] = process.argv;
-const CHECK = { secrets: 'pre', 'critic-lock': 'pre' }[CHECK_ARG] || CHECK_ARG;
+// Banger never reads or touches environment or secret files. The old "secrets" check is gone; the name is a no-op.
+if (CHECK_ARG === 'secrets') process.exit(0);
+const CHECK = { 'critic-lock': 'pre' }[CHECK_ARG] || CHECK_ARG;
 const BIG = 1e9; // "unknown size": changes made through a shell
 
 // ---------- helpers ----------
@@ -88,10 +91,6 @@ function isUiFile(rel, cfg) {
   if (!rel || !insideRoot(rel) || isIgnored(rel, cfg)) return false;
   if (/\.(test|spec|stories)\.[a-z]+$/i.test(basename(rel))) return false;
   return cfg.uiExtensions.includes(extname(rel).toLowerCase());
-}
-function isEnvFile(p) {
-  const b = basename(posix(p));
-  return /^\.env(\..+)?$/.test(b) && !/\.(example|sample|template|dist|defaults)$/.test(b);
 }
 
 // State lives outside the kit (the installed kit stays unchanged): <git dir>/banger/, else the OS temp dir.
@@ -190,16 +189,6 @@ function editedFiles(input, root) {
   Object.keys(parsePatch(patchText(input))).forEach((f) => files.push(f));
   return [...new Set(files)].map((f) => (isAbsolute(f) ? resolve(f) : resolve(base, f)));
 }
-function proposedText(input) {
-  const ti = input.tool_input || {};
-  const chunks = [];
-  for (const k of ['content', 'new_string', 'new_source', 'command']) {
-    if (typeof ti[k] === 'string') chunks.push(ti[k]);
-    if (Array.isArray(ti[k])) chunks.push(ti[k].join(' '));
-  }
-  if (Array.isArray(ti.edits)) ti.edits.forEach((e) => e && typeof e.new_string === 'string' && chunks.push(e.new_string));
-  return chunks.join('\n');
-}
 // Multiset difference: lines of a that are not in b.
 function lineDiff(a, b) {
   const counts = new Map();
@@ -267,10 +256,10 @@ const NULL_SINKS = /^(\/dev\/(null|stdout|stderr|tty)|nul|\$null|con)$/i;
 function stripHeredocs(cmd) {
   return cmd.replace(/<<-?\s*(['"]?)(\w+)\1([^\n]*)\n[\s\S]*?\n[ \t]*\2[ \t]*(?=\n|$)/g, '$3');
 }
-// Returns { targets: paths written, opaque: may write in a way we can't see, git: subcommands, gitCalls }
+// Returns { targets: paths written, opaque: may write in a way we can't see, git: subcommands }
 function shellWrites(cmd, ps = false) {
   const toks = lex(stripHeredocs(cmd), ps);
-  const res = { targets: [], opaque: false, git: [], gitCalls: [] };
+  const res = { targets: [], opaque: false, git: [] };
   const segs = [[]];
   for (let i = 0; i < toks.length; i++) {
     const k = toks[i];
@@ -331,7 +320,7 @@ function shellWrites(cmd, ps = false) {
         let j = 0;
         while (j < args.length && args[j].startsWith('-')) j += /^-(C|c)$/.test(args[j]) ? 2 : 1;
         const sub = args[j];
-        if (sub) { res.git.push(sub); res.gitCalls.push({ sub, args: args.slice(j + 1) }); }
+        if (sub) res.git.push(sub);
         break;
       }
       default: break;
@@ -371,56 +360,6 @@ function recordAuthors(input, root, cfg) {
   writeJson(af, a);
 }
 
-// ---------- secrets ----------
-const SECRET_RULES = [
-  /sk-ant-[A-Za-z0-9_-]{20,}/, /\bsk-[A-Za-z0-9_-]{32,}/, /\bsk_live_[A-Za-z0-9]{16,}/, /\brk_live_[A-Za-z0-9]{16,}/,
-  /AKIA[0-9A-Z]{16}/, /AIza[0-9A-Za-z_-]{35}/, /\bghp_[A-Za-z0-9]{36}\b/, /github_pat_[A-Za-z0-9_]{40,}/,
-  /xox[baprs]-[A-Za-z0-9-]{10,}/, /rzp_live_[A-Za-z0-9]{10,}/, /-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/,
-];
-function secrets(input, root) {
-  const text = proposedText(input);
-  if (isShell(input)) {
-    const sw = shellOf(input);
-    const envT = sw.targets.find((t) => isEnvFile(t));
-    if (envT) emitToolDeny(`Blocked: shell write to ${basename(posix(envT))}. Ask the owner to put secrets in .env files themselves; never handle credentials without approval.`);
-    for (const call of sw.gitCalls) gitSecretCheck(call, input, root);
-  } else {
-    const envFile = editedFiles(input, root).find((f) => isEnvFile(f));
-    if (envFile && /^\s*[A-Z0-9_]+\s*=\s*\S{12,}/m.test(text)) {
-      emitToolDeny(`Blocked: writing real-looking secrets into ${basename(envFile)}. Ask the owner to add secrets themselves; never handle credentials without approval.`);
-    }
-  }
-  if (SECRET_RULES.some((re) => re.test(text))) {
-    emitToolDeny('Blocked: this content looks like an API key or private key. Never write secrets into project files; use environment variables the owner sets.');
-  }
-}
-function envFilesInStatus(root) {
-  const st = git(['status', '--porcelain', '-uall'], root) || '';
-  return st.split('\n').filter(Boolean)
-    .map((l) => ({ code: l.slice(0, 2), rel: l.slice(3).replace(/^"|"$/g, '').split(' -> ').pop() }))
-    .filter((e) => isEnvFile(e.rel));
-}
-function gitSecretCheck({ sub, args }, input, root) {
-  if (sub === 'add' || sub === 'stage') {
-    const named = args.filter((a) => !a.startsWith('-') && isEnvFile(a));
-    if (named.length) emitToolDeny(`Blocked: staging ${named.join(', ')}. Keep secrets out of git.`);
-    const envs = envFilesInStatus(root);
-    if (!envs.length) return;
-    const broad = args.some((a) => /^(-A|--all|-u|--update|\.|\*|:\/|:\/\*|\.\/)$/.test(a) || /^-[a-zA-Z]*A/.test(a));
-    const specs = args.filter((a) => !a.startsWith('-')).map((a) => relTo(root, resolve(input.cwd || root, a)));
-    const hit = broad ? envs : envs.filter((e) => specs.some((s) => s === '' || e.rel === s || e.rel.startsWith(s.replace(/\/?$/, '/'))));
-    if (hit.length) emitToolDeny(`Blocked: this git add would stage ${hit.map((e) => e.rel).join(', ')}. Stage files by name and add .env files to .gitignore.`);
-  }
-  if (sub === 'commit') {
-    const staged = (git(['diff', '--cached', '--name-only'], root) || '').split('\n').filter((f) => f && isEnvFile(f));
-    if (staged.length) emitToolDeny(`Blocked: ${staged.join(', ')} is staged. Unstage it (git restore --staged) before committing.`);
-    if (args.some((a) => a === '--all' || /^-[a-zA-Z]*a/.test(a))) {
-      const tracked = envFilesInStatus(root).filter((e) => e.code !== '??');
-      if (tracked.length) emitToolDeny(`Blocked: git commit -a would commit ${tracked.map((e) => e.rel).join(', ')}.`);
-    }
-  }
-}
-
 // ---------- read-only roles ----------
 function readOnlyLock(input, root, cfg) {
   // Only Claude Code passes agent_type (inside subagents). Codex and Gemini tool hooks carry no agent name;
@@ -447,7 +386,6 @@ function pre(input, cfg) {
   const root = projectRoot(input);
   try { recordTouches(input, root, cfg); } catch {}
   try { recordAuthors(input, root, cfg); } catch {}
-  secrets(input, root);
   readOnlyLock(input, root, cfg);
   silentAllow();
 }
