@@ -1,52 +1,42 @@
-# 17 — Cherry-on-Top Upgrades (v1.2)
+# 17 — Strict Mode and Advanced Checks
 
-Ten upgrades that take the system from "well-instructed" to "hard to fool, keeps learning, and fits you". Each says **what**, **why**, **where it lives**, and its **status**.
-
-**Analogy:** v1 gave the restaurant great recipes and a tough critic. v1.2 adds a lock on the kitchen door so no plate leaves untasted (hooks), a second critic from a rival restaurant (cross-model, blind), mystery diners (synthetic usability tests), a menu tasting with the owner (taste interview), a style guide for the waiters' words (UX writing), a health inspector for tricks played on customers (dark-pattern guard), and a monthly check of real customer reviews (post-launch loop).
-
-| # | Upgrade | Where | Status |
-|---|---|---|---|
-| 1 | Hard enforcement with hooks | `.ui-hooks/` + configs for all four tools | Built & tested locally (simulated inputs) |
-| 2 | Blind, cross-model critique | `ruthless-critic` skill, `07` | Built |
-| 3 | Mystery-user (synthetic usability) tests | `usability-test` skill + template | Built |
-| 4 | Owner taste interview | `owner-taste` skill + template | Built |
-| 5 | UX writing & voice | `ux-writing` skill | Built |
-| 6 | Dark-pattern guard (hard fail H12) | `06`, AGENTS.md | Built |
-| 7 | Portable tokens (DTCG 2025.10) | `09`, `design-system-builder` | Built |
-| 8 | System evals: golden briefs + critic calibration | `templates/golden-briefs.md`, `14` | Built |
-| 9 | Post-launch reality loop | `14` | Built |
-| 10 | Agent-ready apps (WebMCP) + craft skills watch | `10`, `15`, `02` | Radar / Trial |
+The checks that make Banger harder to fool: optional quality hooks (strict mode), blind cross-model critique, mystery-user tests, the owner taste interview, UX writing, the dark-pattern guard, portable tokens, system evals and the post-launch loop. Everything except §1 works on every install. §1 applies only if you installed with `--strict`.
 
 ---
 
-## 1. Hard enforcement with hooks (instructions → guarantees)
+## 1. Strict mode: optional quality hooks
 
-**Problem:** every rule so far is an *instruction*. Models usually follow instructions — but "usually" isn't a gate. Hooks are scripts the tool itself runs at fixed moments, so a rule becomes a lock rather than a request.
+**Hooks are off unless you ask for them.** A default install gives your agent the rules, skills, roles and review steps, and the agent follows them because the instructions say so. Strict mode adds hooks: small scripts the coding tool itself runs at fixed moments. They turn a few of the rules from requests into checks the agent can't skip.
 
-**All four tools support hooks:**
-- **Claude Code:** lifecycle hooks (PreToolUse, PostToolUse, Stop, SubagentStop, SessionStart…) in `.claude/settings.json`. Exit code 2 from a Stop hook keeps the agent working; from PreToolUse it blocks the tool call; from PostToolUse it can't undo, only feed the message back.
-- **Grok Build:** supports hooks and picks up Claude Code's hooks configuration.
-- **Gemini CLI:** hooks in `.gemini/settings.json` (BeforeTool, AfterTool, BeforeAgent, **AfterAgent** for final-response checks, SessionStart…), enabled by default since v0.26.
-- **Codex:** hooks in `.codex/hooks.json` or `config.toml` (PreToolUse, PostToolUse, Stop, SubagentStop, SessionStart…); project hooks must be trusted first.
+Turn it on when you install or update:
 
-**The five hooks this system should have:**
+```sh
+npx github:samanx10/banger#cli-v4 --strict
+```
 
-| Hook | Event (Claude/Grok · Gemini · Codex) | What it does | Effect |
-|---|---|---|---|
-| **H-Gate: "No evidence, no done"** | Stop · AfterAgent · Stop | If UI files changed this session and the latest `reviews/critic-round-N.md` is missing, < 85, or has a failing QA gate → block finishing and tell the agent exactly what's missing | The single most valuable hook |
-| **H-Lint: slop tripwire** | PostToolUse on Write/Edit · AfterTool · PostToolUse | Scan the edited file for raw hex/off-scale values, `lorem`/`TODO`/`href="#"`, emoji in components, empty `onClick` | Instant feedback before slop spreads |
-| **H-Critic-lock** | PreToolUse · BeforeTool · PreToolUse | When the active agent is `design-critic`, deny any write outside `reviews/` | Read-only critic even on tools without native deny-lists |
-| **H-Context: learnings on start** | SessionStart (all) | Inject the WATCH/PROMOTED list from `critic-recurring-issues.md`, the last 3 rows of `metrics.md`, and `PROGRESS_LOG.md` status | Every session starts smarter |
-| **H-Secrets** | PreToolUse/BeforeTool on Write/Edit/Bash | Block writing API keys or committing `.env` | Safety |
+It needs Node.js 22+ and a git repository (the gate uses `git status` to see which UI files changed). On Windows, install Git for Windows so Claude Code can run hooks in Git Bash.
 
-**Design rules for the hooks:** fast (< 5s; heavy checks only at Stop), loop-safe (Claude passes `stop_hook_active` — never block twice in a row on the same reason), clear messages ("Blocked: no critic report for round 3. Run qa-auditor then design-critic."), committed to the repo so every tool and teammate gets them, and **one shared script per check** called from each tool's config so behaviour is identical everywhere.
+**The five hooks:**
 
-**Status: built.** One dependency-free Node script (`.ui-hooks/ui-hooks.mjs`) implements gate, lint, secrets, critic-lock and context; each tool's config calls it:
-- Claude Code & Grok Build: `.claude/settings.json` (SessionStart, PreToolUse, PostToolUse, Stop)
-- Gemini CLI: `.gemini/settings.json` (SessionStart, BeforeTool, AfterTool, AfterAgent)
-- Codex: `.codex/hooks.json` (SessionStart, PreToolUse, PostToolUse, Stop) — approve once with `/hooks`
+| Hook | When it runs | What it does |
+|---|---|---|
+| **Gate: no evidence, no done** | When the agent tries to finish (Claude Code and Codex `Stop`, Gemini CLI `AfterAgent`) | If UI files changed and the latest critic report is missing, scores below 85, or the QA hard gates fail, it sends the agent back with what's missing. Writing an owner question to `design/ESCALATION.md` lets the agent stop to ask you. |
+| **Lint: slop tripwire** | After each file write or edit | Flags raw hex colours, off-scale values, `lorem`, `TODO`, `href="#"`, emoji used as icons and empty click handlers in the edited file. |
+| **Critic lock** | Before each tool call by `design-critic` | Denies writes outside `reviews/`, so the critic stays read-only even where the tool has no native deny list. |
+| **Context: learnings on start** | Session start | Adds the recurring critic issues and the latest `metrics.md` rows to the session. |
+| **Secrets** | Before file writes and shell commands | Blocks writing API keys and committing `.env` files. |
 
-Tested in a scratch repo with simulated Claude, Gemini and Codex hook inputs (blocks, passes, stale evidence, loop guard, escalation, secrets, critic lock, fail-open). **Not yet tested inside the live tools** — the pilot project is the real test. Gate reads the "Gate summary" keys now at the top of the critic, QA and usability templates.
+**Per tool:**
+
+| Tool | What to do after `--strict` |
+|---|---|
+| Claude Code | Nothing. Hooks load from `.claude/settings.json`. Type `/hooks` to see them. |
+| Gemini CLI | Nothing on recent versions. Hooks load from `.gemini/settings.json`. Check with `/hooks panel`. |
+| Codex | Run `/hooks` once, review the project hooks and trust them. Codex skips untrusted or changed project hooks, so trust them again after an update. |
+
+**Turning it off:** for one session, start the tool with the environment variable `UI_HOOKS=off`. For good, set `"enabled": false` in the kit's `.ui-hooks/config.json`, or reinstall without `--strict`.
+
+**What hooks can't do.** The gate reads the score lines in the review files. It can't judge whether the review was honest, so the critic still needs to run in a fresh session or a different tool (§2). If a hook script itself fails, it lets the agent continue rather than lock you out.
 
 ---
 
@@ -54,7 +44,7 @@ Tested in a scratch repo with simulated Claude, Gemini and Codex hook inputs (bl
 
 **Evidence:** LLM judges show **self-preference bias** — rating their own outputs higher — and some also favour their **model family**. Research also finds judges are biased by answer *position* when comparing options, and that **structured, multi-dimensional rubrics reduce self-preference** substantially (our 15-category rubric is exactly that).
 
-**What changed:**
+**What the critic does:**
 - **Cross-family by default** (already in AGENTS.md): critic from a different vendor than the builder.
 - **Blind inputs:** evidence is passed without authorship markers (no "built by Claude", no agent names in file paths or commit messages the critic reads).
 - **Position-swap for comparisons:** when the critic compares variants A/B, it scores twice with order swapped; if the winner flips, it's a tie → pick on the brief.
@@ -69,7 +59,7 @@ The critic judges **looks**, QA judges **whether it works**. Nobody yet checks *
 - 3 personas from the brief (e.g. first-time user, rushed expert, low-confidence mobile user with large text).
 - Top 3 tasks each. Measured: success/fail, steps taken vs. ideal path, wrong turns, hesitations ("I'm not sure what 'Reconcile' means"), time proxy (number of actions).
 - Output: `reviews/usability-round-N.md` with a **friction list** ranked by severity, fed to the builder alongside the critic's top 5.
-- Runs from round 2 onward (no point testing a broken build).
+- **Required on the Full track**, optional on Standard, skipped on Quick. Runs once the build works, usually from round 2.
 
 AI personas are **not real users** — they catch obvious confusion cheaply; the post-launch loop (§9) catches the rest.
 
@@ -103,7 +93,7 @@ Plus: cookie banners without equal-prominence reject, pre-ticked consent boxes, 
 
 ## 7. Portable design tokens (DTCG 2025.10)
 
-The Design Tokens Community Group published its **first stable specification (2025.10)** in October 2025 — a shared JSON format so tokens move between design tools and code (with theming support via a resolver module). The design-system builder now writes `design/tokens.json` in DTCG format **alongside** `tokens.css`. Benefits: tokens can be imported into Figma/Tokens Studio, transformed for iOS/Android later, and validated by tools — your design system stops being locked inside one codebase.
+The Design Tokens Community Group published its **first stable specification (2025.10)** in October 2025 — a shared JSON format so tokens move between design tools and code (with theming support via a resolver module). The design-system builder writes `design/tokens.json` in DTCG format **alongside** `tokens.css`. Benefits: tokens can be imported into Figma/Tokens Studio, transformed for iOS/Android later, and validated by tools — your design system stops being locked inside one codebase.
 
 ---
 
@@ -134,11 +124,10 @@ AI critics and mystery users are proxies. After launch, real behaviour is the tr
 
 ---
 
-## Sources (checked this session)
+## Sources (checked December 2026)
 - Claude Code hooks: https://code.claude.com/docs/en/hooks
 - Gemini CLI hooks: https://geminicli.com/docs/hooks/ · https://developers.googleblog.com/en/tailor-gemini-cli-to-your-workflow-with-hooks/
 - Codex hooks: https://developers.openai.com/codex/hooks
-- Grok Build (hooks, Claude Code config compatibility): https://x.ai/build · https://realpython.com/ref/ai-coding-tools/grok-build/
 - Self-preference bias: https://arxiv.org/abs/2410.21819 · https://arxiv.org/html/2508.06709v1 · https://arxiv.org/pdf/2604.22891 · https://en.wikipedia.org/wiki/LLM-as-a-Judge
 - India dark patterns guidelines: https://pib.gov.in/PressReleasePage.aspx?PRID=1983994
 - DTCG 2025.10: https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/ · https://www.designtokens.org/tr/2025.10/

@@ -1,14 +1,14 @@
 # 14 — Self-Improving UI Intelligence
 
-Your addition **#5**. After every project, the team captures what worked and feeds it into the next one — so the organisation compounds instead of starting from zero.
+After every project, the team captures what worked and feeds it into the next one — so the organisation compounds instead of starting from zero.
 
 **Analogy:** a sports team watches the replay after every match. They note which plays scored, which mistakes keep happening, and which drills actually helped. Then they change practice. They don't add a new rule for every single mistake — they look for patterns, and they drop drills that don't help.
 
 ---
 
-## 1. What gets captured (your seven items → where they go)
+## 1. What gets captured (seven kinds of learning → where they go)
 
-| Your item | File in `design-intel/learnings/` | Format |
+| What | File in `design-intel/learnings/` | Format |
 |---|---|---|
 | Design decisions that worked | `LEARNINGS.md` → "Worked" | Decision · context · evidence (score/screenshot) |
 | What failed | `LEARNINGS.md` → "Failed" | Decision · why it failed · how it was fixed |
