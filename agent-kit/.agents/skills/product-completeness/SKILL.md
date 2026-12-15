@@ -1,17 +1,17 @@
 ---
 name: product-completeness
-description: Plans, builds and verifies every supporting surface a modern product needs beyond its main screens — auth and account flows, settings, states, notifications, help, feedback button, share (Web Share, X intent), email-the-maker, changelog, status, legal pages (privacy, terms, cookies, licences, accessibility), contact, custom 404/500, security.txt, OG images, plus domain-specific packs (SaaS, e-commerce, fintech, AI, dev tools, etc.). Use at the brief stage, while building, and in QA.
+description: Plans, builds and verifies every supporting surface a modern product needs beyond its main screens — auth and account flows, settings, states, notifications, help, feedback button, share (Web Share, X intent), email-the-maker, changelog, status, legal pages (privacy, terms, cookies, licences, accessibility), contact, custom 404/500, security.txt, OG images, plus domain-specific packs (SaaS, e-commerce, fintech, AI, dev tools, etc.). Use at the brief stage of the Full track (Standard: only the surfaces the task touches), when the owner asks for missing pages, while building, and in QA.
 ---
 
 # Product Completeness
 
-Great products feel finished because the "boring" surfaces are designed as carefully as the main screens. Full catalogue: `ui-system-docs/15_PRODUCT_COMPLETENESS_CATALOGUE.md`. Checklist: `templates/completeness-checklist.md`.
+Great products feel finished because the "boring" surfaces are designed as carefully as the main screens. Full catalogue: `ui-system-docs/15_PRODUCT_COMPLETENESS_CATALOGUE.md`, when present. Checklist: `templates/completeness-checklist.md`.
 
 ## 1. Scope it (ui-director, Stage 1–2)
 Copy the checklist to `design/completeness-checklist.md`. For each item mark **In scope / Later / N/A** with a one-line reason.
 - **Core** and **Trust** items default to In scope for any product with users or a public URL.
 - **Delighters:** choose 3–5 that fit the personality in `04-creative-direction.md`. Never all.
-- **Domain pack:** add the pack(s) for the product category (catalogue §6).
+- **Domain pack:** add the pack(s) for the product category (catalogue §6, or the domain rows in the checklist template).
 - Legal pages: agents draft from the brief's real data practices; mark "needs legal review" and tell the owner in the delivery note. Never invent certifications, addresses, company details or policies the owner hasn't confirmed — ask (this is a product fact, not a design question).
 - Anything needing a paid tool, a new integration, or the owner's personal email/photo → approval gate.
 Add screens for in-scope surfaces to `02-ux-architecture.md` and `05-screen-specs.md`.
