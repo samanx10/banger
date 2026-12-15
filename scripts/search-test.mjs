@@ -3,9 +3,10 @@ import { readFileSync, readdirSync } from "node:fs";
 
 const read = (path) => readFileSync("out" + path, "utf8");
 const resources = readdirSync("out/library", { withFileTypes: true })
-  .filter((item) => item.isDirectory())
+  // Next emits segment-prefetch folders such as out/library/__next.library/; they are not pages.
+  .filter((item) => item.isDirectory() && !item.name.startsWith("__next"))
   .map((item) => "/library/" + item.name + "/");
-const paths = ["/", "/auto/", "/library/", ...resources];
+const paths = ["/", "/auto/", "/library/", "/changelog/", "/privacy/", ...resources];
 const index = read("/library/index.html");
 const home = read("/index.html");
 const origin = home.match(
@@ -31,10 +32,12 @@ for (const path of paths) {
       html.includes('rel="canonical" href="' + origin + path + '"'),
       path,
     );
+    // Library pages get their own preview image; every other page uses the shared one.
+    const image = resources.includes(path)
+      ? "/og/" + path.split("/")[2] + ".png"
+      : "/banger-social.jpg";
     assert.ok(
-      html.includes(
-        'property="og:image" content="' + origin + '/banger-social.jpg"',
-      ),
+      html.includes('property="og:image" content="' + origin + image + '"'),
       path,
     );
   }
