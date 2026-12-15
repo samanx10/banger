@@ -115,4 +115,4 @@ Owner-confirmation needed (legal entity, addresses, real policies, paid tools, p
 | Print styles | | | | |
 
 ## Domain pack(s): {{pack names}}
-Paste the relevant list from ui-system-docs/15 §6 and mark each item.
+Paste the relevant list from ui-system-docs/22 §6 and mark each item.
