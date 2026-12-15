@@ -1,53 +1,51 @@
-# 16 — Cross-Tool Compatibility (Claude · Grok · Gemini · GPT)
+# 16 — Cross-Tool Compatibility (Claude Code · Codex · Gemini CLI · others)
 
-The system is **model- and tool-neutral**. It runs in Claude Code (Claude), Grok Build (Grok), Gemini CLI (Gemini) and Codex (GPT), and in any other agent that reads `AGENTS.md`, Agent Skills (`SKILL.md`) and MCP.
-
-**Analogy:** the system is like a football rulebook plus a playbook. It doesn't matter which team plays — Claude, Grok, Gemini or GPT — the rules, positions and plays are the same. Each stadium just has a different locker room where the players pick up the playbook.
+Banger is **model- and tool-neutral**. It runs in Claude Code, Codex and Gemini CLI with native roles and commands, and in any other agent that reads `AGENTS.md` or Agent Skills (`SKILL.md`). Setup steps per tool are in `03_TOOL_QUICKSTARTS.md`; this document explains how the pieces fit and how to use several models together.
 
 ---
 
-## 1. Why this works: three shared standards
+## 1. Why this works: shared standards
 
-| Standard | What it carries | Supported by |
+| Standard | What it carries | Read by |
 |---|---|---|
-| **AGENTS.md** | Standing rules (definition of done, design law, approval gates) | Codex, Grok Build (native), Gemini CLI (via a setting), Claude Code (via one-line `CLAUDE.md` import) |
-| **Agent Skills** (`SKILL.md` folders, agentskills.io open standard) | The 7 procedures (director, taste engine, design system, completeness, QA loop, critic, retro) | All four |
-| **MCP** | Tools: browser, DevTools, docs, components, references | All four |
+| **AGENTS.md / CLAUDE.md / GEMINI.md** | A short Banger block that points the agent at the kit's `SKILL.md` | Codex and most other agents (`AGENTS.md`), Claude Code (`CLAUDE.md`), Gemini CLI (`GEMINI.md`) |
+| **Agent Skills** (`SKILL.md`, agentskills.io open standard) | The kit entry point, `banger-ui`, which routes to the 10 skills in `skills/<name>.md` | Codex and Gemini CLI discover `.agents/skills/`; other tools follow the pointer |
+| **Plain files** | Templates, taste library, learnings, design docs, evidence and reviews | Every tool |
 
-Everything else — the taste library, learnings, templates, design docs, evidence — is **plain files in the repo**, so any tool can read or continue the work.
+MCP servers (browser, docs, components) are optional extras. Banger works without any.
 
 ---
 
-## 2. Compatibility matrix
+## 2. Where things live after install
 
-| Capability | Claude Code | Grok Build | Gemini CLI | Codex |
-|---|---|---|---|---|
-| Rules file | `CLAUDE.md` → `@AGENTS.md` | `AGENTS.md` (also reads `CLAUDE.md`) | `AGENTS.md` via `.gemini/settings.json` → `context.fileName` | `AGENTS.md` |
-| Project skills | `.claude/skills/` | Reads Claude Code skills (`.claude/skills/`) | `.agents/skills/` (or `.gemini/skills/`) | `.agents/skills/` |
-| Subagents / custom agents | `.claude/agents/*.md` (YAML: name, description, tools, disallowedTools, model…) | Supports subagents; reads Claude Code's `.claude/` agents | `.gemini/agents/*.md` (YAML: name, description required) | `.codex/agents/*.toml` (name, description, developer_instructions) |
-| Read-only critic enforcement | `disallowedTools: Write, Edit` | Same file (via `.claude/agents/`) — verify in your version | Instructions only (verify tool-restriction options in Gemini docs) | `sandbox_mode = "read-only"` |
-| Hooks (quality locks) | `.claude/settings.json` | Uses Claude Code hooks config | `.gemini/settings.json` (AfterAgent gate) | `.codex/hooks.json` (trust via `/hooks`) |
-| MCP | `claude mcp add` / `.mcp.json` | Reads Claude Code MCP config; own MCP command | `gemini mcp add` / `settings.json` | `codex mcp add` / `config.toml` |
-| Plugins / extensions | Plugins & marketplaces | Plugins & marketplaces (incl. Claude Code marketplaces) | Extensions | Plugins |
-| Headless / automation | `claude -p` | `grok -p`, ACP | `gemini -p` 📚 | `codex exec` 📚 |
+Project install (the default):
 
-📚 = established usage, not re-checked live this session. Grok Build is new and moving fast (open-sourced July 2026); re-check its docs if something doesn't load.
-
-**Where files live in the kit** (already generated — you don't need to do anything):
 ```
-AGENTS.md                 ← the only rules file you edit
-CLAUDE.md                 ← "@AGENTS.md" (Claude Code, Grok)
-.gemini/settings.json     ← { "context": { "fileName": "AGENTS.md" } }
-.agents/skills/           ← master skills (Codex, Gemini)
-.claude/skills/           ← mirror (Claude Code, Grok)
-.claude/agents/           ← 5 roles (Claude Code, Grok)
-.gemini/agents/           ← 5 roles (Gemini)
-.codex/agents/            ← 5 roles (Codex)
-.ui-hooks/                ← shared quality-lock script (all tools)
-.claude/settings.json     ← hooks wiring (Claude Code, Grok)
-.codex/hooks.json         ← hooks wiring (Codex)
+AGENTS.md · CLAUDE.md · GEMINI.md     ← short Banger blocks (left alone with --kit-only)
+.agents/skills/banger-ui/             ← the kit
+  SKILL.md  AGENTS.md  skills/  templates/  design-intel/  ui-system-docs/
+.claude/agents/*.md                   ← 5 roles (Claude Code)
+.claude/commands/*.md                 ← /banger, /banger-quick, /banger-critique, /banger-retro
+.codex/agents/*.toml                  ← 5 roles (Codex)
+.codex/prompts/*.md                   ← the same 4 commands (Codex custom prompts)
+.gemini/agents/*.md                   ← 5 roles (Gemini CLI)
+.gemini/commands/*.toml               ← the same 4 commands (Gemini CLI)
 ```
-All three agent folders contain the **same five roles with the same instructions** — only the file format differs.
+
+With `--global`, the same files go under your home folder: `~/.agents/skills/banger-ui/`, `~/.claude/`, `~/.codex/` and `~/.gemini/`, with the Banger block in `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md`.
+
+With `--strict`, hook settings are added too: `.claude/settings.json`, `.codex/hooks.json` and `.gemini/settings.json` (see `17` §1).
+
+| Capability | Claude Code | Codex | Gemini CLI |
+|---|---|---|---|
+| Rules entry | `CLAUDE.md` | `AGENTS.md` | `GEMINI.md` (or `AGENTS.md` via `context.fileName`) |
+| Roles (subagents) | `.claude/agents/*.md` | `.codex/agents/*.toml` | `.gemini/agents/*.md` |
+| Read-only critic | `disallowedTools: Write, Edit` | `sandbox_mode = "read-only"` | Instructions only; check your version's tool restrictions |
+| Commands | `/banger` | `/prompts:banger` | `/banger` |
+| Hooks (strict mode only) | `.claude/settings.json` | `.codex/hooks.json` (trust via `/hooks`) | `.gemini/settings.json` |
+| Headless runs | `claude -p` | `codex exec` | `gemini -p` |
+
+All three role folders hold the **same five roles with the same instructions**; only the file format differs.
 
 ---
 
@@ -68,13 +66,13 @@ Example rotations (pick based on what you have):
 | Gemini | Claude or GPT | any |
 | Grok | Claude or Gemini | any |
 
-How: open the second tool in the same repo and say *"Act as design-critic for round N. Follow the ruthless-critic skill. Inputs are in design/, evidence/round-N/ and reviews/qa-round-N.md."* It writes `reviews/critic-round-N.md`; the builder tool picks it up.
+How: open the second tool in the same repo and type `/banger-critique`, or say *"Use Banger's critic on round N. Follow skills/ruthless-critic.md. Inputs are in design/, evidence/round-N/ and reviews/qa-round-N.md."* It writes `reviews/critic-round-N.md`; the builder tool picks it up.
 
 ### 3.2 Two-critic consensus for "Exceptional"
 The rubric already requires a second, fresh critic to agree within 3 points before a score ≥ 93 counts. Use a **third model family** for that second opinion.
 
 ### 3.3 Relay mode
-Any stage can be picked up by any tool because the state is in files (`design/`, `evidence/`, `reviews/`). If one tool hits a usage limit, another continues from `PROGRESS_LOG.md` and the latest files.
+Any stage can be picked up by any tool because the state is in files (`design/`, `evidence/`, `reviews/`). If one tool hits a usage limit, another continues from the latest files in those folders.
 
 ### 3.4 Let data choose
 Don't assume one model is "the designer". Log which model played which role in `design-intel/learnings/tool-scorecard.md` and compare R1 scores and rounds-to-pass in `metrics.md`. After ~5 projects, the numbers will tell you which model to use for which role.
@@ -85,7 +83,7 @@ Don't assume one model is "the designer". Log which model played which role in `
 
 Rules followed by this kit (and to follow when editing it):
 1. **Lean, specific instructions.** OpenAI's 2026 guidance for its newest model warns that piled-up instructions bloat context and can make agents stop early; the same holds for every frontier model. Budgets: AGENTS.md ≤ ~120 lines, each skill ≤ ~150 lines.
-2. **No vendor-specific tool names inside skills** — say "use the browser tool (playwright-cli)" rather than a vendor's internal tool name. Tool-specific details live only in the adapter files (`.claude/agents`, `.gemini/agents`, `.codex/agents`) and in `03`.
+2. **No vendor-specific tool names inside skills** — say "use the browser tool (playwright-cli)" rather than a vendor's internal tool name. Tool-specific details live only in the adapter files (`.claude/agents`, `.gemini/agents`, `.codex/agents`) and in `03_TOOL_QUICKSTARTS.md`.
 3. **Skill descriptions carry trigger words** — every tool decides whether to load a skill from its name + description.
 4. **Explicit definition of done** — prevents both early stopping and endless loops on any model.
 5. **Files over memory** — never rely on a tool's private memory for project state.
@@ -97,23 +95,23 @@ Rules followed by this kit (and to follow when editing it):
 | Missing capability | Fallback |
 |---|---|
 | No subagents | Play roles in sequence; run critic and QA in a **fresh session** or a different tool |
-| Can't enforce read-only | Instruction-level restriction + check `git diff` after critic rounds (should be empty outside `reviews/`); on Claude Code/Grok the `critic-lock` hook also enforces it |
+| Can't enforce read-only | Instruction-level restriction + check `git diff` after critic rounds (should be empty outside `reviews/`); in strict mode the `critic-lock` hook also enforces it (see `17` §1) |
 | No MCP for a server | Use the CLI equivalent (playwright-cli, `gh`, `npx impeccable`) via shell |
-| Skill not auto-loaded | Mention it by name: "Use the ui-director skill" or `/skill-name` where supported |
-| Context file not loaded (Gemini) | Check `.gemini/settings.json`; or start the prompt with "Read AGENTS.md first" |
+| Skill not auto-loaded | Say "Use Banger to …", or point to the entry: "Read .agents/skills/banger-ui/SKILL.md and follow it" |
+| Instructions not loaded | Check the Banger block in `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` (`doctor` reports it); or start the prompt with "Read .agents/skills/banger-ui/SKILL.md first" |
 
 ---
 
 ## 6. Other tools
-Cursor, GitHub Copilot, Antigravity, OpenCode, Amp and others increasingly read AGENTS.md and/or Agent Skills. The kit should mostly work there too; place skills and agents where that tool's docs say, and keep `.agents/skills/` as the master copy.
+Cursor, GitHub Copilot, Windsurf, OpenCode, Amp, Grok Build and others read `AGENTS.md`, Agent Skills or both. Banger works there through the pointer in `AGENTS.md`; roles and slash commands are not installed for them, so ask for each role by name ("Use Banger's critic on the latest round"). Steps: `03_TOOL_QUICKSTARTS.md`.
 
 ---
 
-## Sources (checked this session)
-- Grok Build: https://x.ai/news/grok-build-cli · https://x.ai/build · https://docs.x.ai/build/overview · https://realpython.com/ref/ai-coding-tools/grok-build/
-- Gemini CLI skills: https://geminicli.com/docs/cli/skills/ · https://geminicli.com/docs/cli/creating-skills.md
+## Sources (checked December 2026)
+- Gemini CLI context files and `context.fileName`: https://geminicli.com/docs/cli/gemini-md/
+- Gemini CLI skills: https://geminicli.com/docs/cli/skills/ · custom commands: https://geminicli.com/docs/cli/custom-commands/
 - Gemini CLI subagents: https://developers.googleblog.com/subagents-have-arrived-in-gemini-cli/
-- Gemini CLI + AGENTS.md: https://www.mintlify.com/agentsmd/agents.md/compatibility/gemini-cli
-- Claude Code subagents: https://code.claude.com/docs/en/subagents
-- Codex subagents: https://developers.openai.com/codex/subagents
+- Claude Code subagents: https://code.claude.com/docs/en/subagents · slash commands: https://code.claude.com/docs/en/slash-commands
+- Codex subagents: https://developers.openai.com/codex/subagents · custom prompts: https://developers.openai.com/codex/custom-prompts
+- AGENTS.md: https://agents.md/
 - OpenAI on lean instructions: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra

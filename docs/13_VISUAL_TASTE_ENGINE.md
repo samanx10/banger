@@ -1,6 +1,6 @@
 # 13 — Visual Taste Engine
 
-Your addition **#1**. Not just access to inspiration sites — an **internal library of excellent references**, organised and annotated, that agents query at the start of every project.
+Not just access to inspiration sites — an **internal library of excellent references**, organised and annotated, that agents query at the start of every project.
 
 **Analogy:** a great chef doesn't scroll Instagram for dinner ideas each night. They've built up a recipe notebook over years — each recipe with notes on *why* it works ("acid cuts the fat"). When they create a new dish, they combine principles from several recipes into something new. The taste engine is that notebook for UI.
 
@@ -25,7 +25,7 @@ Plus the `taste-engine` skill, which tells agents how to **retrieve**, **analyse
 
 ---
 
-## 2. The 10 required categories (from your brief) + tags
+## 2. The 10 categories + tags
 
 Every card has **one primary category** and any number of secondary tags.
 

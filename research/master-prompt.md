@@ -1,16 +1,23 @@
+# The original master prompt (historical)
+
+> **Research archive. Not part of Banger and not installed.** This is the mission prompt that produced the first
+> version of the kit (v1, December 2026). It was written to a coding agent, in the voice of the project owner. It is
+> kept as a record of where the design rules came from, not as instructions to follow.
+>
+> Edits made when archiving: chat-interface leftovers ("Here is the master prompt I'd use", "Writing") were removed.
+> The original text addressed the agent as "Astra 6.3". No model with that name appears in any source the research
+> cites (the closest is OpenAI's "GPT-6 Astra"), so every mention now reads "the agent". Nothing else was changed.
+> For how to use Banger today, read the [README](../README.md) and [USE.md](../USE.md).
+
+---
+
 You don't need to become a designer. You need to build an elite UI engineering and design intelligence system around your agents.
 
 The goal isn't to collect 500 random UI prompts, skills, MCPs, and plugins. That's how you get an overcomplicated agent stack that still produces generic AI-generated interfaces.
 
-The goal is to make Astra 6.3 conduct a serious, exhaustive research and acquisition mission to discover the best resources, installable capabilities, design intelligence, workflows, and quality-control systems that enable agents to consistently ship world-class interfaces.
+The goal is to make the coding agent conduct a serious, exhaustive research and acquisition mission to discover the best resources, installable capabilities, design intelligence, workflows, and quality-control systems that enable agents to consistently ship world-class interfaces.
 
 Think: Linear × Stripe × Vercel × Apple × Raycast × Framer-level craft, while developing its own taste rather than copying references.
-
-Here is the master prompt I'd use.
-
-The master prompt
-
-Writing
 
 THE ULTIMATE UI EXCELLENCE INTELLIGENCE & CAPABILITY ACQUISITION MISSION
 
@@ -174,7 +181,7 @@ Investigate:
 - Reusable workflows
 - High-quality open-source agent instructions
 
-For every candidate, identify its actual capabilities, installation requirements, dependencies, limitations, maintenance status, and compatibility with Astra 6.3.
+For every candidate, identify its actual capabilities, installation requirements, dependencies, limitations, maintenance status, and compatibility with the agent's own environment.
 
 B. MCP Servers
 
@@ -569,7 +576,7 @@ For each discovery, record:
 7. Specific agent capabilities it unlocks.
 8. Installation instructions.
 9. Dependencies.
-10. Compatibility with Astra 6.3.
+10. Compatibility with the agent's own environment.
 11. Maintenance status.
 12. Pricing and licensing.
 13. Security considerations.
@@ -706,7 +713,7 @@ Give agents bounded autonomy with clear approval gates for destructive actions, 
 
 PART 10 — INSTALLATION AND IMPLEMENTATION
 
-If you have access to Astra's environment and its installed tools:
+If you have access to the agent's environment and its installed tools:
 
 1. Inspect the existing environment first.
 2. Identify available skills, MCPs, plugins, configuration files, and agent capabilities.
@@ -801,7 +808,7 @@ Execute this as a serious research, evaluation, and implementation project.
 
 Work in phases.
 
-Phase 1: Inspect Astra's capabilities and environment.
+Phase 1: Inspect the agent's capabilities and environment.
 
 Phase 2: Conduct broad ecosystem research.
 
@@ -845,7 +852,7 @@ THE BAR IS WORLD-CLASS.
 
 My 5 additional recommendations — don't skip these
 
-The prompt above is the research mission. But there are five things I'd insist Astra implement because they make a massive difference between agents that can write frontend code and agents that can actually create outstanding products.
+The prompt above is the research mission. But there are five things I'd insist the agent implement because they make a massive difference between agents that can write frontend code and agents that can actually create outstanding products.
 
 1. Build a visual taste engine
 
@@ -945,7 +952,7 @@ This is how you gradually build an increasingly sophisticated design-engineering
 
 The stack I'd particularly investigate first
 
-These are starting points for Astra to evaluate, not a claim that every tool is the best or compatible with its environment.
+These are starting points for the agent to evaluate, not a claim that every tool is the best or compatible with its environment.
 
 Area | Tools/resources to investigate
 Design systems | shadcn/ui , Radix UI
@@ -983,6 +990,6 @@ Reject mediocre output. Fix weaknesses. Repeat.
 
 EXCEPTIONAL SHIPPED UI
 
-My biggest advice: Don't ask Astra to find you the most UI tools. Ask it to build you the strongest possible autonomous design-engineering capability, with tools serving that mission.
+My biggest advice: Don't ask the agent to find you the most UI tools. Ask it to build you the strongest possible autonomous design-engineering capability, with tools serving that mission.
 
 That distinction is everything.

@@ -1,3 +1,5 @@
+> **Research archive. Not part of Banger and not installed.** The v1 status page (December 2026). Phases 6–8 were never run from this log. The Ledgerly practice brief now lives in [docs/01_YOUR_FIRST_PROJECT.md](../docs/01_YOUR_FIRST_PROJECT.md). Release history is in CHANGELOG.md.
+
 # Progress Log
 
 Honest status of the mission. Update this file as phases complete. Agents: read this first if resuming.

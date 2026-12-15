@@ -8,11 +8,15 @@ The repeatable process for every meaningful UI project. The `ui-director` skill 
 
 ## Pick the right track
 
-| Track | When | Steps |
-|---|---|---|
-| **Full** | New product, new major feature, redesign, landing page | All 12 stages |
-| **Lite** | A new screen inside an existing product with a design system | Skip 3–5 (reuse existing direction & system); run 6–12 |
-| **Patch** | Small change to existing UI (copy, one component, bug) | 7 → 8 (one round) → 10 (functional + a11y only) |
+Banger has three tracks. Pick the smallest one that fits the request. If you're unsure between two, pick the larger.
+
+| Track | When | Stages | Review |
+|---|---|---|---|
+| **Quick** | A small change to existing UI: copy, one component, a bug fix | 7 → 8 (only if the change touches interaction) → 9 | Builder self-check only: screenshots at 375 and 1440, the changed flow works, no new axe or console errors. **No critic round.** |
+| **Standard** | One new screen or feature inside an existing product | 1–2 briefly, reuse the existing direction and design system (run 3–5 only if they're missing), then 6–11 | Build → QA + critic round → fix. Usability test optional. |
+| **Full** | A new product, a major flow, a redesign or a landing page | All stages, including Gate 1 | Build → QA + critic + **usability test** → fix. The usability test is required before release. |
+
+In chat: `/banger-quick` runs the Quick track, `/banger` picks the track for you. Without slash commands, say "Use Banger (quick) to …" or "Use Banger to …".
 
 **A code review is not a visual review. A screenshot is not proof it works. Every track needs both.**
 
@@ -20,9 +24,9 @@ The repeatable process for every meaningful UI project. The `ui-director` skill 
 
 ## Stage 1 — Interpret the request  *(ui-director)*
 - Restate the product in one sentence. Identify users, their top 3 jobs, and what success looks like.
-- List what you need to know but don't. For each, make a sensible assumption and write it down. Only escalate if the assumption could flip the whole design (see 04 §6).
+- List what you need to know but don't. For each, make a sensible assumption and write it down. Only escalate if the assumption could flip the whole design (see the approval gates in AGENTS.md).
 - Build a **content inventory**: the real data each screen shows, with realistic lengths, edge cases (long names, zero items, 10,000 items), and states.
-- Fill the **completeness checklist** (`15_PRODUCT_COMPLETENESS_CATALOGUE.md`): Core, Trust, 3–5 Delighters, Domain pack.
+- Fill the **completeness checklist** (`15_PRODUCT_COMPLETENESS_CATALOGUE.md` and its parts 20–22): Core, Trust, 3–5 Delighters, Domain pack.
 - **Output:** `design/01-brief.md` + `design/completeness-checklist.md`.
 
 ## Stage 2 — UX architecture  *(ui-director)*
@@ -79,8 +83,8 @@ Read every screen aloud; cut 30%; replace vague words; confirm empty/error/succe
 - This loop is for the builder's own quality — it does **not** count as review.
 
 ## Stage 10 — Review round N  *(qa-auditor + design-critic, in parallel)*
-- **qa-auditor:** captures the official screenshot matrix; runs functional flows; axe scan; keyboard walk-through; 320px overflow check; console errors; Lighthouse (Tier 2). Writes `reviews/qa-round-N.md`.
-- **mystery users** (from round 2, `usability-test`): fresh persona agents attempt the top tasks with no code access; ranked friction list. Blocker = round fails.
+- **qa-auditor:** captures the official screenshot matrix; runs functional flows; axe scan; keyboard walk-through; 320px overflow check; console errors; Lighthouse (optional extra). Writes `reviews/qa-round-N.md`.
+- **mystery users** (`usability-test`; required on the Full track, optional on Standard; run once the build works, usually from round 2): fresh persona agents attempt the top tasks with no code access; ranked friction list. A Blocker fails the round.
 - **design-critic:** scores the 100-point rubric from evidence + live page; lists the **five biggest** shortcomings with exact fixes; runs the originality check. Writes `reviews/critic-round-N.md`.
 
 ## Stage 11 — Iterate  *(ui-builder)*
@@ -89,10 +93,11 @@ Read every screen aloud; cut 30%; replace vague words; confirm empty/error/succe
 - Stop when Gate 2 passes, or after 5 rounds → director escalates with evidence.
 
 ### 🚧 Gate 2 — release *(ui-director)*
-All of: critic total ≥ 85; no category below 60% of its weight; all QA hard gates pass; director confirms the result matches the brief. Director cannot override a failing critic score.
+All of: critic total ≥ 85; no category below 60% of its weight; all QA hard gates pass; on the Full track, the latest usability test has no Blocker; director confirms the result matches the brief. (Quick track: no Gate 2; the builder's self-check evidence is the release check.) Director cannot override a failing critic score.
 
 ## Stage 12 — Retro & learn  *(ui-director with `ui-retro`)*
-- Write `design/RETRO.md`; update `design-intel/learnings/`; add strong new references to the taste library; propose (not silently apply) rule changes.
+Runs at the end of every Standard or Full task (not on Quick).
+- Write `design/RETRO.md`; update the project's `design-intel/learnings/` and append lessons that apply beyond this project to `~/.banger/learnings.md`; add strong new references to the taste library; propose (not silently apply) rule changes.
 - Deliver to you: summary, live/preview link, final screenshots, scores, known limitations.
 
 ---
@@ -106,7 +111,7 @@ evidence/final/
   axe.json            → 0 serious/critical violations
   console.txt         → no errors
   functional.md       → each key flow: steps + pass/fail
-  lighthouse.json     → (Tier 2)
+  lighthouse.json     → (optional extra)
 reviews/
   critic-round-*.md   → score history
   qa-round-*.md
