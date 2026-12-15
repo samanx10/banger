@@ -1,7 +1,4 @@
 {
-  "context": {
-    "fileName": "AGENTS.md"
-  },
   "hooks": {
     "SessionStart": [
       {
@@ -9,9 +6,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$GEMINI_PROJECT_DIR/.ui-hooks/ui-hooks.mjs\" gemini context",
-            "name": "ui-context",
-            "description": "Load UI learnings and open items",
+            "command": "node -e \"let r=process.env.GEMINI_PROJECT_DIR||'';if(r===''){try{r=require('child_process').execSync('git rev-parse --show-toplevel',{stdio:['ignore','pipe','ignore']}).toString().trim()}catch(e){r=process.cwd()}}const f=require('path').join(r,'.ui-hooks/ui-hooks.mjs');process.argv.splice(1,0,f);import(require('url').pathToFileURL(f).href).catch(e=>process.stderr.write('ui-hooks not run: '+e.message+String.fromCharCode(10)))\" gemini context",
+            "name": "banger-context",
+            "description": "Load UI learnings; record session start",
             "timeout": 10000
           }
         ]
@@ -23,9 +20,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$GEMINI_PROJECT_DIR/.ui-hooks/ui-hooks.mjs\" gemini secrets",
-            "name": "ui-secrets",
-            "description": "Block writing secrets",
+            "command": "node -e \"let r=process.env.GEMINI_PROJECT_DIR||'';if(r===''){try{r=require('child_process').execSync('git rev-parse --show-toplevel',{stdio:['ignore','pipe','ignore']}).toString().trim()}catch(e){r=process.cwd()}}const f=require('path').join(r,'.ui-hooks/ui-hooks.mjs');process.argv.splice(1,0,f);import(require('url').pathToFileURL(f).href).catch(e=>process.stderr.write('ui-hooks not run: '+e.message+String.fromCharCode(10)))\" gemini pre",
+            "name": "banger-pre",
+            "description": "Block secrets; record touched UI files",
             "timeout": 10000
           }
         ]
@@ -37,9 +34,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$GEMINI_PROJECT_DIR/.ui-hooks/ui-hooks.mjs\" gemini lint",
-            "name": "ui-lint",
-            "description": "UI slop tripwire",
+            "command": "node -e \"let r=process.env.GEMINI_PROJECT_DIR||'';if(r===''){try{r=require('child_process').execSync('git rev-parse --show-toplevel',{stdio:['ignore','pipe','ignore']}).toString().trim()}catch(e){r=process.cwd()}}const f=require('path').join(r,'.ui-hooks/ui-hooks.mjs');process.argv.splice(1,0,f);import(require('url').pathToFileURL(f).href).catch(e=>process.stderr.write('ui-hooks not run: '+e.message+String.fromCharCode(10)))\" gemini lint",
+            "name": "banger-lint",
+            "description": "UI tripwire on the lines just written",
             "timeout": 15000
           }
         ]
@@ -51,8 +48,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$GEMINI_PROJECT_DIR/.ui-hooks/ui-hooks.mjs\" gemini gate",
-            "name": "ui-gate",
+            "command": "node -e \"let r=process.env.GEMINI_PROJECT_DIR||'';if(r===''){try{r=require('child_process').execSync('git rev-parse --show-toplevel',{stdio:['ignore','pipe','ignore']}).toString().trim()}catch(e){r=process.cwd()}}const f=require('path').join(r,'.ui-hooks/ui-hooks.mjs');process.argv.splice(1,0,f);import(require('url').pathToFileURL(f).href).catch(e=>process.stderr.write('ui-hooks not run: '+e.message+String.fromCharCode(10)))\" gemini gate",
+            "name": "banger-gate",
             "description": "No evidence, no done",
             "timeout": 30000
           }
