@@ -57,10 +57,14 @@ createServer((req, res) => {
   }
   const size = statSync(file).size;
   const type = types[extname(file).toLowerCase()] || "application/octet-stream";
-  const range = status === 200 && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+  const range =
+    status === 200 && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
   if (range && (range[1] || range[2])) {
-    const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
-    const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    const start = range[1]
+      ? Number(range[1])
+      : Math.max(0, size - Number(range[2]));
+    const end =
+      range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
     if (start > end || start >= size) {
       res.writeHead(416, { "content-range": "bytes */" + size }).end();
       return;
