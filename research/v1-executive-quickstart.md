@@ -1,3 +1,5 @@
+> **Research archive. Not part of Banger and not installed.** The v1 quickstart for non-designers. **Out of date** on setup. The current version is [docs/01_YOUR_FIRST_PROJECT.md](../docs/01_YOUR_FIRST_PROJECT.md); the glossary moved to [docs/12_GLOSSARY.md](../docs/12_GLOSSARY.md).
+
 # 12 — Executive Quickstart (for a non-designer)
 
 You are the **owner of a restaurant**. You decide *what kind* of restaurant it is and who it's for. You don't cook, you don't pick spices, and you don't plate the food. Your team does — and they have a tough critic who tastes every plate before it reaches a customer.

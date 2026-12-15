@@ -1,3 +1,5 @@
+> **Research archive. Not part of Banger and not installed.** A dated watch list (December 2026). It is not kept current.
+
 # 10 — 2026–2027 UI Intelligence Radar
 
 A watch list. **Adopt** = use now. **Trial** = test on one project. **Assess** = read about it, don't build on it yet. **Hold** = avoid for now.

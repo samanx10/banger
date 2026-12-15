@@ -1,3 +1,5 @@
+> **Research archive. Not part of Banger and not installed.** The v1 manual setup guide (copy `agent-kit/` by hand, set up "Tier 1" tools). **Out of date.** Install Banger with [docs/02_INSTALL_AND_SETUP.md](../docs/02_INSTALL_AND_SETUP.md). The optional tools it describes are now in [docs/03_TOOL_QUICKSTARTS.md](../docs/03_TOOL_QUICKSTARTS.md).
+
 # 03 — Installation and Setup (universal: Claude Code · Grok Build · Gemini CLI · Codex)
 
 **Status: instructions only. Nothing here has been run on your machine.** Commands come from each tool's official docs/READMEs (checked Dec 2026). If one fails, check the linked official page first.

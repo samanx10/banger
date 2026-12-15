@@ -1,6 +1,6 @@
 # 07 — Visual QA and Scoring
 
-This document covers your addition **#2 — mandatory screenshot iteration**, plus the 100-point rubric and release gates.
+This document covers **mandatory screenshot iteration**, the 100-point rubric and the release gates.
 
 **Analogy:** a tailor doesn't finish a suit by reading the pattern again. They put it on the person, look in the mirror from every angle, pin what's wrong, sew, and try it on again.
 
@@ -72,7 +72,7 @@ Looking at a screenshot is a skill. Agents must run these specific tests, not ju
 | Keyboard-only walk-through (Tab order, Enter/Space, Esc closes overlays, focus returns) | playwright-cli |
 | axe scan per screen & state | @axe-core/playwright |
 | Console errors & failed network requests | Chrome DevTools MCP |
-| Performance (LCP, CLS, INP proxy/TBT) | Chrome DevTools MCP trace; Lighthouse CI (Tier 2) |
+| Performance (LCP, CLS, INP proxy/TBT) | Chrome DevTools MCP trace; Lighthouse CI (optional extra) |
 | 320px overflow | Screenshot + `document.documentElement.scrollWidth > clientWidth` check |
 | Zoom to 200% text | Browser zoom screenshot |
 | Completeness (H11) | Walk every In-scope row of `design/completeness-checklist.md`: exists, reachable, works, accessible |
@@ -177,7 +177,7 @@ LLM judges tend to favour their own outputs and their own model family, and are 
 4. **Anchored scores** — every score cites its rubric anchor and an evidence file.
 5. **Calibration** — every ~5 projects, compare critic preferences with the owner's blind picks (see `17` §8).
 
-Mystery-user results (`usability-test` skill) are reported alongside the critic; any **Blocker** friction fails the round.
+Mystery-user results (`usability-test` skill; required on the Full track, optional on Standard) are reported alongside the critic; any **Blocker** friction fails the round.
 
 ## Part E — Critic report format (enforced by `templates/critic-report.md`)
 

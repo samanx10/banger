@@ -1,6 +1,6 @@
 # 09 — Design System Playbook
 
-This covers your addition **#3 — every project gets its own design system**, and the decision framework that lets agents choose fonts, colours and spacing without asking you.
+This covers the rule that **every project gets its own design system**, and the decision framework that lets agents choose fonts, colours and spacing without asking you.
 
 **Analogy:** a design system is the LEGO set for one product. Before building anything, you decide which bricks exist (sizes, colours, shapes). Then 15 builders can build 15 rooms and it still looks like one house — because nobody can use a brick that isn't in the box.
 
@@ -132,14 +132,14 @@ Agents use these as starting points, then adjust to the direction.
 ---
 
 ## 4. DESIGN_SYSTEM.md required sections
-Use `agent-kit/templates/DESIGN_SYSTEM.md`. Must include: direction summary · type (families, scale table, rules) · colour (ramps, roles light/dark, contrast table, data palette) · spacing · layout & breakpoints · radius & borders · elevation · icons · motion · z-index · component inventory with states · content rules · change log.
+Use the kit's `templates/DESIGN_SYSTEM.md` (copy it into the project's `design/` folder first). Must include: direction summary · type (families, scale table, rules) · colour (ramps, roles light/dark, contrast table, data palette) · spacing · layout & breakpoints · radius & borders · elevation · icons · motion · z-index · component inventory with states · content rules · change log.
 
 ---
 
 ## 5. Consistency checks (run every review round)
 - `grep` for raw hex (`#[0-9a-fA-F]{3,8}`), `rgb(`, and arbitrary Tailwind values (`\[[0-9]+px\]`) outside `tokens.css` → defects.
 - Contact sheet of all screens at 1440 and 375 → compare headers, buttons, inputs, tables, icons.
-- Storybook (Tier 2): every component has a story per state; story tests + a11y pass.
+- Storybook (optional extra): every component has a story per state; story tests + a11y pass.
 
 ## 6. Changing the system
 1. Propose the change in `DESIGN_SYSTEM.md` change log with reason and affected components.

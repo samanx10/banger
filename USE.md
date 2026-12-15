@@ -1,64 +1,126 @@
-Think of it as opening a new restaurant. You set up the kitchen once, hire the team, then just tell them what dish you want.
+# Using Banger every day
 
-## One-time setup (about 30–60 minutes)
+Banger gives your coding agent a design process. You say what you want in plain words; the agent plans, builds,
+checks its work in a browser and has an independent critic score it. This page is the everyday reference. New here?
+Read [Your first project](docs/01_YOUR_FIRST_PROJECT.md) first.
 
-**1. Make a home for your project.**
-- Create an empty folder for your new app, open a terminal in it, and run `git init`. The locks need git.
-- Unzip the file, then copy **everything inside `agent-kit/`** into your project folder. That includes the hidden folders starting with a dot (`.agents`, `.claude`, `.gemini`, `.codex`, `.ui-hooks`). On a Mac, press Cmd+Shift+. to show them.
-- Copy the zip's `docs/` folder into the project and rename it `ui-system-docs`.
+## Install once
 
-**2. Open your AI tool in that folder.** Pick whichever you like:
-- `claude` (easiest; nothing to approve)
-- `gemini`
-- `grok`
-- `codex`: type `/hooks` once and approve them.
+In your project folder, with Node.js 22+ and Git:
 
-**3. Let the agent set up its own tools.** Paste this:
-> Read `ui-system-docs/03_INSTALLATION_AND_SETUP.md` and set up Tier 1 for this tool. Explain each step in one line. Ask me before anything that costs money or needs an account.
+```sh
+npx github:samanx10/banger#cli-v3.1
+```
 
-The only thing you'll likely need to do yourself is sign up for a free Context7 key and paste it in when asked.
+Add `--global` to use it in every project on this computer. Then start a **fresh** session in your coding agent.
+All options, update and uninstall: [docs/02](docs/02_INSTALL_AND_SETUP.md).
 
-**4. Check the kitchen works.** Paste:
-> Run the validation checks in section 10 of the installation guide and tell me what passed.
+## Ask for what you want
 
-**5. Do the 10-minute taste interview** (once, ever):
-> Use the owner-taste skill.
+Say it in normal words, with who it's for and the one thing they need to do:
 
-It asks you things like "which of these feels more like you?" No design knowledge needed.
+> Use Banger to build a sign-up page for my yoga studio. It's for people booking their first class.
 
-## Every time you want something built
+Or use a command:
 
-**6. Describe your idea in normal words:**
-> Use the ui-director agent. I want: **[your idea]**. It's for: **[who]**. The most important thing they need to do is: **[task]**.
+| Command | Use it for |
+|---|---|
+| `/banger <request>` | Anything UI. Banger picks the track |
+| `/banger-quick <request>` | Small fixes: a label, one component, a bug. No critic round |
+| `/banger-critique [url or screen]` | A scored review of a page or the latest round. Read-only: it doesn't change code |
+| `/banger-retro` | A retro on demand: what worked, and proposed rule changes for you to approve |
 
-For your first run, you can instead paste the practice project from `PROGRESS_LOG.md` (the invoicing app). It's the best way to see the whole system working.
+Commands work in Claude Code and Gemini CLI. In Codex they're `/prompts:banger` and so on, after a `--global`
+install. In any tool, the words work too: "Use Banger (quick) to …", "Use Banger's critic on …", "Use Banger to run
+a retro."
 
-**7. Let it work.** Answer only:
+## The three tracks
+
+| Track | For | What happens | You get |
+|---|---|---|---|
+| **Quick** | A small change | Build, then the agent checks its own screenshots | The change, with phone and desktop screenshots |
+| **Standard** | One screen or feature | Build → critic and QA → fix, until the score is 85+ | Screenshots, a score, a list of what's not finished |
+| **Full** | A new product or big flow | Every stage: brief, UX plan, references, direction, design system, build, critic, QA, a usability test with mystery users, fixes | All of the above plus the design docs and a usability report |
+
+If the agent picks a bigger track than you want, say "Use the Quick track."
+
+## The roles
+
+Banger works like a small team. You don't have to call them; the director does.
+
+| Role | Job |
+|---|---|
+| `ui-director` | Understands what you want, plans it, hands out the work, signs off |
+| `systems-designer` | Sets the fonts, colours and spacing for your product |
+| `ui-builder` | Builds it and checks its own screenshots |
+| `design-critic` | Scores the result out of 100. Read-only: it never builds |
+| `qa-auditor` | Takes the official screenshots and checks that everything works |
+
+Claude Code, Codex and Gemini CLI run these as separate agents. In other tools, ask for a role by name, and run the
+critic in a fresh chat so it hasn't seen the builder's reasoning. The 10 skills behind the roles:
+[docs/04](docs/04_SKILLS_CHEAT_SHEET.md).
+
+## While it works
+
+Answer only:
 - questions about your product (who it's for, what it must do)
-- real facts (company name, support email)
+- facts only you know (company name, support email)
 - anything about money, publishing or deleting
 
-If it asks about fonts, colours or layout, reply: "Your call. Follow AGENTS.md."
+If it asks about fonts, colours or layout, reply "Your call. Follow Banger's rules."
 
-**8. Get a second opinion (optional but powerful).** When it says a review round is ready, open a *different* tool in the same folder and say:
-> Act as design-critic for the latest round. Follow the ruthless-critic skill.
+React like a customer: "this word is confusing", "I need to see overdue payments first". No design words needed.
 
-Different AI models catch different problems, like asking a second chef to taste the dish.
+## What "done" means
 
-**9. Check what you get back:**
-- a link to click around
-- screenshots at phone and desktop sizes
-- a score out of 100 (85 or more means ready)
-- a list of what's not finished
+On the Standard and Full tracks, the agent may only call UI done when:
+- it has screenshots from a real browser at phone, tablet and desktop sizes
+- the critic scored it 85 or more with no weak category
+- nothing hits a hard fail: no dead buttons, placeholder text, broken phone layout, missing empty or error states,
+  serious accessibility issues or console errors
+- on the Full track, the usability test found no blockers
 
-React like a customer: "this word is confusing", "I need to see overdue payments first". Don't use design words.
+If you're told something is finished without screenshots, say "Show me the evidence."
 
-**10. After each project,** it asks you to approve a few rule changes in plain English. Just say yes or no to each.
+## It learns as you go
 
-## If something goes wrong
+At the end of every Standard or Full task, the agent runs a short retro: what worked, what the critic kept flagging,
+and any rule changes it proposes (you approve each one). Lessons that apply beyond one project go to
+`~/.banger/learnings.md` in your home folder, so the next project starts smarter. Update and uninstall never touch
+that file.
 
-- **The agent won't stop and keeps saying it needs a review:** that's the lock working. Let it run the review.
-- **You want to switch the locks off for a quick experiment:** start the tool with `UI_HOOKS=off`.
-- **Anything confusing:** ask the agent "explain what you're doing in simple words".
+## Get a second opinion
 
-Start with steps 1 and 2. If you get stuck, paste the error here and I'll walk you through it.
+Different models catch different problems. When a round is ready, open a different tool in the same folder and run
+`/banger-critique` (or say "Use Banger's critic on the latest round").
+
+## Optional: strict mode
+
+By default the agent follows these rules because its instructions say so. If you want your coding tool to check
+some of them automatically (stop the agent finishing a Standard or Full task until the review round passes and cites
+real `evidence/` screenshots, flag placeholder content, keep the critic read-only in Claude Code), install with
+`--strict`:
+
+```sh
+npx github:samanx10/banger#cli-v3.1 --strict
+```
+
+Hooks are optional and fail open: a broken hook never blocks your edits, so run `doctor` to check they can run. To
+stop for your decision, the agent writes a `question:` line to `design/ESCALATION.md`; unverified stops are logged in
+`design/gate-log.md`. Switch them off for one session with `UI_HOOKS=off`. Details:
+[docs/17 §1](docs/17_STRICT_MODE_AND_ADVANCED_CHECKS.md).
+
+## Optional: the taste interview
+
+Once, if you like: "Use Banger's owner taste interview." Ten minutes of "which of these feels more like you?",
+no design knowledge needed. The agent treats your answers as a hint; your users' needs still come first.
+
+## Keep it current
+
+```sh
+npx github:samanx10/banger#cli-v3.1 update     # get the latest; keeps files you edited
+npx github:samanx10/banger#cli-v3.1 doctor     # check the install
+npx github:samanx10/banger#cli-v3.1 uninstall  # remove it
+```
+
+Something wrong? [Troubleshooting](docs/10_TROUBLESHOOTING.md) · [FAQ](docs/11_FAQ.md) · [Glossary](docs/12_GLOSSARY.md)
