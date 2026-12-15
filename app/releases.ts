@@ -8,7 +8,7 @@ export type Release = {
 };
 
 // Parses the Keep a Changelog headings in CHANGELOG.md:
-// "## [4.0.0] - Unreleased" or "## [3.0.0] - 2026-12-14".
+// "## [3.1.0] - Unreleased" or "## [3.0.0] - 2026-12-14".
 export function releases(): Release[] {
   const source = readFileSync("CHANGELOG.md", "utf8").replace(/\r\n/g, "\n");
   const links = /^\[[^\]]+\]: .*$/gm;

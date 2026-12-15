@@ -2,7 +2,7 @@
 import { track } from "./analytics";
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
-export const installCommand = "npx github:samanx10/banger#cli-v4";
+export const installCommand = "npx github:samanx10/banger#cli-v3.1";
 export function setupPrompt(command = installCommand) {
   const global = command.includes("--global");
   const doctor = installCommand + " doctor" + (global ? " --global" : "");

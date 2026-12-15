@@ -85,9 +85,7 @@ try {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.getByLabel("Menu", { exact: true }).click();
   await page.getByRole("navigation").getByText("Docs").click();
-  await page
-    .getByRole("link", { name: /Master Intelligence Report/ })
-    .waitFor();
+  await page.getByRole("link", { name: /Master UI Workflow/ }).waitFor();
   await page
     .getByRole("heading", { name: /Same request/ })
     .last()
@@ -125,7 +123,7 @@ try {
     /name: taste-engine/,
   );
   await page.keyboard.press("Escape");
-  const command = "npx github:samanx10/banger#cli-v4";
+  const command = "npx github:samanx10/banger#cli-v3.1";
   await page.getByText(command, { exact: true }).click();
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
@@ -134,7 +132,7 @@ try {
   await page.getByText("Copy agent prompt").click();
   assert.match(
     await page.evaluate(() => navigator.clipboard.readText()),
-    /npx github:samanx10\/banger#cli-v4 --dry-run/,
+    /npx github:samanx10\/banger#cli-v3.1 --dry-run/,
   );
   const scope = page.getByRole("group", { name: "Install location" });
   await scope.getByText("This device").click();

@@ -37,7 +37,7 @@ const sections = {
   ],
   Docs: [
     "Docs",
-    "Read the original research, setup guides, and design standards.",
+    "Setup guides, troubleshooting, a glossary and the design standards your agent follows.",
   ],
 };
 type Group = keyof typeof sections;
@@ -115,7 +115,7 @@ function QuickStart({ tool }: { tool: string }) {
     </>
   );
 }
-function Reader({ item }: { item: Entry }) {
+function Reader({ item, entries }: { item: Entry; entries: Entry[] }) {
   const [source, set] = useState("");
   const [failed, fail] = useState(false);
   const url = "/content/" + item.id + ".md";
@@ -163,7 +163,7 @@ function Reader({ item }: { item: Entry }) {
               <Download size={18} /> Download
             </a>
           </div>
-          <Article source={source} />
+          <Article source={source} entry={item} entries={entries} />
         </>
       )}
     </>
@@ -517,7 +517,7 @@ export default function Library({
           {id === start ? (
             <QuickStart tool={tool} />
           ) : item ? (
-            <Reader item={item} key={id} />
+            <Reader item={item} entries={entries} key={id} />
           ) : null}
         </div>
       </dialog>

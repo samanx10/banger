@@ -1,24 +1,30 @@
 import { readFileSync } from "node:fs";
 
-const guides = [
-  "How coding agents can turn a product idea into a UI brief, implementation plan and review process.",
-  "A guide to choosing design skills, browser tools and reference sources for a coding agent.",
-  "Manual configuration for agent skills, optional integrations and browser checks across four coding tools.",
-  "How a director, designer, builder, critic and QA reviewer divide the work of shipping an interface.",
-  "Choose a workflow for a new product, a new screen or a small UI fix and see what each stage produces.",
-  "Review layouts, typography, interaction states and content for common problems in generated interfaces.",
-  "Test an interface across screen sizes and score screenshots, accessibility and interactions.",
-  "Twenty prompts covering UI planning, visual direction, implementation, testing and release review.",
-  "Define reusable typography, color and spacing tokens and apply them across interface components.",
-  "Research notes on changes in coding agents, browser capabilities and UI development tools.",
-  "Compare the available UI skills, integrations and testing tools by purpose and readiness.",
-  "A non-designer’s guide to giving an agent a brief and reviewing a build with the full toolchain.",
-  "Find relevant interface references and translate their design principles into original work.",
-  "Record feedback from design reviews and reuse it to improve the next UI build.",
-  "Identify missing product screens, error states, account flows and support surfaces before release.",
-  "How Claude Code, Codex, Grok Build and Gemini CLI discover project instructions and UI skills.",
-  "Optional tools for stricter reviews, usability tests, interface writing and design preferences.",
-];
+// Descriptions for docs/NN_*.md, keyed by guide number.
+const guides: Record<number, string> = {
+  1: "Your first Banger project: how it works, what to ask your coding agent and what you get back.",
+  2: "Install, update, remove and check Banger with one command, and see what a good install looks like.",
+  3: "What Claude Code, Codex, Gemini CLI and other tools get from Banger, how to start and which extras to add.",
+  4: "A cheat sheet of Banger’s 10 skills, 5 roles and 4 slash commands, and when to ask for each one.",
+  5: "The repeatable UI workflow behind Banger: three tracks, from a quick fix to a full product, and every stage.",
+  6: "Review layouts, typography, interaction states and content for common problems in generated interfaces.",
+  7: "Test an interface across screen sizes and score screenshots, accessibility and interactions.",
+  8: "Prompts for planning and designing UI with a coding agent: product understanding to design system (P01–P07).",
+  9: "How every project gets its own design system, and how agents choose fonts, colours and spacing without asking.",
+  10: "Fixes for common problems installing and using Banger, starting with the doctor command.",
+  11: "Quick answers about Banger: what it is, cost, privacy, existing apps, teams and supported tools.",
+  12: "Plain-English meanings of the design and agent terms used in Banger’s docs.",
+  13: "Find relevant interface references and translate their design principles into original work.",
+  14: "Record feedback from design reviews and reuse it to improve the next UI build.",
+  15: "Identify missing product screens, error states, account flows and support surfaces before release.",
+  16: "How Claude Code, Codex, Gemini CLI and other tools find Banger’s instructions, roles and skills, and how to mix models.",
+  17: "Optional strict-mode hooks plus blind critique, mystery-user tests, UX writing and the dark-pattern guard.",
+  18: "Prompts for building UI with a coding agent: components, pages and states (P08–P13).",
+  19: "Prompts for reviewing and releasing UI: critique, QA, usability and launch checks (P14–P20).",
+  20: "Trust surfaces every product needs: legal pages, privacy, security, accessibility and support.",
+  21: "Growth, delight and inclusion: the small touches that make products stand out and work for everyone.",
+  22: "Extra surfaces for each kind of app, from e-commerce to SaaS, plus supporting tool picks.",
+};
 export type Entry = {
   id: string;
   title: string;
@@ -35,7 +41,8 @@ export const entries: Entry[] = data.map((entry) => {
     .replace("(Creative) ", "")
     .replace(/\{\{.*?\}\}/g, "")
     .replace(/^\d+ - /, "")
-    .replace(/ (?:[(:]|- round).*$/, "")
+    // Guide titles keep their subtitle ("Product Completeness: Trust Surfaces").
+    .replace(group === "Docs" ? / \(.*$/ : / (?:[(:]|- round).*$/, "")
     .replace(/[: -]+$/, "")
     .trim();
   const kind = id.startsWith("prompt-")
@@ -61,7 +68,7 @@ export const entries: Entry[] = data.map((entry) => {
             .replace(/-$/, "");
   const description =
     kind === "guide"
-      ? guides[Number(id.slice(-2)) - 1]
+      ? (guides[Number(id.slice(-2))] ?? entry.description)
       : kind === "template"
         ? "Use this " +
           name.toLowerCase() +

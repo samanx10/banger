@@ -57,14 +57,88 @@ function fillIns() {
   };
 }
 
-export default function Article({ source }: { source: string }) {
+const repoFile = "https://github.com/samanx10/banger/blob/main/";
+type Linkable = { id: string; slug: string; group: string };
+
+// Where an entry's Markdown lives in the repo, for resolving relative links.
+function folder({ id, group }: Linkable) {
+  if (group === "Docs") return "docs/";
+  if (group === "Skills") return "agent-kit/.agents/skills/" + id + "/";
+  if (group === "References") return "agent-kit/design-intel/references/cards/";
+  if (id.startsWith("template-")) return "agent-kit/templates/";
+  return "docs/";
+}
+function resolve(href: string, entry: Linkable | undefined, all: Linkable[]) {
+  if (
+    /^https:\/\/github\.com\/samanx10\/banger\/blob\/[^/]+\/CHANGELOG\.md/.test(
+      href,
+    )
+  )
+    return "/changelog/";
+  if (/^[a-z][a-z0-9+.-]*:|^\/|^#/i.test(href)) return href;
+  const [path, hash = ""] = href.split("#");
+  const anchor = hash ? "#" + hash : "";
+  if (/(^|\/)CHANGELOG\.md$/.test(path)) return "/changelog/" + anchor;
+  const doc = path.match(/(?:^|\/)(\d{2})_[A-Z0-9_]+\.md$/);
+  const guide = doc && all.find((e) => e.id === "guide-" + doc[1]);
+  if (guide) return "/library/" + guide.slug + "/" + anchor;
+  if (!entry) return href;
+  // Anything else relative points at a file in the repository.
+  const parts = (folder(entry) + path).split("/");
+  const out: string[] = [];
+  for (const part of parts)
+    if (part === "..") out.pop();
+    else if (part !== ".") out.push(part);
+  return repoFile + out.join("/") + anchor;
+}
+// GitHub-style heading ids, so links like 03_TOOL_QUICKSTARTS.md#codex land.
+const text = (node: React.ReactNode): string =>
+  typeof node === "string" || typeof node === "number"
+    ? String(node)
+    : Array.isArray(node)
+      ? node.map(text).join("")
+      : node && typeof node === "object" && "props" in node
+        ? text((node.props as { children?: React.ReactNode }).children)
+        : "";
+const slugify = (value: string) =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
+    .replace(/\s/g, "-");
+function heading(Tag: "h2" | "h3" | "h4") {
+  return function Heading({ children }: { children?: React.ReactNode }) {
+    return <Tag id={slugify(text(children))}>{children}</Tag>;
+  };
+}
+
+export default function Article({
+  source,
+  entry,
+  entries = [],
+}: {
+  source: string;
+  entry?: Linkable;
+  entries?: Linkable[];
+}) {
   const body = source
     .replace(/^---\n[\s\S]*?\n---\n/, "")
     .trimStart()
     .replace(/^# .*\n/, "");
   return (
     <article>
-      <Markdown remarkPlugins={[gfm, fillIns]} components={{ h1: "h2" }}>
+      <Markdown
+        remarkPlugins={[gfm, fillIns]}
+        components={{
+          h1: heading("h2"),
+          h2: heading("h2"),
+          h3: heading("h3"),
+          h4: heading("h4"),
+          a: ({ href = "", children }) => (
+            <a href={resolve(href, entry, entries)}>{children}</a>
+          ),
+        }}
+      >
         {body}
       </Markdown>
     </article>
