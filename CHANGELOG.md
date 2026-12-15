@@ -3,9 +3,9 @@
 All notable changes to Banger are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and releases use
 [Semantic Versioning](https://semver.org/). Each release is installed from its git tag,
-for example `npx github:samanx10/banger#cli-v4`.
+for example `npx github:samanx10/banger#cli-v3.1`.
 
-## [4.0.0] - Unreleased
+## [3.1.0] - Unreleased
 
 A reliability release based on a full audit of the kit, installer, docs and site.
 
@@ -25,7 +25,7 @@ A reliability release based on a full audit of the kit, installer, docs and site
 
 ### Changed
 
-- The install command is now `npx github:samanx10/banger#cli-v4`. `--check` is replaced by `doctor`.
+- The install command is now `npx github:samanx10/banger#cli-v3.1`. `--check` is replaced by `doctor`.
 - The kit tells agents to read `skills/<name>.md`, which matches where the skills are installed.
 - The docs describe the one-command setup. Internal research no longer ships in the kit.
 - Site: long-term caching for versioned assets, security headers, and AI crawlers are allowed in
@@ -62,7 +62,7 @@ A reliability release based on a full audit of the kit, installer, docs and site
   one `npx` command instead of manual copying.
 - Site with the library, a captioned setup walkthrough and the before/after demo.
 
-[4.0.0]: https://github.com/samanx10/banger/compare/cli-v3...main
+[3.1.0]: https://github.com/samanx10/banger/compare/cli-v3...main
 [3.0.0]: https://github.com/samanx10/banger/releases/tag/cli-v3
 [2.0.0]: https://github.com/samanx10/banger/releases/tag/cli-v2
 [1.0.0]: https://github.com/samanx10/banger/releases/tag/cli-v1
