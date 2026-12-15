@@ -1,0 +1,15 @@
+# Keep text files LF everywhere so the bundled kit is byte-identical on every OS.
+* text=auto eol=lf
+
+# Binary files: never normalise or diff.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.mp4 binary
+*.webm binary
+*.zip binary
+*.woff binary
+*.woff2 binary

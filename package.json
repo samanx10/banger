@@ -1,13 +1,18 @@
 {
   "name": "banger",
   "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "node scripts/assets.mjs && next dev",
     "build": "node scripts/assets.mjs && next build",
     "check": "tsc --noEmit",
-    "deploy": "pnpm build && wrangler deploy",
-    "test": "node scripts/test.mjs && node scripts/search-test.mjs",
-    "test:browser": "node scripts/browser.mjs"
+    "test": "node scripts/run-tests.mjs",
+    "serve": "node scripts/serve.mjs 4617",
+    "test:browser": "node scripts/browser.mjs",
+    "deploy": "pnpm check && pnpm build && pnpm test && wrangler deploy"
   },
   "dependencies": {
     "@fontsource-variable/caveat": "^5.3.1",
