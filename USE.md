@@ -97,14 +97,18 @@ Different models catch different problems. When a round is ready, open a differe
 ## Optional: strict mode
 
 By default the agent follows these rules because its instructions say so. If you want your coding tool to check
-some of them automatically (stop the agent finishing without a passing review, flag placeholder content, keep the
-critic read-only in Claude Code), install with `--strict`:
+some of them automatically (stop the agent finishing a Standard or Full task until the review round passes and cites
+real `evidence/` screenshots, flag placeholder content, keep the critic read-only in Claude Code), install with
+`--strict`:
 
 ```sh
 npx github:samanx10/banger#cli-v3.1 --strict
 ```
 
-Hooks are optional. Details and how to switch them off: [docs/17 §1](docs/17_STRICT_MODE_AND_ADVANCED_CHECKS.md).
+Hooks are optional and fail open: a broken hook never blocks your edits, so run `doctor` to check they can run. To
+stop for your decision, the agent writes a `question:` line to `design/ESCALATION.md`; unverified stops are logged in
+`design/gate-log.md`. Switch them off for one session with `UI_HOOKS=off`. Details:
+[docs/17 §1](docs/17_STRICT_MODE_AND_ADVANCED_CHECKS.md).
 
 ## Optional: the taste interview
 

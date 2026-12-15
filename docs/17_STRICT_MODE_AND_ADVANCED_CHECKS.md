@@ -14,16 +14,43 @@ Turn it on when you install or update:
 npx github:samanx10/banger#cli-v3.1 --strict
 ```
 
-It needs Node.js 22+ and a git repository (the gate uses `git status` to see which UI files changed). On Windows, install Git for Windows so Claude Code can run hooks in Git Bash.
+It needs Node.js on your PATH and a git repository (the gate uses git to see which UI files changed; outside a git
+repository it does nothing). One script, `.ui-hooks/ui-hooks.mjs` inside the installed kit, is called by Claude Code,
+Codex and Gemini CLI. The kit's `.ui-hooks/README.md` is the full reference.
 
-**The five hooks:**
+**The four checks:**
 
-| Hook | When it runs | What it does |
+| Check | When it runs | What it does |
 |---|---|---|
-| **Gate: no evidence, no done** | When the agent tries to finish (Claude Code and Codex `Stop`, Gemini CLI `AfterAgent`) | If UI files changed and the latest critic report is missing, scores below 85, or the QA hard gates fail, it sends the agent back with what's missing. Writing an owner question to `design/ESCALATION.md` lets the agent stop to ask you. |
-| **Lint: slop tripwire** | After each file write or edit | Flags raw hex colours, off-scale values, `lorem`, `TODO`, `href="#"`, emoji used as icons and empty click handlers in the edited file. |
-| **Critic lock** | Before each tool call by `design-critic` | Denies writes outside `reviews/`, so the critic stays read-only even where the tool has no native deny list. |
-| **Context: learnings on start** | Session start | Adds the recurring critic issues and the latest `metrics.md` rows to the session. |
+| **Gate: no evidence, no done** | When the agent tries to finish (Claude Code and Codex `Stop`, Gemini CLI `AfterAgent`) | If the agent changed UI files on a Standard or Full task, sends it back until the latest review round passes with evidence (below). |
+| **Pre: role lock and change log** | Before each file write, edit or shell command | Records which UI files the agent touched. In Claude Code it also keeps `design-critic` writing only under `reviews/` and `qa-auditor` only under `evidence/`, `tests/`, `e2e/` and `reviews/`, including writes through shell commands. |
+| **Lint: slop tripwire** | After each file edit | Flags placeholder text, `TODO`, `href="#"`, empty handlers, emoji used as icons, raw colours outside token files, off-scale sizes and filler words, only in the lines that edit added. |
+| **Context: learnings on start** | Session start | Adds the recurring critic issues and recent scores from `design-intel/learnings/` to the session. |
+
+**Tracks.** The gate reads the track from `design/TRACK` (one word, `standard` or `full`, written by the agent when a
+Standard or Full task starts), or else from a `Track:` line in `design/01-brief.md`. No track = Quick: no critic gate,
+self-check only. `/banger-quick` never sets a stricter track (it changes a leftover `design/TRACK` to `quick`). A
+Standard task whose whole change is tiny (by default at most 2 UI files and 30 lines) is treated as Quick; Full never is.
+
+**What a pass needs (Standard and Full).** The latest `reviews/critic-round-N.md` and `reviews/qa-round-N.md` must be
+newer than the last UI edit, with `total:` at least 85, `lowest_category:` at least 6, `verdict: PASS` and
+`hard_gates: PASS`. They must also **cite evidence**: project-relative paths such as `evidence/round-1/home__375.png`
+that exist, including at least one screenshot newer than the last UI edit. Every cited path must exist, and any cited
+`axe*.json` file must have no serious or critical violations. A typed score with no evidence does not pass. Full also
+needs `reviews/usability-round-N.md` with `blockers: 0`.
+
+**Who wrote the report (Claude Code only).** Claude Code tells hooks which agent made each change, so there the gate
+rejects a critic report last written by anyone but the `design-critic` agent (the main session, `ui-builder`, a shell
+redirect). That's why the Claude critic writes `reviews/critic-round-N.md` itself. Codex and Gemini CLI don't say which
+agent is running: there the critic returns its text, the director saves it, and the report plus real evidence is
+what's checked. The role lock above is Claude-only for the same reason; in Codex and Gemini the role's instructions and
+tool list keep the critic read-only.
+
+**Stopping without a pass.** The gate sends the agent back at most twice for the same UI change, and never when the
+tool says it is already continuing because of a stop hook, so it can't loop. If it lets the agent stop unverified, it
+tells you "NOT verified" once and adds a line to `design/gate-log.md`. To stop for your decision instead, the agent
+writes `design/ESCALATION.md` with a line `question: <the decision it needs>` (at least 20 characters) after its last
+UI edit. An empty file doesn't count. Each escalation is shown to you and logged in `design/gate-log.md`.
 
 **Per tool:**
 
@@ -33,9 +60,20 @@ It needs Node.js 22+ and a git repository (the gate uses `git status` to see whi
 | Gemini CLI | Nothing on recent versions. Hooks load from `.gemini/settings.json`. Check with `/hooks panel`. |
 | Codex | Run `/hooks` once, review the project hooks and trust them. Codex skips untrusted or changed project hooks, so trust them again after an update. |
 
-**Turning it off:** for one session, start the tool with the environment variable `UI_HOOKS=off`. For good, set `"enabled": false` in the kit's `.ui-hooks/config.json`, or reinstall without `--strict`.
+The commands work in sh, PowerShell and cmd, so Windows needs no Git Bash. A global install (`--global --strict`)
+points every tool's hooks at `~/.agents/skills/banger-ui/.ui-hooks/ui-hooks.mjs`.
 
-**What hooks can't do.** The gate reads the score lines in the review files. It can't judge whether the review was honest, so the critic still needs to run in a fresh session or a different tool (§2). If a hook script itself fails, it lets the agent continue rather than lock you out.
+**Fail-open.** If the hook script crashes, can't be found, or `node` is missing, the agent's action goes ahead and a
+note is printed: a broken hook never blocks your edits. The cost is that a broken install stops checking without
+telling you, so run `doctor` after installing. With strict mode on, it reports whether `node` is on your PATH and
+whether the hook script the settings point at exists.
+
+**Turning it off:** for one session, start the tool with the environment variable `UI_HOOKS=off`. For good, set
+`"enabled": false` in the kit's `.ui-hooks/config.json`, or reinstall without `--strict`.
+
+**What hooks don't do.** They don't touch or read your environment or secret files. They can't judge whether a review
+was honest: they check that it exists, passes and points at real evidence. The critic still needs a fresh session or a
+different tool (§2).
 
 ---
 

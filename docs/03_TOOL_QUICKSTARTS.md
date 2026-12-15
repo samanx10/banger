@@ -42,8 +42,9 @@ thing.
 Gemini CLI's docs say it was succeeded by the Antigravity CLI in June 2026. These steps are for Gemini CLI;
 whether Antigravity CLI picks up the same files is unverified.
 
-Gemini CLI can't make the critic read-only by tool settings, so the critic is read-only by instruction. Strict
-mode's critic lock enforces it (see [17 §1](17_STRICT_MODE_AND_ADVANCED_CHECKS.md)).
+In Gemini CLI the critic's tool list has no write, edit or shell tools, so it returns its report and the director
+saves it to `reviews/`. Strict mode's role lock works only in Claude Code, because Gemini CLI doesn't tell hooks which
+agent is running (see [17 §1](17_STRICT_MODE_AND_ADVANCED_CHECKS.md)).
 
 ## Cursor, GitHub Copilot, Windsurf, OpenCode, Amp, Grok Build and others
 

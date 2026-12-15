@@ -98,16 +98,21 @@ blocks are in place (and the hooks, if you used `--strict`), and says how to fix
 ## 6. Strict mode (optional hooks)
 
 **Hooks are optional and off by default.** Without them, the agent follows Banger's review steps because its
-instructions tell it to. With `--strict`, your coding tool also runs small checks at fixed moments: it sends the
-agent back if it tries to finish UI work without a passing review, flags placeholder content as it's written
-and, in Claude Code, keeps the critic and QA roles from editing your source.
+instructions tell it to. With `--strict`, your coding tool also runs small checks at fixed moments: on Standard and
+Full tasks (`design/TRACK`) it sends the agent back if it tries to finish UI work before the latest review round passes
+and cites real screenshots under `evidence/`; it flags placeholder content as it's written; and, in Claude Code, it
+keeps the critic and QA roles from editing your source and accepts only a critic report the critic wrote itself. The
+agent can stop to ask you by writing a `question:` line to `design/ESCALATION.md`; unverified stops are logged in
+`design/gate-log.md`.
 
 ```sh
 npx github:samanx10/banger#cli-v3.1 --strict
 ```
 
-Strict mode needs a git repository. In Codex, run `/hooks` once and trust the project hooks. Details, per-tool steps
-and how to switch it off: [17 §1](17_STRICT_MODE_AND_ADVANCED_CHECKS.md).
+Strict mode needs a git repository and `node` on your PATH. In Codex, run `/hooks` once and trust the project hooks.
+The hooks fail open: if one breaks, your edits go ahead unchecked, so run `doctor` afterwards to confirm they can run.
+Switch them off for one session with `UI_HOOKS=off`. Details and per-tool steps:
+[17 §1](17_STRICT_MODE_AND_ADVANCED_CHECKS.md).
 
 ## 7. Validation checklist
 

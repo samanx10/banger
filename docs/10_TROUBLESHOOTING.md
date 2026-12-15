@@ -66,21 +66,36 @@ After two rounds that barely improve, the critic should suggest a bigger change.
 back to you with screenshots and two options. Pick one, or narrow the request.
 
 **The critic changed my code.**
-It shouldn't. In Claude Code and Codex the role file blocks edits; in other tools it's read-only by instruction. Run
-the critique in a fresh session, or turn on strict mode, which adds a critic lock ([17 §1](17_STRICT_MODE_AND_ADVANCED_CHECKS.md)).
+It shouldn't. In Claude Code the critic has no Edit tool and writes only its own report; in Gemini CLI it has no write
+tools; in Codex it's read-only by instruction. Run the critique in a fresh session, or, in Claude Code, turn on strict
+mode, which locks the critic to `reviews/` ([17 §1](17_STRICT_MODE_AND_ADVANCED_CHECKS.md)).
 
 ## Strict mode (only if you used `--strict`)
 
 **The agent won't stop and keeps saying it needs a review.**
-That's the gate working. Let it run the review. If you need to stop now, start the tool with the environment variable
-`UI_HOOKS=off` for that session.
+That's the gate working on a Standard or Full task (`design/TRACK`). Let it run the review round: the critic and QA
+reports must pass and cite screenshots under `evidence/` that are newer than the last UI edit. It sends the agent back
+at most twice per change, then lets it stop and logs "stopped UNVERIFIED" in `design/gate-log.md`. If you need to stop
+now, start the tool with the environment variable `UI_HOOKS=off` for that session.
+
+**The gate says the critic report wasn't written by design-critic (Claude Code).**
+In Claude Code the critic must write `reviews/critic-round-N.md` itself. Ask the agent to rerun the design-critic agent
+rather than saving or editing the report from the main session.
+
+**The gate rejects a report that has a passing score.**
+The score needs evidence: the reports must cite project-relative paths such as `evidence/round-2/home__375.png` that
+exist, and any cited `axe*.json` must have no serious or critical violations.
+
+**The agent stopped to ask a question.**
+It wrote `design/ESCALATION.md` with a `question:` line. Answer it and tell the agent to continue.
 
 **Codex ignores the hooks.**
 Run `/hooks`, review the project hooks and trust them. Do it again after each update.
 
-**On Windows, Claude Code blocks every edit after installing strict mode.**
-Claude Code runs hooks in Git Bash. Install Git for Windows, restart the terminal and try again, or reinstall
-without `--strict`.
+**The hooks don't seem to do anything.**
+They fail open: if `node` isn't on your PATH or the hook script moved, every action goes ahead unchecked. Run `doctor`;
+with strict mode on it reports whether `node` is on the PATH and whether the hook script exists. Also check you're in a
+git repository and that the task has a Standard or Full track (`design/TRACK`); Quick changes have no gate.
 
 ## Still stuck?
 
