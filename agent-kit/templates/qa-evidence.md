@@ -1,9 +1,11 @@
 # QA report — round {{N}} — {{project}}
 
-## Gate summary (machine-read by .ui-hooks — keep this exact key)
+## Gate summary (keep this exact key: the director checks it, and strict-mode hooks read it if installed)
 hard_gates: {{PASS|FAIL}}
 
-Build/commit: · URL: · Date:
+Build/commit: · URL: · Date: · Track:
+
+Checks that couldn't run (missing tool → fallback used):
 
 ## Hard gates
 | # | Gate | Pass/Fail | Evidence path |

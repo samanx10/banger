@@ -18,7 +18,7 @@ Rethought a familiar pattern (tabs) into a sidebar with spaces and themes.
 3. Onboarding as a memorable, human moment.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - Change a familiar pattern only when the old one is genuinely worse — and teach the new one warmly.

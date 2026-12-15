@@ -1,6 +1,6 @@
 # Completeness checklist — {{project}}
 
-Mark each: **IN** (in scope) · **LATER** · **N/A** — with a one-line reason. Full guidance: ui-system-docs/15.
+Mark each: **IN** (in scope) · **LATER** · **N/A** — with a one-line reason. Full guidance: `ui-system-docs/15_PRODUCT_COMPLETENESS_CATALOGUE.md`, when present. Full track: fill every section. Standard: only the rows the task touches.
 Owner-confirmation needed (legal entity, addresses, real policies, paid tools, personal email/photo) → mark `ASK`.
 
 ## Core

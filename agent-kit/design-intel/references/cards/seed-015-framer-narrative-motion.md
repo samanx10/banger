@@ -18,7 +18,7 @@ Marketing pages showing motion with restraint and a clear narrative order.
 3. Fast durations keep motion from slowing reading.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - Scroll-linked motion follows the story order

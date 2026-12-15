@@ -1,6 +1,6 @@
 ---
 name: taste-engine
-description: Retrieves, analyses, adds and translates UI design references from the internal taste library (design-intel/references) and Refero, to ground a new product's visual direction in real excellent products without copying them. Use at the design-research stage, when adding a reference, or when checking originality.
+description: Retrieves, analyses, adds and translates UI design references from the internal taste library (design-intel/references), public product pages and, if available, Refero, to ground a new product's visual direction in real excellent products without copying them. Use at the design-research stage, when adding a reference, or when checking originality.
 ---
 
 # Taste Engine
@@ -11,14 +11,14 @@ The library lives in `design-intel/references/`: `TAXONOMY.md` (tags), `INDEX.md
 
 ## A. Retrieve (start of every Full-track project)
 1. Classify the product with tags from `TAXONOMY.md`: archetype, tone, density, and the key patterns listed in `design/02-ux-architecture.md`.
-2. Filter `INDEX.md` by those tags; shortlist 15–20 cards. Prefer quality ≥ 8.
-3. For any key pattern with fewer than 2 local cards: if Refero MCP is available, search screens/flows for it; otherwise capture 1–2 public examples (B).
-4. Select 6–12 references: from ≥ 3 different sources, ≥ 1 from outside the product's industry.
+2. Filter `INDEX.md` by those tags; shortlist the matching cards (the library is small, so this may be most of it). Prefer quality ≥ 8.
+3. For any key pattern with fewer than 2 local cards: if Refero MCP is already configured, search screens/flows for it; otherwise capture 1–2 public examples (B). Never add Refero (paid) without owner approval.
+4. Select 6–12 references from ≥ 3 different products, ≥ 1 from outside the product's industry.
 
 ## B. Capture a new reference (public product pages)
-1. `playwright-cli` → open URL → screenshot at 1440×900 and 375×812 → save to `design-intel/references/captures/<id>__<width>.png`.
+1. With any browser tool (`playwright-cli`, Playwright MCP…): open URL → screenshot at 1440×900 and 375×812 → save to the **project's** `design-intel/references/captures/<id>__<width>.png`. No browser tool: write the card from the page text and mark measurable traits "not measured".
 2. Write a card from `_TEMPLATE_card.md`. Mandatory: "Why it works" (≥ 3 concrete principles), "Measurable traits" (approximate type sizes, spacing, palette size, radius, motion), "Do NOT copy".
-3. Add one line to `INDEX.md`. Only add if quality ≥ 7.
+3. Add one line to the project's `design-intel/references/INDEX.md` (copy the kit's index first). Only add if quality ≥ 7. Never write into the installed kit.
 Captures are for internal study only; never ship traced or reused assets.
 
 ## C. Analyse → `design/03-references.md`
@@ -36,7 +36,7 @@ For a rendered screen and its 3 closest references:
 
 ## Bad vs good
 - Bad: "Make it look like Linear."
-- Good: "Status-only colour and alignment-driven density (ref-0042) + large serif numerals for weekly totals (ref-0107, print magazine) + mono uppercase category labels (ref-0131, hardware) → calm, dense, warm."
+- Good: "Status-only colour and alignment-driven density (seed-001) + large serif numerals for weekly totals (a print-magazine capture) + mono uppercase category labels (seed-007, hardware) → calm, dense, warm."
 
-## Maintenance hooks (done in ui-retro)
+## Maintenance (done during ui-retro)
 Add 1–3 cards per project; add internal screens that scored ≥ 93; prune unretrieved or dated cards every ~10 projects; keep ≤ ~150 cards.

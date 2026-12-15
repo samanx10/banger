@@ -5,10 +5,10 @@ description: Runs a once-off, plain-English taste interview with the non-designe
 
 # Owner Taste Interview
 
-Goal: learn the owner's taste **without design vocabulary**, in under 10 minutes. Output: `design-intel/owner-taste.md` (template: `templates/owner-taste.md`).
+Goal: learn the owner's taste **without design vocabulary**, in under 10 minutes. Output: the project's `design-intel/owner-taste.md` (template: `templates/owner-taste.md`). If the owner wants it reused across projects, also copy the summary into the **Owner taste** section of `~/.banger/learnings.md`.
 
 ## 1. Ten A/B picks
-For each dimension, choose two contrasting cards from `design-intel/references/` (show screenshots from `captures/` if present, else describe in one plain sentence each). Ask: "Which feels more like something you'd [use daily / trust / show a friend]?" Allow "both / neither / depends".
+For each dimension, choose two contrasting cards from `design-intel/references/` (show screenshots from `captures/` if present, else describe each in one plain sentence). Ask: "Which feels more like something you'd [use daily / trust / show a friend]?" Allow "both / neither / depends".
 Dimensions: density (calm-spacious vs packed-efficient) · colour energy (quiet vs vivid) · type personality (neutral vs characterful) · shape (sharp vs soft/rounded) · motion (still vs lively) · imagery (photos vs illustration vs none) · light vs dark · serious vs playful · minimal vs rich · tool-like vs editorial/magazine-like.
 Randomise left/right order (avoid position bias).
 
@@ -23,5 +23,5 @@ Randomise left/right order (avoid position bias).
 Summarise as tendencies with strength (strong / mild / none) per dimension, the owner's own words, dislikes, and "places" metaphor. Add: **"Owner is / is not a typical target user"**.
 
 ## How it's used
-- `ui-director` reads it at Stage 4 as a **soft input**. If the brief's users differ from the owner, the users win — and the direction doc must say where and why it departs from owner taste.
+- `ui-director` reads it at stage 4 (creative direction) as a **soft input**. If the brief's users differ from the owner, the users win — and the direction doc must say where and why it departs from owner taste.
 - Never treat it as a style to copy; never ask the owner design questions beyond this interview.
