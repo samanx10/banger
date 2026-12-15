@@ -284,6 +284,19 @@ function unmergeHooks(user) {
   return changed ? result : user;
 }
 
+// Codex reads custom prompts only from CODEX_HOME (default ~/.codex), even for
+// project installs, so .codex/prompts/* always lands there.
+function codexHome() {
+  return process.env.CODEX_HOME
+    ? resolve(process.env.CODEX_HOME)
+    : join(realpathSync(homedir()), ".codex");
+}
+function locate(root, rel) {
+  return rel.startsWith(".codex/prompts/")
+    ? safePath(codexHome(), rel.slice(".codex/".length))
+    : safePath(root, rel);
+}
+
 // Resolves a path under root and refuses symlinks, links and non-files.
 function safePath(root, rel) {
   const path = resolve(root, rel);
@@ -369,8 +382,6 @@ function plan(B, ctx) {
     if (kitOnly && !rel.startsWith(KIT)) continue;
     const tool = toolOf(rel);
     if (tool && !tools.includes(tool)) continue;
-    // Codex reads custom prompts only from ~/.codex/prompts.
-    if (rel.startsWith(".codex/prompts/") && !global) continue;
     targets.set(rel, data);
   }
   if (strict) for (const [rel, data] of Object.entries(B.strict)) targets.set(rel, data);
@@ -379,7 +390,7 @@ function plan(B, ctx) {
   const files = {};
   const pending = {};
   for (const [rel, data] of targets) {
-    const path = safePath(root, rel);
+    const path = locate(root, rel);
     const old = readText(path);
     const hash = sha(data);
     files[rel] = hash;
@@ -393,7 +404,7 @@ function plan(B, ctx) {
       actions.push({ type: "customised", rel });
     }
     else {
-      const newPath = safePath(root, rel + NEW);
+      const newPath = locate(root, rel + NEW);
       const previous = readText(newPath);
       pending[rel] = hash;
       actions.push({ type: "conflict", rel, path: newPath, data, old: previous });
@@ -406,7 +417,7 @@ function plan(B, ctx) {
       : [];
   for (const rel of before) {
     if (targets.has(rel)) continue;
-    const path = safePath(root, rel);
+    const path = locate(root, rel);
     const old = readText(path);
     if (old === null) continue;
     if (knownHashes(B, manifest, rel).includes(sha(old)) || sha(old) === sha(allTargets(B)[rel] ?? ""))
@@ -415,7 +426,7 @@ function plan(B, ctx) {
   }
   for (const rel of Object.keys(manifest?.pending ?? {})) {
     if (pending[rel]) continue;
-    const path = safePath(root, rel + NEW);
+    const path = locate(root, rel + NEW);
     if (existsSync(path)) actions.push({ type: "remove", rel: rel + NEW, path, quiet: true });
   }
 
@@ -628,7 +639,7 @@ async function doctor(B, options, cli) {
       for (const tool of Object.keys(TOOLS)) {
         const roles = Object.keys(B.files).filter((r) => r.startsWith("." + tool + "/agents/"));
         const commands = Object.keys(B.files).filter((r) => new RegExp("^\\." + tool + "/(commands|prompts)/").test(r));
-        const count = (list) => list.filter((r) => existsSync(resolve(root, r))).length;
+        const count = (list) => list.filter((r) => existsSync(locate(root, r))).length;
         const rule = ruleFiles(global, Object.keys(TOOLS)).find(([, t]) => t === tool)[0];
         const pointer = (readText(resolve(root, rule)) ?? "").includes("<!-- banger-ui:v2 -->");
         const parts = [
@@ -637,9 +648,7 @@ async function doctor(B, options, cli) {
         ];
         if (commands.length)
           parts.push(
-            tool === "codex" && !global
-              ? "prompts: global install only"
-              : "commands " + count(commands) + "/" + commands.length,
+            "commands " + count(commands) + "/" + commands.length,
           );
         if (manifest?.strict) {
           const settings = Object.keys(B.settings).find((r) => toolOf(r) === tool);
@@ -657,7 +666,7 @@ async function doctor(B, options, cli) {
         "  Grok Build: no native Banger files (its agent folders are not verified); uses the AGENTS.md pointer if it reads one · " +
           (onPath("grok") ? "installed on PATH" : "not on PATH"),
       );
-      const pendingFiles = Object.keys(manifest?.pending ?? {}).filter((r) => existsSync(resolve(root, r + NEW)));
+      const pendingFiles = Object.keys(manifest?.pending ?? {}).filter((r) => existsSync(locate(root, r + NEW)));
       if (pendingFiles.length) {
         console.log("  New versions waiting for your review (compare, merge, then delete the .banger-new file):");
         for (const rel of pendingFiles) console.log("    " + rel + NEW);
@@ -712,8 +721,11 @@ async function uninstall(B, target, options, cli) {
   }
   const remove = [];
   const kept = [];
+  const sharedPrompts = !global && isInstalled(target.home);
   for (const rel of candidates) {
-    const path = safePath(root, rel);
+    // Codex prompts are shared with the global install; leave them to it.
+    if (sharedPrompts && rel.startsWith(".codex/prompts/")) continue;
+    const path = locate(root, rel);
     const text = readText(path);
     if (text === null) continue;
     const known = knownHashes(B, manifest, rel);
@@ -721,7 +733,7 @@ async function uninstall(B, target, options, cli) {
     (known.includes(sha(text)) ? remove : kept).push({ rel, path });
   }
   for (const rel of Object.keys(manifest?.pending ?? {})) {
-    const path = safePath(root, rel + NEW);
+    const path = locate(root, rel + NEW);
     if (existsSync(path)) remove.push({ rel: rel + NEW, path });
   }
   const writes = [];
@@ -867,6 +879,8 @@ async function main(B, cli = false) {
   if (global && tools.length < 3)
     console.log("Tools found:", tools.map((t) => TOOLS[t]).join(", "));
   for (const line of summarise(actions, options.verbose)) console.log(line);
+  if (!global && actions.some((a) => ["add", "update"].includes(a.type) && a.rel.startsWith(".codex/prompts/")))
+    console.log("  Codex prompts go to " + join(codexHome(), "prompts") + " (Codex reads prompts only there)");
   const leftovers = legacyLeftovers(B, root);
   if (leftovers.removable.length + leftovers.edited.length)
     console.log(

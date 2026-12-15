@@ -56,11 +56,7 @@ export function buildBundle({ kitDir = "agent-kit", docsDir = "docs" } = {}) {
       files[KIT + "ui-system-docs/" + key] = data;
   if (files[KIT + "AGENTS.md"])
     files[KIT + "AGENTS.md"] = clean(files[KIT + "AGENTS.md"])
-      .replace(/^## Skills .+$/m, "## Skills (read skills/<name>.md inside the kit)")
-      .replace(
-        /^This is enforced by hooks.*$/m,
-        "Quality hooks are optional. Install them with `--strict`; without them, these rules rely on the reviews above.",
-      );
+      .replace(/^## Skills .+$/m, "## Skills (read skills/<name>.md inside the kit)");
   return { files, strict, settings, pointer: POINTER };
 }
 

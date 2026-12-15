@@ -56,15 +56,15 @@ const files = (dir, prefix = "") =>
 // Environment for a child CLI: its own HOME and a PATH without any agent tools.
 function env(home, extra = {}) {
   const clean = Object.fromEntries(
-    Object.entries(process.env).filter(([k]) => !/^(path|home|userprofile)$/i.test(k)),
+    Object.entries(process.env).filter(([k]) => !/^(path|home|userprofile|codex_home)$/i.test(k)),
   );
   return { ...clean, PATH: "", HOME: home, USERPROFILE: home, BANGER_NO_UPDATE_CHECK: "1", ...extra };
 }
-function runner(cli, cwd, home = folder("home-" + ++homes)) {
-  return (...args) => {
+function runner(cli, cwd, home = folder("home-" + ++homes), extra = {}) {
+  const run = (...args) => {
     const result = spawnSync(process.execPath, [cli, ...args], {
       cwd,
-      env: env(home),
+      env: env(home, extra),
       encoding: "utf8",
     });
     const output = result.stdout + result.stderr;
@@ -75,6 +75,8 @@ function runner(cli, cwd, home = folder("home-" + ++homes)) {
     }
     return output;
   };
+  run.home = home;
+  return run;
 }
 const fails = (fn, pattern) =>
   assert.throws(fn, (error) => {
@@ -157,7 +159,8 @@ test("fresh project install, re-install no-op, doctor", () => {
   }
   assert.ok(existsSync(join(project, ".claude/commands/banger-fixture.md")));
   assert.ok(existsSync(join(project, ".gemini/commands/banger-fixture.toml")));
-  assert.ok(!existsSync(join(project, ".codex/prompts")), "Codex prompts are global only");
+  assert.ok(!existsSync(join(project, ".codex/prompts")), "Codex reads prompts only from CODEX_HOME");
+  assert.ok(existsSync(join(run.home, ".codex/prompts/banger-fixture.md")));
   assert.ok(!existsSync(join(project, KIT, ".claude")));
   assert.deepEqual(readdirSync(join(project, ".agents/skills")), ["banger-ui"]);
   assert.ok(!existsSync(join(project, ".claude/skills")));
@@ -238,6 +241,7 @@ test("uninstall removes unedited files and pointer blocks", () => {
   assert.equal(read(project, "CLAUDE.md"), "Claude rules\r\n");
   assert.ok(!existsSync(join(project, "GEMINI.md")));
   assert.deepEqual(files(project).sort(), ["AGENTS.md", "CLAUDE.md", learnings].sort());
+  assert.ok(!existsSync(join(run.home, ".codex/prompts/banger-fixture.md")));
   fails(() => run("uninstall"), /No Banger install found/);
 });
 
@@ -304,6 +308,11 @@ test("global install into a fake home", () => {
   const empty = folder("global-empty");
   const all = runner(fixture, empty, empty);
   all("--global");
+  const codexHome = folder("codex-home");
+  const custom = runner(fixture, folder("codex-project"), folder("codex-user"), { CODEX_HOME: codexHome });
+  custom();
+  assert.ok(existsSync(join(codexHome, "prompts/banger-fixture.md")), "CODEX_HOME is respected");
+  assert.ok(!existsSync(join(custom.home, ".codex")));
   for (const path of [".codex/agents/ui-director.toml", ".codex/prompts/banger-fixture.md", ".gemini/agents/ui-director.md", ".gemini/commands/banger-fixture.toml", ".codex/AGENTS.md", ".gemini/GEMINI.md"])
     assert.ok(existsSync(join(empty, path)), path);
 });
