@@ -420,8 +420,16 @@ header .primary {
   padding-right: 22px;
 }
 footer {
-  gap: 24px;
+  gap: 12px 24px;
   border-top: 1px solid var(--rule);
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 72px;
+  padding: 14px 0;
+}
+footer nav {
+  gap: 10px 22px;
+  flex-wrap: wrap;
 }
 footer .brand {
   margin-right: auto;
@@ -745,7 +753,7 @@ html {
     inset 0 1px #fff,
     0 5px 22px #112e2114;
 }
-.night header.compact {
+[data-theme="dark"] .hero header.compact {
   outline-color: #ffffff40;
   background: #0b123ee8;
 }
@@ -801,21 +809,21 @@ html {
 .read:hover {
   background: white;
 }
-.night {
+[data-theme="dark"] .hero {
   background-image: url(/night.webp);
   background-color: #111533;
   color: #fffaf0;
 }
-.night .primary {
+[data-theme="dark"] .hero .primary {
   background: #fff3d7;
   color: #1d1b25;
 }
-.night .read {
+[data-theme="dark"] .read {
   color: white;
   background: #111533db;
   border: 1px solid #ffffff66;
 }
-.night .read:hover {
+[data-theme="dark"] .read:hover {
   background: #333457;
 }
 #walkthrough {
@@ -900,7 +908,7 @@ html {
     margin-bottom: 40px;
     gap: 0;
   }
-  .hero.night {
+  [data-theme="dark"] .hero {
     background-image: url(/night-mobile.webp);
     background-size: 100% 100%;
   }
@@ -996,7 +1004,7 @@ html {
 .reader pre {
   overflow: auto;
 }
-.reader :is(nav, p) a {
+.reader :is(.sheet nav, .sheet p, h1 + p) a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1049,10 +1057,175 @@ html {
 .transcript p {
   margin-top: 12px;
 }
-.reader nav {
+.reader .sheet nav {
   gap: 10px;
 }
 #system .intro p a {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Theme: light by default, dark from prefers-color-scheme or the saved toggle
+   (data-theme is set before paint by the inline script in layout.tsx). */
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --muted: #525954;
+  --surface: #f4f5fa;
+  --hover: #f7faf6;
+  --link: #21553c;
+  --on-ink: #fff;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f3efe4;
+  --rule: #2b3150;
+  --sage: #262c4a;
+  --bg: #0d1124;
+  --muted: #b7bccb;
+  --surface: #171c36;
+  --hover: #141a33;
+  --link: #9fd8b8;
+  --on-ink: #0d1124;
+}
+body,
+dialog {
+  background: var(--bg);
+  color: var(--ink);
+}
+.search input {
+  background: transparent;
+}
+[data-theme="dark"]
+  :is(
+    .explain p,
+    .decision,
+    .decision + small,
+    .intro p,
+    .index,
+    .desc,
+    .answers p,
+    .transcript p
+  ) {
+  color: var(--muted);
+}
+[data-theme="dark"]
+  :is(
+    .primary,
+    .copy,
+    .compare [aria-pressed="true"],
+    .choices [aria-pressed="true"]
+  ) {
+  color: var(--on-ink);
+}
+[data-theme="dark"] :is(.primary, .copy):hover {
+  background: #fff3d7;
+}
+[data-theme="dark"] .compare {
+  background: var(--surface);
+}
+[data-theme="dark"] .card:hover {
+  background: var(--hover);
+}
+[data-theme="dark"] .close {
+  background: var(--sage);
+}
+[data-theme="dark"] :is(dialog a, .empty button) {
+  color: var(--link);
+}
+[data-theme="dark"] dialog .primary {
+  color: var(--on-ink);
+}
+[data-theme="dark"] :is(pre, blockquote) {
+  background: var(--surface);
+}
+[data-theme="dark"] select {
+  background: var(--bg);
+}
+[data-theme="dark"] .hero header nav.open {
+  background: #161b36;
+}
+[data-theme="dark"] .reader .note {
+  background: var(--surface);
+}
+[data-theme="dark"] :focus-visible {
+  outline-color: #8ab8ff;
+}
+mark.fill {
+  background: #fff1b8;
+  color: #4a3500;
+  border: 1px dashed #c99a1c;
+  border-radius: 6px;
+  padding: 0 0.3em;
+  font-style: italic;
+  white-space: nowrap;
+}
+[data-theme="dark"] mark.fill {
+  background: #3b3214;
+  color: #ffe08a;
+  border-color: #a88524;
+}
+.snippet {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.snippet mark {
+  background: #fff1b8;
+  color: inherit;
+  border-radius: 3px;
+}
+[data-theme="dark"] .snippet mark {
+  background: #4a3f16;
+}
+.reader .bar .search {
+  flex: 1;
+  max-width: 520px;
+}
+.reader .bar .search input {
+  width: 100%;
+}
+.reader section h2 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+.link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reader .sheet li a,
+.reader .sheet td a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.release h2 small {
+  font:
+    500 15px "Inter Variable",
+    sans-serif;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-left: 8px;
+}
+.release {
+  border-top: 1px solid var(--rule);
+  margin-top: 36px;
+}
+.missing form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0;
+}
+.missing .search {
+  flex: 1;
+  min-width: 200px;
+}
+.missing .search input {
+  width: 100%;
+}
+.missing button.primary {
+  border: 0;
+}
+.sheet article table td:first-child {
+  white-space: nowrap;
+  font-weight: 550;
 }
