@@ -18,12 +18,7 @@ export function GET() {
     "- [Source](https://github.com/samanx10/banger): Source code and release tags.",
   ];
   for (const group of ["Skills", "Workflows", "References", "Docs"]) {
-    text.push(
-      "",
-      "## " +
-        (group === "Docs" ? "Research guides for the full toolkit" : group),
-      "",
-    );
+    text.push("", "## " + (group === "Docs" ? "Guides" : group), "");
     for (const entry of entries.filter((item) => item.group === group)) {
       text.push(
         "- [" +

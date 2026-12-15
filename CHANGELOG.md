@@ -1,0 +1,68 @@
+# Changelog
+
+All notable changes to Banger are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and releases use
+[Semantic Versioning](https://semver.org/). Each release is installed from its git tag,
+for example `npx github:samanx10/banger#cli-v3.1`.
+
+## [3.1.0] - Unreleased
+
+A reliability release based on a full audit of the kit, installer, docs and site.
+
+### Added
+
+- `update`, `uninstall` and `doctor` commands. Updates track the files Banger wrote, so files you
+  have not edited are updated and files you have edited are kept.
+- The five roles (ui-director, ui-builder, design-critic, qa-auditor, systems-designer) install where
+  Claude Code, Codex and Gemini CLI look for agents.
+- Slash commands: `/banger`, `/banger-quick`, `/banger-critique` and `/banger-retro`.
+- Three tracks with one definition each: Quick for small changes, Standard for one screen or feature,
+  and Full for a new product or major flow.
+- `--strict` installs the optional quality hooks. A default install has no hooks.
+- MIT license, contribution guide, code of conduct, security policy and CI that runs the tests.
+- Site: a privacy page, this changelog with an RSS feed, full-text library search, a saved dark mode
+  that follows your system setting, a proper 404 page and a social image for every library page.
+
+### Changed
+
+- The install command is now `npx github:samanx10/banger#cli-v3.1`. `--check` is replaced by `doctor`.
+- The kit tells agents to read `skills/<name>.md`, which matches where the skills are installed.
+- The docs describe the one-command setup. Internal research no longer ships in the kit.
+- Site: long-term caching for versioned assets, security headers, and AI crawlers are allowed in
+  `robots.txt`.
+
+### Fixed
+
+- Roles were installed inside the kit folder, where no tool found them.
+- An update stopped completely if any kit file differed from the new version.
+- `{{idea}}` and other fill-in fields showed as raw template text on the site.
+- The site test counted an internal Next.js folder as a library page.
+
+## [3.0.0] - 2026-12-14
+
+### Changed
+
+- One shared kit folder, `.agents/skills/banger-ui/`, for every tool, with short pointers in
+  `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`.
+- `--preview` shows changes before writing and `--check` verifies an install.
+- Site: choose a project or device install from the hero, live GitHub stars and cookieless analytics.
+
+## [2.0.0] - 2026-12-13
+
+### Added
+
+- Choose a device-wide (`--global`) or project install when the CLI runs from your home folder.
+- Site: static pages, metadata and a sitemap for every library resource.
+
+## [1.0.0] - 2026-12-12
+
+### Added
+
+- First release: ten UI skills, five roles, templates, design references and guides, installed with
+  one `npx` command instead of manual copying.
+- Site with the library, a captioned setup walkthrough and the before/after demo.
+
+[3.1.0]: https://github.com/samanx10/banger/compare/cli-v3...main
+[3.0.0]: https://github.com/samanx10/banger/releases/tag/cli-v3
+[2.0.0]: https://github.com/samanx10/banger/releases/tag/cli-v2
+[1.0.0]: https://github.com/samanx10/banger/releases/tag/cli-v1

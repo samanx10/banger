@@ -26,6 +26,11 @@ export async function generateMetadata(props: Props) {
     "/library/" + entry.slug + "/",
     entry.title + suffix + " | Banger",
     entry.description,
+    {
+      image: "/og/" + entry.slug + ".png",
+      alt: entry.title + suffix + " from Banger",
+      type: "article",
+    },
   );
 }
 export default async function Resource(props: Props) {
@@ -58,8 +63,8 @@ export default async function Resource(props: Props) {
       <p>{entry.description}</p>
       {entry.group === "Docs" && (
         <p className="note">
-          Research guide for the full toolkit. For the current one-command
-          setup, use <a href="/auto/">Auto mode</a>.
+          Guide from the Banger docs. To install the kit with one command, use{" "}
+          <a href="/auto/">Auto mode</a>.
         </p>
       )}
       <div className="tools">
@@ -68,7 +73,7 @@ export default async function Resource(props: Props) {
           Download Markdown ↓
         </a>
       </div>
-      <Article source={raw} />
+      <Article source={raw} entry={entry} entries={entries} />
       <p>
         Next in {entry.group.toLowerCase()} ·{" "}
         <a href={"/library/" + next.slug + "/"}>{next.title}</a>

@@ -4,6 +4,8 @@ import { useState } from "react";
 import { ArrowLeft, Download } from "lucide-react";
 import { example } from "../workflow";
 import { CopyButton, installCommand, setupPrompt } from "../setup";
+import Footer from "../footer";
+import { ThemeToggle } from "../theme";
 
 export default function Auto() {
   const [scope, set] = useState("Project");
@@ -28,9 +30,12 @@ export default function Auto() {
         <a className="brand" href="/">
           Banger
         </a>
-        <a className="row" href="/">
-          <ArrowLeft size={18} /> Home
-        </a>
+        <div className="actions">
+          <ThemeToggle />
+          <a className="row" href="/">
+            <ArrowLeft size={18} /> Home
+          </a>
+        </div>
       </header>
       <div className="intro">
         <h1>Auto mode</h1>
@@ -77,24 +82,37 @@ export default function Auto() {
           <details>
             <summary>Where does it install?</summary>
             <p>
-              All skills, roles and references live in{" "}
+              All skills, templates and references live in{" "}
               <code>{machine ? "~/" : ""}.agents/skills/banger-ui/</code>. Short
-              instructions point your tools there. Add <code>--kit-only</code>{" "}
-              to skip those instructions.
+              instructions point your tools there (add <code>--kit-only</code>{" "}
+              to skip them). The five roles install where Claude Code, Codex and
+              Gemini CLI look for agents (
+              <code>{machine ? "~/" : ""}.claude/agents/</code>,{" "}
+              <code>{machine ? "~/" : ""}.codex/agents/</code>,{" "}
+              <code>{machine ? "~/" : ""}.gemini/agents/</code>), with the{" "}
+              <code>/banger</code>, <code>/banger-quick</code>,{" "}
+              <code>/banger-critique</code> and <code>/banger-retro</code>{" "}
+              commands.
             </p>
             <p>Run this to check the installation without changing anything.</p>
             <pre>
-              {displayCommand} <span>--check</span>
+              {installCommand} <span>doctor</span>
+              {machine && (
+                <>
+                  {" "}
+                  <span>--global</span>
+                </>
+              )}
             </pre>
             <CopyButton
               label="Copy verification command"
-              value={cmd + " --check"}
+              value={installCommand + " doctor" + (machine ? " --global" : "")}
             />
           </details>
           <details>
             <summary>Preview changes or install offline</summary>
             <pre>
-              {displayCommand} <span>--preview</span>
+              {displayCommand} <span>--dry-run</span>
             </pre>
             <p>
               To skip npx, download the standalone installer. Run the following
@@ -112,8 +130,7 @@ export default function Auto() {
                   {" "}
                   <span>--global</span>
                 </>
-              )}{" "}
-              <span>--apply</span>
+              )}
             </pre>
           </details>
         </section>
@@ -156,6 +173,7 @@ export default function Auto() {
           </p>
         </details>
       </section>
+      <Footer />
     </main>
   );
 }

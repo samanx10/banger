@@ -1,3 +1,38 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://us-assets.i.posthog.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://api.github.com https://us.i.posthog.com https://us-assets.i.posthog.com; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/og/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/banger-social.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/day.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/day-mobile.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/night.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/night-mobile.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/meadow.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/setup.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/setup.mp4
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/setup.vtt
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon.ico
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/icon.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/search-index.json
+  X-Robots-Tag: noindex
 /content/*
   X-Robots-Tag: noindex
 /kits/*

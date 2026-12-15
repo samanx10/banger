@@ -11,7 +11,7 @@
   color: var(--pen);
   text-align: center;
 }
-:global(.night) .stack {
+:global([data-theme="dark"]) .stack {
   --sheet: #17213f;
   --back: #303856;
   --line: #ffffff0b;
