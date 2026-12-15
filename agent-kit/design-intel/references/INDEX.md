@@ -1,6 +1,6 @@
 # Taste library index
 
-One line per card. Filter by tags, then open cards. Seed cards are principle-level and should be enriched with fresh captures (`taste-engine` §B).
+One line per card; 16 seed cards ship with the kit. Filter by tags, then open cards. Seed cards record principles only, with no measured values or screenshots; enrich them in your project with fresh captures (`skills/taste-engine.md` §B). Every tag here must exist in `TAXONOMY.md`.
 
 | id | file | title | primary | tags | quality | source |
 |---|---|---|---|---|---|---|
@@ -19,4 +19,4 @@ One line per card. Filter by tags, then open cards. Seed cards are principle-lev
 | seed-013 | cards/seed-013-resend-editorial-devmarketing.md | Resend — developer marketing | marketing-pages | archetype:devtool tone:technical technique:dark-first technique:code-as-hero | 8 | seed |
 | seed-014 | cards/seed-014-cron-time-grid.md | Cron / Notion Calendar — time grid | dashboards | archetype:productivity density:dense technique:hairline-rules pattern:calendar | 8 | seed |
 | seed-015 | cards/seed-015-framer-narrative-motion.md | Framer — marketing site | motion | archetype:creative-tool tone:bold technique:scroll-narrative | 8 | seed |
-| seed-016 | cards/seed-016-rauno-invisible-details.md | Invisible Details of Interaction Design (essay) | interactions | technique:metaphor-reuse pattern:gestures | 9 | seed |
+| seed-016 | cards/seed-016-rauno-invisible-details.md | Invisible Details of Interaction Design (essay) | interactions | archetype:creative-tool tone:calm technique:metaphor-reuse pattern:gestures | 9 | seed |

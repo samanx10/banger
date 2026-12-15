@@ -19,7 +19,7 @@ Documentation that explains complex money flows step by step, with code and pros
 4. Consistency across hundreds of pages comes from a strict shared system.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - Progressive disclosure: start simple, reveal complexity only when asked.

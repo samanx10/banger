@@ -19,7 +19,7 @@ A daily-use work tracker whose lists stay calm even when dense, with keyboard-fi
 4. Transitions are fast and short, so speed itself feels like a design feature.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - Colour is reserved for status and priority

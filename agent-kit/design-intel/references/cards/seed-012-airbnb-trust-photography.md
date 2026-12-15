@@ -19,7 +19,7 @@ Photography-led listings with trust signals woven into layout.
 4. Cross-platform design-system discipline.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - Large, consistent photography leads the hierarchy.

@@ -18,7 +18,7 @@ Developer marketing with editorial confidence: dark surfaces, crisp code samples
 3. Small amounts of high-quality illustration instead of generic graphics.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - Code samples are the hero visual — honest and useful.

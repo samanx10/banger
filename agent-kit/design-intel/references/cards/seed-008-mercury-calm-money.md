@@ -19,7 +19,7 @@ A business-banking UI that makes money movement feel calm and precise.
 4. Restrained palette; semantic colours only for status.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - Numbers are typeset carefully: tabular figures, right alignment, consistent decimals.

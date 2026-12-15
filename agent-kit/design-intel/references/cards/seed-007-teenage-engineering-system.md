@@ -19,7 +19,7 @@ Industrial products and site with bold colour coding, monospace labels and a rig
 4. Proof that maximal can be disciplined.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - A strict grid and label system make bold colour feel rigorous, not chaotic.
