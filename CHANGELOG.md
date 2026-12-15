@@ -19,6 +19,12 @@ A reliability release based on a full audit of the kit, installer, docs and site
 - Three tracks with one definition each: Quick for small changes, Standard for one screen or feature,
   and Full for a new product or major flow.
 - `--strict` installs the optional quality hooks. A default install has no hooks.
+- Reworked strict-mode hooks. The finish gate now needs real evidence: the review reports must cite
+  screenshots under `evidence/` that exist and are newer than the last UI change, and cited axe results
+  must be clean. It follows the task's track (`design/TRACK`), reminds the agent at most twice per change
+  instead of looping, accepts a `question:` in `design/ESCALATION.md` to stop for your decision, and logs
+  unverified stops in `design/gate-log.md`. Hook commands work in sh, PowerShell and cmd, hooks fail open,
+  and `doctor` reports whether they can run. Tested with simulated Claude Code, Codex and Gemini CLI input.
 - MIT license, contribution guide, code of conduct, security policy and CI that runs the tests.
 - Site: a privacy page, this changelog with an RSS feed, full-text library search, a saved dark mode
   that follows your system setting, a proper 404 page and a social image for every library page.
@@ -35,6 +41,7 @@ A reliability release based on a full audit of the kit, installer, docs and site
 
 - Roles were installed inside the kit folder, where no tool found them.
 - An update stopped completely if any kit file differed from the new version.
+- A global `--strict` install wrote broken hook commands for Codex and Gemini CLI.
 - `{{idea}}` and other fill-in fields showed as raw template text on the site.
 - The site test counted an internal Next.js folder as a library page.
 
