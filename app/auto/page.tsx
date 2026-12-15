@@ -84,17 +84,23 @@ export default function Auto() {
             </p>
             <p>Run this to check the installation without changing anything.</p>
             <pre>
-              {displayCommand} <span>--check</span>
+              {installCommand} <span>doctor</span>
+              {machine && (
+                <>
+                  {" "}
+                  <span>--global</span>
+                </>
+              )}
             </pre>
             <CopyButton
               label="Copy verification command"
-              value={cmd + " --check"}
+              value={installCommand + " doctor" + (machine ? " --global" : "")}
             />
           </details>
           <details>
             <summary>Preview changes or install offline</summary>
             <pre>
-              {displayCommand} <span>--preview</span>
+              {displayCommand} <span>--dry-run</span>
             </pre>
             <p>
               To skip npx, download the standalone installer. Run the following
@@ -112,8 +118,7 @@ export default function Auto() {
                   {" "}
                   <span>--global</span>
                 </>
-              )}{" "}
-              <span>--apply</span>
+              )}
             </pre>
           </details>
         </section>

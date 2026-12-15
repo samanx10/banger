@@ -2,9 +2,11 @@
 import { track } from "./analytics";
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
-export const installCommand = "npx github:samanx10/banger#cli-v3";
+export const installCommand = "npx github:samanx10/banger#cli-v4";
 export function setupPrompt(command = installCommand) {
-  return `Set up Banger for ${command.includes("--global") ? "my account on this device" : "this project"}. Check Node.js 22+ and Git. Run \`${command} --preview\` first. If there are no conflicts or unexpected changes, run \`${command}\`. Preserve existing rules. Verify with \`${command} --check\`. When I say "use Banger", follow \`${command.includes("--global") ? "~/" : ""}.agents/skills/banger-ui/SKILL.md\`. Tell me when to start a fresh session. Do not commit or push.`;
+  const global = command.includes("--global");
+  const doctor = installCommand + " doctor" + (global ? " --global" : "");
+  return `Set up Banger for ${global ? "my account on this device" : "this project"}. Check Node.js 22+ and Git. Run \`${command} --dry-run\` first. If there are no conflicts or unexpected changes, run \`${command}\`. Preserve existing rules. Verify with \`${doctor}\`. When I say "use Banger", follow \`${global ? "~/" : ""}.agents/skills/banger-ui/SKILL.md\`. Tell me when to start a fresh session. Do not commit or push.`;
 }
 export function CopyButton({
   value,
