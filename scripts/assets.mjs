@@ -193,7 +193,7 @@ function siteContent(bundle) {
     if (source) add("Skills", id, title, description, source);
   }
   for (const file of readdirSync("docs").sort()) {
-    if (!file.endsWith(".md") || !statSync("docs/" + file).isFile()) continue;
+    if (!/^\d\d.*\.md$/.test(file) || !statSync("docs/" + file).isFile()) continue;
     const md = read("docs/" + file);
     const title = md.split("\n")[0].replace(/^#+\s*(\d+\s*[—-]\s*)?/, "").split(" (")[0];
     const headings = md.match(/^## (.+)/gm) ?? [];
@@ -208,7 +208,7 @@ function siteContent(bundle) {
       md,
     );
     const footer = md.match(/Shared footer.*?:\*\* (.*)/)?.[1];
-    if (file.startsWith("08") && footer)
+    if (/^(08|18|19)/.test(file) && footer)
       for (const part of md.split(/^## P/m).slice(1)) {
         const id = part.slice(0, 2);
         add(

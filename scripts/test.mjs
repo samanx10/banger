@@ -328,7 +328,8 @@ test("CLI flags and errors", () => {
   fails(() => run("--bogus"), /--help/);
   fails(() => run("--apply"), /--help/);
   assert.match(run("--cwd", project, "--kit-only"), /Banger installed/);
-  assert.deepEqual(readdirSync(project), [".agents"]);
+  assert.deepEqual(readdirSync(project).sort(), [".agents", ".claude", ".codex", ".gemini"]);
+  assert.ok(existsSync(join(project, ".claude/agents/ui-builder.md")), "--kit-only still installs roles");
   assert.match(run("update"), /already up to date/, "update keeps --kit-only");
   const agents = join(project, "AGENTS.md");
   writeFileSync(agents, "<!-- banger-ui:v1 -->\nMy edits");

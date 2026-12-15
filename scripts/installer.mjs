@@ -379,7 +379,6 @@ function plan(B, ctx) {
   const { root, global, home, tools, kitOnly, strict, manifest } = ctx;
   const targets = new Map();
   for (const [rel, data] of Object.entries(B.files)) {
-    if (kitOnly && !rel.startsWith(KIT)) continue;
     const tool = toolOf(rel);
     if (tool && !tools.includes(tool)) continue;
     targets.set(rel, data);
@@ -445,7 +444,7 @@ function plan(B, ctx) {
 
   const settings = [];
   const createdSettings = [...(manifest?.createdSettings ?? [])];
-  if (strict && !kitOnly)
+  if (strict)
     for (const [rel, text] of Object.entries(B.settings)) {
       if (!tools.includes(toolOf(rel))) continue;
       const path = safePath(root, rel);
@@ -827,7 +826,7 @@ async function main(B, cli = false) {
         "",
         "  --global           All projects for this user on this device",
         "  --cwd <folder>     Choose an existing project from anywhere",
-        "  --kit-only         Only the kit folder: no pointers, roles or commands",
+        "  --kit-only         Leave AGENTS.md, CLAUDE.md and GEMINI.md alone (roles and commands still install)",
         "  --strict           Also install the optional quality hooks (merged into tool settings)",
         "  --dry-run          Show changes without writing (also --preview)",
         "  --yes              With doctor: remove unchanged files left by Banger v1–v3",
@@ -909,12 +908,12 @@ async function main(B, cli = false) {
     console.log(
       "Review the " + plural(conflicts, ".banger-new file") + " above: merge what you want, then delete them.",
     );
-  if (strict && !kitOnly && tools.includes("codex"))
+  if (strict && tools.includes("codex"))
     console.log("Codex asks you to trust project hooks once: run /hooks in Codex and approve them.");
   if (changed.length)
     console.log("Start a fresh session and try “Use Banger to improve the home page.”");
   if (kitOnly)
-    console.log("Kit only: point your tool to the entry point above.");
+    console.log("Kit only: no pointer blocks were added. Point your tool to the entry point above.");
 }
 
 function reportError(error) {
