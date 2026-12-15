@@ -10,8 +10,6 @@ import {
   X,
   ArrowRight,
   Menu,
-  Moon,
-  Sun,
   Play,
 } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -19,6 +17,9 @@ import Pitch from "./pitch";
 import { CopyButton } from "./setup";
 import type { Entry } from "./catalog";
 import Workflow, { example } from "./workflow";
+import Footer from "./footer";
+import { ThemeToggle } from "./theme";
+import { find, Snippet, useBodies, type Hit } from "./find";
 
 const Article = dynamic(() => import("./markdown"));
 const sections = {
@@ -36,7 +37,7 @@ const sections = {
   ],
   Docs: [
     "Docs",
-    "Read the original research, setup guides, and design standards.",
+    "Setup guides, troubleshooting, a glossary and the design standards your agent follows.",
   ],
 };
 type Group = keyof typeof sections;
@@ -114,7 +115,7 @@ function QuickStart({ tool }: { tool: string }) {
     </>
   );
 }
-function Reader({ item }: { item: Entry }) {
+function Reader({ item, entries }: { item: Entry; entries: Entry[] }) {
   const [source, set] = useState("");
   const [failed, fail] = useState(false);
   const url = "/content/" + item.id + ".md";
@@ -145,10 +146,11 @@ function Reader({ item }: { item: Entry }) {
         <>
           {skill && (
             <p>
-              Save as <code>.agents/skills/{item.id}/SKILL.md</code> or{" "}
-              <code>.claude/skills/{item.id}/SKILL.md</code>. For shared
-              templates, companion skills and guides,{" "}
-              <a href="#quick-start">install the kit</a>.
+              The kit installs this skill at{" "}
+              <code>.agents/skills/banger-ui/skills/{item.id}.md</code>, along
+              with the five roles and the <code>/banger</code> commands.{" "}
+              <a href="/auto/">Install the kit</a> to use it with its companion
+              skills and templates.
             </p>
           )}
           <div className="tools">
@@ -157,11 +159,11 @@ function Reader({ item }: { item: Entry }) {
               label={skill ? "Copy skill" : "Copy Markdown"}
             />
             <a href={"/library/" + item.slug + "/"}>Full page</a>
-            <a download={skill ? "SKILL.md" : item.id + ".md"} href={url}>
+            <a download={item.id + ".md"} href={url}>
               <Download size={18} /> Download
             </a>
           </div>
-          <Article source={source} />
+          <Article source={source} entry={item} entries={entries} />
         </>
       )}
     </>
@@ -202,7 +204,6 @@ export default function Library({
     return () => controller.abort();
   }, []);
   const [menu, setMenu] = useState(false);
-  const [night, setNight] = useState(false);
   const [tool, setTool] = useState("standard");
   const [group, change] = useState<Group>("Skills"),
     [query, search] = useState(""),
@@ -255,19 +256,15 @@ export default function Library({
     history.replaceState(null, "", "#" + group.toLowerCase());
     select("");
   }
+  const { bodies, warm } = useBodies();
   const term = query.trim().toLowerCase();
-  const visible = entries.filter((e) =>
-    term
-      ? [e.title, e.description, e.id, e.group]
-          .join(" ")
-          .toLowerCase()
-          .includes(term)
-      : e.group === group,
-  );
+  const visible: Hit[] = term
+    ? find(entries, term, bodies)
+    : entries.filter((e) => e.group === group).map((entry) => ({ entry }));
   return (
     <>
       <main>
-        <section className={night ? "hero night" : "hero"}>
+        <section className="hero">
           <header
             className={compact ? "compact" : undefined}
             onBlur={(e) => {
@@ -300,15 +297,7 @@ export default function Library({
               </a>
             </nav>
             <div className="actions">
-              <button
-                className="light"
-                onClick={() => setNight(!night)}
-                aria-label={
-                  night ? "Switch to daylight" : "Switch to moonlight"
-                }
-              >
-                {night ? <Sun size={20} /> : <Moon size={19} />}
-              </button>
+              <ThemeToggle />
               <a
                 className="github"
                 aria-label={
@@ -359,7 +348,7 @@ export default function Library({
             onEnded={() => track("demo_completed")}
             controls
             playsInline
-            preload="none"
+            preload="metadata"
             width="1280"
             height="720"
             poster="/setup.jpg"
@@ -425,7 +414,9 @@ export default function Library({
                 type="search"
                 aria-label="Search library"
                 placeholder="Search library"
+                onFocus={warm}
                 onChange={(e) => {
+                  warm();
                   if (!query && e.target.value) track("library_search_started");
                   search(e.target.value);
                 }}
@@ -463,12 +454,18 @@ export default function Library({
           </div>
           {!visible.length && (
             <div className="empty">
-              No matches.{" "}
-              <button onClick={() => search("")}>Clear search</button>
+              {term && !bodies ? (
+                "Searching the full text…"
+              ) : (
+                <>
+                  No matches.{" "}
+                  <button onClick={() => search("")}>Clear search</button>
+                </>
+              )}
             </div>
           )}
           <div className={"grid " + (list ? "list" : "")}>
-            {visible.map((entry, i) => (
+            {visible.map(({ entry, snippet, term: word }, i) => (
               <a
                 className="card"
                 key={entry.id}
@@ -495,6 +492,7 @@ export default function Library({
                   <span className="desc">
                     {term ? entry.group + " · " : ""}
                     {entry.description}
+                    {snippet && <Snippet text={snippet} term={word} />}
                   </span>
                 </span>
               </a>
@@ -503,13 +501,7 @@ export default function Library({
         </section>
         {children}
       </main>
-      <footer>
-        <a className="brand" href="/">
-          Banger
-        </a>
-        <a href={repo}>GitHub ↗</a>
-        <a href="/auto/">Install Banger ↗</a>
-      </footer>
+      <Footer />
       <dialog
         ref={dialog}
         aria-label={item?.title || "Quick start"}
@@ -525,7 +517,7 @@ export default function Library({
           {id === start ? (
             <QuickStart tool={tool} />
           ) : item ? (
-            <Reader item={item} key={id} />
+            <Reader item={item} entries={entries} key={id} />
           ) : null}
         </div>
       </dialog>

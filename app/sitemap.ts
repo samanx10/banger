@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/auto/",
     "/library/",
+    "/changelog/",
+    "/privacy/",
     ...entries.map((e) => "/library/" + e.slug + "/"),
   ].map((path) => ({ url: origin + path }));
 }

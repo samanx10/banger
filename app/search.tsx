@@ -20,24 +20,22 @@ export function meta(
   path: string,
   title: string,
   description: string,
+  {
+    image = "/banger-social.jpg",
+    alt = "Banger UI design skills for coding agents",
+    type = "website",
+  }: { image?: string; alt?: string; type?: "website" | "article" } = {},
 ): Metadata {
   const url = absolute(path);
   const images = origin
-    ? [
-        {
-          url: origin + "/banger-social.jpg",
-          width: 1200,
-          height: 630,
-          alt: "Banger UI design skills for coding agents",
-        },
-      ]
+    ? [{ url: origin + image, width: 1200, height: 630, alt }]
     : undefined;
   return {
     title,
     description,
     alternates: url ? { canonical: url } : undefined,
     openGraph: {
-      type: "website",
+      type,
       siteName: "Banger",
       url,
       title,
