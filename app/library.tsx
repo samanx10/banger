@@ -146,10 +146,11 @@ function Reader({ item }: { item: Entry }) {
         <>
           {skill && (
             <p>
-              Save as <code>.agents/skills/{item.id}/SKILL.md</code> or{" "}
-              <code>.claude/skills/{item.id}/SKILL.md</code>. For shared
-              templates, companion skills and guides,{" "}
-              <a href="#quick-start">install the kit</a>.
+              The kit installs this skill at{" "}
+              <code>.agents/skills/banger-ui/skills/{item.id}.md</code>, along
+              with the five roles and the <code>/banger</code> commands.{" "}
+              <a href="/auto/">Install the kit</a> to use it with its companion
+              skills and templates.
             </p>
           )}
           <div className="tools">
@@ -158,7 +159,7 @@ function Reader({ item }: { item: Entry }) {
               label={skill ? "Copy skill" : "Copy Markdown"}
             />
             <a href={"/library/" + item.slug + "/"}>Full page</a>
-            <a download={skill ? "SKILL.md" : item.id + ".md"} href={url}>
+            <a download={item.id + ".md"} href={url}>
               <Download size={18} /> Download
             </a>
           </div>
