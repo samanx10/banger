@@ -670,7 +670,7 @@ async function doctor(B, options, cli) {
     if (leftovers.removable.length || leftovers.edited.length || legacyPointers.length) {
       console.log("  Leftovers from Banger v1–v3:");
       if (leftovers.removable.length) {
-        const dirs = [...new Set(leftovers.removable.map(({ rel }) => rel.split("/").slice(0, rel.startsWith(".") ? 3 : 1).join("/")))];
+        const dirs = [...new Set(leftovers.removable.map(({ rel }) => rel.split("/").slice(0, rel.startsWith(".") && !rel.startsWith(".banger/") ? 2 : 1).join("/") + "/"))];
         console.log("    " + plural(leftovers.removable.length, "unchanged file") + " in " + dirs.slice(0, 6).join(", ") + (dirs.length > 6 ? ", …" : ""));
         if (options.verbose) for (const { rel } of leftovers.removable) console.log("      " + rel);
       }
