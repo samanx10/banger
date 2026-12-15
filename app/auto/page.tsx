@@ -4,6 +4,8 @@ import { useState } from "react";
 import { ArrowLeft, Download } from "lucide-react";
 import { example } from "../workflow";
 import { CopyButton, installCommand, setupPrompt } from "../setup";
+import Footer from "../footer";
+import { ThemeToggle } from "../theme";
 
 export default function Auto() {
   const [scope, set] = useState("Project");
@@ -28,9 +30,12 @@ export default function Auto() {
         <a className="brand" href="/">
           Banger
         </a>
-        <a className="row" href="/">
-          <ArrowLeft size={18} /> Home
-        </a>
+        <div className="actions">
+          <ThemeToggle />
+          <a className="row" href="/">
+            <ArrowLeft size={18} /> Home
+          </a>
+        </div>
       </header>
       <div className="intro">
         <h1>Auto mode</h1>
@@ -161,6 +166,7 @@ export default function Auto() {
           </p>
         </details>
       </section>
+      <Footer />
     </main>
   );
 }
