@@ -1,3 +1,5 @@
+> **Research archive. Not part of Banger and not installed.** The research report behind v1 (11–12 December 2026). Claims marked *[prior knowledge — re-verify]* were not checked against a live source.
+
 # 01 — Master Intelligence Report
 
 Research date: 11–12 December 2026. Sources are listed at the bottom. Anything not checked against a live source this session is labelled **[prior knowledge — re-verify]**.

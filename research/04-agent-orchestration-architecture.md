@@ -1,3 +1,5 @@
+> **Research archive. Not part of Banger and not installed.** The design notes for the five roles. The everyday version is [docs/04_SKILLS_CHEAT_SHEET.md](../docs/04_SKILLS_CHEAT_SHEET.md).
+
 # 04 — Agent Orchestration Architecture
 
 ## 1. The decision: 5 agents + 10 skills, not 10 agents

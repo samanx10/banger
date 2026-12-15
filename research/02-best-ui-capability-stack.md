@@ -1,3 +1,5 @@
+> **Research archive. Not part of Banger and not installed.** Why v1 picked each third-party tool. The optional extras that still apply are listed in [docs/03_TOOL_QUICKSTARTS.md](../docs/03_TOOL_QUICKSTARTS.md).
+
 # 02 — The Best UI Capability Stack
 
 **Rule of the stack:** one primary tool per job. Every tool must earn its place in a specific workflow step (see `05_MASTER_UI_WORKFLOW.md`). If two tools do the same job, one is removed.

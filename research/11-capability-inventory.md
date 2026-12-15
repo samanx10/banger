@@ -1,3 +1,5 @@
+> **Research archive. Not part of Banger and not installed.** The v1 inventory of tools and skills, with readiness labels from before any field testing.
+
 # 11 — Capability Inventory
 
 Everything discovered, categorised, verified, ranked.
