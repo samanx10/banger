@@ -16,7 +16,8 @@ to add. Install first ([02](02_INSTALL_AND_SETUP.md)): `npx github:samanx10/bang
 
 1. Run `claude` in the project folder (start a new session after installing).
 2. Type `/banger build a pricing page for my app`, or say "Use Banger to build a pricing page".
-3. Check: `/agents` lists the five Banger roles. `design-critic` can't edit files (`disallowedTools: Write, Edit`).
+3. Check: `/agents` lists the five Banger roles. `design-critic` can't edit files (`disallowedTools: Edit`); it
+   writes only its own report, `reviews/critic-round-N.md`.
 
 Second opinion: run `/banger-critique` in a fresh session, or in a different tool.
 
@@ -24,8 +25,8 @@ Second opinion: run `/banger-critique` in a fresh session, or in a different too
 
 1. Run `codex` in the project folder.
 2. Say "Use Banger to build a pricing page". Codex also finds the kit as the `banger-ui` skill in `.agents/skills/`.
-3. Check: ask "Which subagents can you use?" The five roles are in `.codex/agents/`; the critic runs with
-   `sandbox_mode = "read-only"`.
+3. Check: ask "Which subagents can you use?" The five roles are in `.codex/agents/`. Codex runs them in the
+   session's sandbox, so the critic is read-only by instruction; it returns its report for the director to save.
 
 **Commands in Codex** are "custom prompts", typed as `/prompts:banger`, `/prompts:banger-quick` and so on. Codex
 reads them only from `~/.codex/prompts/`, so they show up after a `--global` install. OpenAI marks custom prompts as

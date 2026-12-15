@@ -40,7 +40,7 @@ With `--strict`, hook settings are added too: `.claude/settings.json`, `.codex/h
 |---|---|---|---|
 | Rules entry | `CLAUDE.md` | `AGENTS.md` | `GEMINI.md` (or `AGENTS.md` via `context.fileName`) |
 | Roles (subagents) | `.claude/agents/*.md` | `.codex/agents/*.toml` | `.gemini/agents/*.md` |
-| Read-only critic | `disallowedTools: Write, Edit` | `sandbox_mode = "read-only"` | Instructions only; check your version's tool restrictions |
+| Read-only critic | `disallowedTools: Edit`; writes only its own `reviews/critic-round-N.md` | Instructions (runs in the session's sandbox); returns its report | Tool list without write or shell tools; returns its report |
 | Commands | `/banger` | `/prompts:banger` | `/banger` |
 | Hooks (strict mode only) | `.claude/settings.json` | `.codex/hooks.json` (trust via `/hooks`) | `.gemini/settings.json` |
 | Headless runs | `claude -p` | `codex exec` | `gemini -p` |
@@ -95,7 +95,7 @@ Rules followed by this kit (and to follow when editing it):
 | Missing capability | Fallback |
 |---|---|
 | No subagents | Play roles in sequence; run critic and QA in a **fresh session** or a different tool |
-| Can't enforce read-only | Instruction-level restriction + check `git diff` after critic rounds (should be empty outside `reviews/`); in strict mode the `critic-lock` hook also enforces it (see `17` §1) |
+| Can't enforce read-only | Instruction-level restriction + check `git diff` after critic rounds (should be empty outside `reviews/`); in Claude Code, strict mode's role lock also enforces it (see `17` §1) |
 | No MCP for a server | Use the CLI equivalent (playwright-cli, `gh`, `npx impeccable`) via shell |
 | Skill not auto-loaded | Say "Use Banger to …", or point to the entry: "Read .agents/skills/banger-ui/SKILL.md and follow it" |
 | Instructions not loaded | Check the Banger block in `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` (`doctor` reports it); or start the prompt with "Read .agents/skills/banger-ui/SKILL.md first" |
