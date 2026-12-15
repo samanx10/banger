@@ -1,6 +1,6 @@
 # Usability test — round {{N}} — {{project}}
 
-## Gate summary (machine-read by .ui-hooks — keep this exact key)
+## Gate summary (keep this exact key: the director checks it, and strict-mode hooks read it if installed)
 blockers: {{number of Blocker frictions}}
 
 Tester model/tool: · Builder model/tool: · URL:

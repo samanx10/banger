@@ -1,5 +1,5 @@
 ---
-id: ref-XXXX
+id: ref-XXXX       # ref-NNNN for cards you add; kit seed cards use seed-NNN
 title:
 source:            # product — screen (captured YYYY-MM-DD) | Refero id | internal project
 url:
@@ -17,7 +17,7 @@ captures: []       # paths in captures/
 2.
 3.
 
-## Measurable traits (approximate)
+## Measurable traits (approximate; write "not measured" if you had no capture)
 - Type:
 - Spacing:
 - Colour:

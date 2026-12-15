@@ -18,7 +18,7 @@ A dense calendar grid made readable with hairline rules and restrained colour.
 3. Keyboard flows for creating and moving events.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - Hairline rules structure time without visual weight.

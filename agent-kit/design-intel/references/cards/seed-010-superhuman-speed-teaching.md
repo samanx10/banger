@@ -19,7 +19,7 @@ An opinionated workflow encoded in UI, with shortcuts taught in context.
 4. Premium feel from restraint and pace, not decoration.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - The product teaches shortcuts at the moment you use the mouse for something.

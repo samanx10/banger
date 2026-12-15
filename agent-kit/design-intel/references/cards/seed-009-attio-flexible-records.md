@@ -19,7 +19,7 @@ A data-heavy CRM that stays elegant through strong hierarchy inside records.
 4. Consistent property components across all object types.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - Tables are first-class: inline editing, flexible columns, saved views.

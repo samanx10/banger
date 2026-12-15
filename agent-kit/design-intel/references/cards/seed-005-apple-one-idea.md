@@ -19,7 +19,7 @@ Marketing pages that present one idea per viewport with huge scale contrast.
 4. Obsessive typographic details: tight display tracking, balanced line breaks.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - One idea per screen-height

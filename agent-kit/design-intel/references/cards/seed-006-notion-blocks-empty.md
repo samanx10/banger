@@ -19,7 +19,7 @@ Everything is a block; empty pages teach what to do next.
 4. Slash-command reveals power without cluttering the page.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - One mental model (blocks) explains the whole product.

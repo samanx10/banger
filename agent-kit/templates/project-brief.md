@@ -1,5 +1,8 @@
 # 01 — Brief: {{project}}
 
+Track: {{standard|full}}
+<!-- One of quick, standard, full (see AGENTS.md). Standard and Full also write the same word to design/TRACK, which wins if both exist; strict-mode hooks read design/TRACK, then this line. -->
+
 ## Product in one sentence
 
 ## Users
@@ -13,6 +16,9 @@
 ## Content inventory (real shapes, not lorem)
 | Entity | Fields | Realistic examples | Extremes (0 / 1 / typical / 10k; longest strings) |
 |---|---|---|---|
+
+## Existing app (skip for a new project)
+Framework · styling approach · component library · theme or token file · icon set · screens in scope. Keep all of these unless the owner asked for a redesign.
 
 ## Constraints
 Platform · tech · brand assets · legal/regional (users' countries) · performance · budget

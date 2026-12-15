@@ -1,13 +1,15 @@
 # Critic report — round {{N}} — {{project}}
 
-## Gate summary (machine-read by .ui-hooks — keep these exact keys)
+## Gate summary (keep these exact keys: the director checks them, and strict-mode hooks read them if installed)
 round: {{N}}
 total: {{0-100}}
 verdict: {{PASS|ITERATE|RETHINK}}
 lowest_category: {{0-10}}
 
+Evidence: cite every file you scored from as a project-relative path that exists, e.g. `evidence/round-{{N}}/<screen>__375.png`, `evidence/round-{{N}}/<axe file>.json`. Replace this line's examples with real paths or delete it. At least one screenshot from this round. No evidence, no score (strict-mode hooks reject it).
+
 ## Scores
-| # | Category | Weight | Score /10 | Weighted | Evidence (file paths) |
+| # | Category | Weight | Score /10 | Weighted | Evidence (file paths under `evidence/`) |
 |---|---|---|---|---|---|
 | 1 | Visual hierarchy | 9 | | | |
 | 2 | Typography | 8 | | | |
@@ -40,6 +42,7 @@ Closest references: · Copy risk (layout/palette/type/signature matches): · Log
 ## Top 5 issues (highest impact first)
 ### 1.
 - Where (screen · viewport · element):
+- Evidence (file path under `evidence/`):
 - What's wrong:
 - Principle broken:
 - Exact fix (values):

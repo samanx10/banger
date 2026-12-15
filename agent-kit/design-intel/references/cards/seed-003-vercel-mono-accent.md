@@ -19,7 +19,7 @@ Black-and-white base with tiny purposeful accents and a tight grid.
 4. Geometric type used at strong scale contrast creates hierarchy without colour.
 
 ## Measurable traits (approximate)
-To be filled on first capture: type sizes & weights, spacing rhythm, palette size, radius, motion durations.
+Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
 
 ## Transferable principles (what we borrow)
 - A near-monochrome palette makes the few accents (status, primary action) unmissable.
