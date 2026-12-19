@@ -14,7 +14,7 @@
 // Failure policy: every check fails OPEN. If this script crashes it prints a note to stderr and exits 0,
 // so a broken or misplaced hook never blocks the agent's writes. See README.md "Failure policy".
 
-import { readFileSync, existsSync, statSync, readdirSync, mkdirSync, writeFileSync, appendFileSync, writeSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, readdirSync, mkdirSync, writeFileSync, appendFileSync, writeSync, realpathSync } from 'node:fs';
 import { join, dirname, extname, basename, relative, isAbsolute, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -71,15 +71,20 @@ function git(args, cwd) {
   try { return execFileSync('git', args, { cwd, stdio: ['ignore', 'pipe', 'ignore'] }).toString(); }
   catch { return null; }
 }
-function gitRoot(cwd) { const r = git(['rev-parse', '--show-toplevel'], cwd); return r ? resolve(r.trim()) : null; }
+function canonicalPath(path) {
+  const abs = resolve(path);
+  try { return realpathSync.native(abs); }
+  catch { return abs === dirname(abs) ? abs : join(canonicalPath(dirname(abs)), basename(abs)); }
+}
+function gitRoot(cwd) { const r = git(['rev-parse', '--show-toplevel'], cwd); return r ? canonicalPath(r.trim()) : null; }
 function projectRoot(input) {
   const cwd = input.cwd || process.cwd();
-  return gitRoot(cwd) || cwd;
+  return gitRoot(cwd) || canonicalPath(cwd);
 }
 function safeMtime(p) { try { return statSync(p).mtimeMs; } catch { return 0; } }
 function readText(p) { try { return readFileSync(p, 'utf8'); } catch { return ''; } }
 function posix(p) { return String(p).split(sep).join('/').replace(/\\/g, '/'); }
-function relTo(root, abs) { return posix(relative(root, abs)); }
+function relTo(root, abs) { return posix(relative(canonicalPath(root), canonicalPath(abs))); }
 function lines(s) { return String(s || '').replace(/\r\n/g, '\n').split('\n'); }
 function insideRoot(rel) { return rel !== '..' && !rel.startsWith('../') && !isAbsolute(rel) && !/^[A-Za-z]:/.test(rel); }
 

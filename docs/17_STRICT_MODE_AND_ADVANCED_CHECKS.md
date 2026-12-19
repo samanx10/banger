@@ -11,7 +11,7 @@ The checks that make Banger harder to fool: optional quality hooks (strict mode)
 Turn it on when you install or update:
 
 ```sh
-npx github:samanx10/banger#cli-v3.1 --strict
+npx github:samanx10/banger#cli-v3.1.1 --strict
 ```
 
 It needs Node.js on your PATH and a git repository (the gate uses git to see which UI files changed; outside a git
@@ -69,7 +69,7 @@ telling you, so run `doctor` after installing. With strict mode on, it reports w
 whether the hook script the settings point at exists.
 
 **Turning it off:** for one session, start the tool with the environment variable `UI_HOOKS=off`. For good, set
-`"enabled": false` in the kit's `.ui-hooks/config.json`, or reinstall without `--strict`.
+`"enabled": false` in the kit's `.ui-hooks/config.json`, or run the installer with `--no-strict` in the same scope.
 
 **What hooks don't do.** They don't touch or read your environment or secret files. They can't judge whether a review
 was honest: they check that it exists, passes and points at real evidence. The critic still needs a fresh session or a

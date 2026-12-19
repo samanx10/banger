@@ -1,9 +1,8 @@
-// Build the Banger CLI release and print the git commands that publish it.
-// Nothing here creates commits or tags: copy the printed commands to do that.
+// Build the Banger CLI release. --publish creates an immutable tag and GitHub Release.
 //
-//   node scripts/release.mjs [--out <dir>] [--skip-tests]
+//   node scripts/release.mjs [--out <dir>] [--skip-tests] [--publish]
 //   node scripts/release.mjs --legacy    Refresh scripts/legacy-files.json from the cli-v* tags
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
@@ -11,6 +10,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -22,10 +22,13 @@ const { values: options } = parseArgs({
     out: { type: "string" },
     "skip-tests": { type: "boolean" },
     legacy: { type: "boolean" },
+    publish: { type: "boolean" },
   },
 });
 const git = (...args) =>
   execFileSync("git", args, { encoding: "utf8", maxBuffer: 1 << 28 }).trim();
+const gh = (...args) =>
+  execFileSync("gh", args, { encoding: "utf8", maxBuffer: 1 << 28 }).trim();
 const lf = (text) => text.replaceAll("\r\n", "\n");
 const sha = (text) => createHash("sha256").update(lf(text)).digest("hex");
 
@@ -65,7 +68,8 @@ function legacyTargets(tag) {
 }
 
 if (options.legacy) {
-  const tags = git("tag", "-l", "cli-v*").split("\n").filter(Boolean);
+  // From 3.1 onward the installed manifest supplies each previous hash.
+  const tags = git("tag", "-l", "cli-v*").split("\n").filter(tag => /^cli-v[123]$/.test(tag));
   const legacy = {};
   for (const tag of tags.sort())
     for (const [path, data] of Object.entries(legacyTargets(tag))) {
@@ -92,9 +96,18 @@ if (options.legacy) {
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
 if (!/^\d+\.\d+\.\d+$/.test(version ?? ""))
   throw Error('Set "version" in package.json first.');
-const major = version.split(".")[0];
-const minor = version.split(".")[1];
-const tag = "cli-v" + major + (minor !== "0" ? "." + minor : "");
+const tag = "cli-v" + version;
+if (options.publish && options["skip-tests"])
+  throw Error("Publishing requires tests.");
+if (options.publish) {
+  git("fetch", "origin", "--tags");
+  const oldTags = git("tag", "-l", "cli-v*").split("\n").filter(Boolean);
+  for (const oldTag of oldTags) {
+    const oldVersion = JSON.parse(git("show", `${oldTag}:package.json`)).version;
+    if (oldTag !== tag && oldVersion === version)
+      throw Error(`${version} was already published as ${oldTag}. Bump the patch version.`);
+  }
+}
 const dirty = git("status", "--porcelain");
 if (dirty)
   console.warn("Warning: the working tree has uncommitted changes.\n" + dirty);
@@ -119,45 +132,67 @@ if (existsSync("LICENSE")) {
 const built = readFileSync(join(out, "banger.mjs"));
 if (built.includes("\r\n")) throw Error("The bundle contains CRLF line endings.");
 
-const tags = git("tag", "-l", "cli-v*").split("\n").filter(Boolean);
-const previous = tags
-  .filter((t) => t !== tag)
-  .sort((a, b) => Number(a.slice(5)) - Number(b.slice(5)))
-  .at(-1);
-const posix = out.replaceAll("\\", "/");
-const message = "Banger CLI " + version;
-const lines = [
-  "# Release " + version + " as " + tag + " (run from the repo root in Git Bash or a POSIX shell)",
-  'export GIT_INDEX_FILE="' + posix + '/.release-index"',
-  "git read-tree --empty",
-  ...files.map(
-    (file) =>
-      "git update-index --add --cacheinfo " +
-      (file === "banger.mjs" ? "100755" : "100644") +
-      ',"$(git hash-object -w --no-filters "' +
-      posix +
-      "/" +
-      file +
-      '")",' +
-      file,
-  ),
-  'tree="$(git write-tree)"',
-  "unset GIT_INDEX_FILE",
-  'commit="$(git commit-tree "$tree"' +
-    (previous ? " -p " + previous : "") +
-    ' -m "' +
-    message +
-    '")"',
-  'git tag -a ' + tag + ' "$commit" -m "' + message + '"',
-  "git push origin " + tag,
-];
+const checksum = (file) => createHash("sha256").update(readFileSync(join(out, file))).digest("hex");
+writeFileSync(join(out, "SHA256SUMS"), files.map((file) => `${checksum(file)}  ${file}`).join("\n") + "\n");
 console.log("\nBuilt", files.join(", "), "in", out);
-console.log("sha256 banger.mjs:", createHash("sha256").update(built).digest("hex"));
-if (tags.includes(tag))
-  console.log(
-    "\nNote: " + tag + " already exists. Delete or choose a new major version before tagging.",
-  );
-console.log("\n" + lines.join("\n"));
-console.log(
-  "\nThen check: npx -y github:samanx10/banger#" + tag + " --version  (expect Banger UI " + version + ")",
-);
+console.log(readFileSync(join(out, "SHA256SUMS"), "utf8"));
+if (!options.publish) process.exit(0);
+
+// Never move a published tag.
+const remote = git("ls-remote", "--tags", "origin", "refs/tags/" + tag).split("\n").filter(Boolean);
+const exists = remote.length > 0;
+if (exists) {
+  for (const file of files) {
+    const published = execFileSync("git", ["show", `${tag}:${file}`]);
+    if (!published.equals(readFileSync(join(out, file))))
+      throw Error(`${tag} already exists with different ${file}. Bump the patch version.`);
+  }
+} else {
+  if (git("tag", "-l", tag) === tag)
+    throw Error(`${tag} exists locally but not on origin. Refusing to replace it.`);
+  const index = join(out, ".release-index");
+  const env = { ...process.env, GIT_INDEX_FILE: index };
+  const indexed = (...args) => execFileSync("git", args, { encoding: "utf8", env }).trim();
+  try {
+    indexed("read-tree", "--empty");
+    for (const file of files) {
+      const hash = git("hash-object", "-w", "--no-filters", join(out, file));
+      indexed("update-index", "--add", "--cacheinfo", file === "banger.mjs" ? "100755" : "100644", hash, file);
+    }
+    const tree = indexed("write-tree");
+    const tags = git("tag", "-l", "cli-v*").split("\n").filter(Boolean);
+    const previous = tags.filter((name) => /^cli-v\d+(?:\.\d+){0,2}$/.test(name))
+      .sort((a, b) => {
+        const x = a.slice(5).split(".").map(Number);
+        const y = b.slice(5).split(".").map(Number);
+        for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0);
+        return 0;
+      }).at(-1);
+    const commit = git("commit-tree", tree, ...(previous ? ["-p", git("rev-parse", `${previous}^{commit}`)] : []), "-m", `Banger CLI ${version}`);
+    git("tag", "-a", tag, commit, "-m", `Banger CLI ${version}`);
+    git("push", "origin", `refs/tags/${tag}:refs/tags/${tag}`);
+  } finally {
+    rmSync(index, { force: true });
+  }
+}
+
+const assets = [...files, "SHA256SUMS"].map((file) => join(out, file));
+const release = spawnSync("gh", ["release", "view", tag, "--json", "tagName"], { encoding: "utf8" });
+if (release.error) throw release.error;
+if (release.status === 0) {
+  const downloaded = mkdtempSync(join(tmpdir(), "banger-existing-release-"));
+  try {
+    gh("release", "download", tag, "--dir", downloaded);
+    for (const file of [...files, "SHA256SUMS"])
+      if (!existsSync(join(downloaded, file)) || !readFileSync(join(downloaded, file)).equals(readFileSync(join(out, file))))
+        throw Error(`${tag} GitHub Release has missing or different ${file}. Refusing to overwrite it.`);
+    console.log(`${tag} and its GitHub Release already match. Nothing to publish.`);
+  } finally {
+    rmSync(downloaded, { recursive: true, force: true });
+  }
+} else if (release.stderr.includes("release not found")) {
+  gh("release", "create", tag, ...assets, "--title", `Banger CLI ${version}`, "--notes", `Install with npx -y github:samanx10/banger#${tag}`);
+  console.log(`Published ${tag}.`);
+} else {
+  throw Error(`Could not inspect GitHub Release for ${tag}: ${release.stderr}`);
+}

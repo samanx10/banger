@@ -23,7 +23,7 @@ time you ask for UI. You can skip the design jargon and get straight to what peo
 With Node.js 22+, npm and Git installed, run this in your project folder:
 
 ```sh
-npx github:samanx10/banger#cli-v3.1
+npx github:samanx10/banger#cli-v3.1.1
 ```
 
 From your home folder instead, it asks whether to install for all projects, for a project path you type, or to
@@ -83,12 +83,12 @@ a passing review and flags placeholder content as it’s written. [More about st
 ## Update
 
 ```sh
-npx github:samanx10/banger#cli-v3.1 update
+npx github:samanx10/banger#cli-v3.1.1 update
 ```
 
 Use the same scope you installed with (add `--global` if you used it). Files you haven’t changed are updated; files
 you edited are kept and listed. Your cross-project learnings in `~/.banger/learnings.md` are never touched. See what
-changed in the [changelog](CHANGELOG.md). This is version 3.1.0.
+changed in the [changelog](CHANGELOG.md). Use `--no-strict` in the same scope to remove Banger hooks while keeping the kit.
 
 **Coming from v1, v2 or v3?** Run `update` in the same scope, then `doctor`. Older versions installed a `.banger/`
 folder (v1) or other skill copies; `doctor` lists any old Banger files it finds so you can remove them.
@@ -96,7 +96,7 @@ folder (v1) or other skill copies; `doctor` lists any old Banger files it finds 
 ## Uninstall
 
 ```sh
-npx github:samanx10/banger#cli-v3.1 uninstall
+npx github:samanx10/banger#cli-v3.1.1 uninstall
 ```
 
 It removes the kit, roles, commands and the Banger blocks. Your own text, your code, your project’s `design/`,
@@ -105,7 +105,7 @@ It removes the kit, roles, commands and the Banger blocks. Your own text, your c
 
 ## Troubleshooting
 
-Start with `npx github:samanx10/banger#cli-v3.1 doctor`. It changes nothing and tells you what’s missing.
+Start with `npx github:samanx10/banger#cli-v3.1.1 doctor`. It changes nothing and tells you what’s missing.
 
 - **The agent ignores Banger:** start a new session. Still nothing? Say “Read `.agents/skills/banger-ui/SKILL.md`
   and follow it.”

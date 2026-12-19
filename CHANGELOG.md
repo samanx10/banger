@@ -5,6 +5,14 @@ All notable changes to Banger are listed here. The format follows
 [Semantic Versioning](https://semver.org/). Each release is installed from its git tag,
 for example `npx github:samanx10/banger#cli-v3.1`.
 
+## [3.1.1] - 2026-12-19
+
+- Resolve macOS path aliases when checking UI edits and critic permissions.
+- Respect custom provider config directories during global setup.
+- Remove Banger hooks with `--no-strict` while keeping the installed kit.
+- Support byte range requests in the video walkthrough.
+- Leave training crawler policy to Cloudflare and list search and user fetchers explicitly.
+
 ## [3.1.0] - 2026-12-15
 
 A reliability release based on a full audit of the kit, installer, docs and site.

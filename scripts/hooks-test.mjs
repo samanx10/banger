@@ -3,7 +3,7 @@
 // Run: node scripts/hooks-test.mjs        (temp dir: $HOOKS_TEST_TMP or the OS temp dir)
 import { strict as assert } from 'node:assert';
 import { spawnSync, execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, cpSync, rmSync, utimesSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, cpSync, rmSync, utimesSync, symlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -435,6 +435,26 @@ test('script: UI_HOOKS=off disables everything', () => {
 });
 
 // ===================== 8. Paths: kit stays unchanged, no PROGRESS_LOG =====================
+test('paths: symlinked cwd and file paths still count UI changes', () => {
+  const r = makeRepo();
+  const alias = join(TMP, `alias-${n}`);
+  symlinkSync(r.root, alias, 'dir');
+  const viaAlias = { ...r, root: alias };
+  startSession(viaAlias);
+  put(r, 'design/TRACK', 'standard\n');
+  agentWrite(viaAlias, 'src/App.tsx', bigTsx, 10);
+  assert.ok(blocked(run(r, 'claude', 'gate', { stop_hook_active: false })));
+});
+test('paths: symlinked review path is recognized by the critic lock', () => {
+  const r = makeRepo();
+  const alias = join(TMP, `alias-${n}`);
+  symlinkSync(r.root, alias, 'dir');
+  const viaAlias = { ...r, root: alias };
+  const allowed = run(viaAlias, 'claude', 'pre', { tool_name: 'Write', agent_type: 'design-critic', tool_input: { file_path: join(alias, 'reviews/critic-round-1.md'), content: 'x' } });
+  assert.ok(!denied(allowed), allowed.out);
+  const blockedWrite = run(viaAlias, 'claude', 'pre', { tool_name: 'Write', agent_type: 'design-critic', tool_input: { file_path: join(alias, 'src/App.tsx'), content: 'x' } });
+  assert.ok(denied(blockedWrite), blockedWrite.out);
+});
 test('paths: state is kept in .git/banger, never inside the installed kit', () => {
   const r = makeRepo(); startSession(r); put(r, 'design/TRACK', 'standard\n');
   agentWrite(r, 'src/App.tsx', bigTsx, 10);

@@ -152,7 +152,10 @@ function detectTools(root, global) {
   const all = Object.keys(TOOLS);
   if (!global) return all;
   const found = all.filter(
-    (tool) => existsSync(join(root, "." + tool)) || onPath(BINARIES[tool]),
+    (tool) => existsSync(join(root, "." + tool)) ||
+      (tool === "claude" && !!process.env.CLAUDE_CONFIG_DIR && existsSync(process.env.CLAUDE_CONFIG_DIR)) ||
+      (tool === "codex" && !!process.env.CODEX_HOME && existsSync(process.env.CODEX_HOME)) ||
+      onPath(BINARIES[tool]),
   );
   return found.length ? found : all;
 }
@@ -318,14 +321,18 @@ function codexHome() {
     ? resolve(process.env.CODEX_HOME)
     : join(realpathSync(homedir()), ".codex");
 }
-function locate(root, rel) {
-  return rel.startsWith(".codex/prompts/")
+function locate(root, rel, global = false) {
+  return (global && rel.startsWith(".codex/")) || rel.startsWith(".codex/prompts/")
     ? safePath(codexHome(), rel.slice(".codex/".length))
+    : global && rel.startsWith(".claude/") && process.env.CLAUDE_CONFIG_DIR
+      ? safePath(resolve(process.env.CLAUDE_CONFIG_DIR), rel.slice(".claude/".length))
     : safePath(root, rel);
 }
 
 // Resolves a path under root and refuses symlinks, links and non-files.
 function safePath(root, rel) {
+  if (lstatSync(root, { throwIfNoEntry: false })?.isSymbolicLink())
+    throw Error("Refusing to write through the symlink " + root + ". No files written.");
   const path = resolve(root, rel);
   const fromRoot = relative(root, path);
   if (fromRoot.startsWith("..") || resolve(root, fromRoot) !== path)
@@ -416,7 +423,7 @@ function plan(B, ctx) {
   const files = {};
   const pending = {};
   for (const [rel, data] of targets) {
-    const path = locate(root, rel);
+    const path = locate(root, rel, global);
     const old = readText(path);
     const hash = sha(data);
     files[rel] = hash;
@@ -430,7 +437,7 @@ function plan(B, ctx) {
       actions.push({ type: "customised", rel });
     }
     else {
-      const newPath = locate(root, rel + NEW);
+      const newPath = locate(root, rel + NEW, global);
       const previous = readText(newPath);
       pending[rel] = hash;
       actions.push({ type: "conflict", rel, path: newPath, data, old: previous });
@@ -443,7 +450,7 @@ function plan(B, ctx) {
       : [];
   for (const rel of before) {
     if (targets.has(rel)) continue;
-    const path = locate(root, rel);
+    const path = locate(root, rel, global);
     const old = readText(path);
     if (old === null) continue;
     if (knownHashes(B, manifest, rel).includes(sha(old)) || sha(old) === sha(allTargets(B)[rel] ?? ""))
@@ -452,7 +459,7 @@ function plan(B, ctx) {
   }
   for (const rel of Object.keys(manifest?.pending ?? {})) {
     if (pending[rel]) continue;
-    const path = locate(root, rel + NEW);
+    const path = locate(root, rel + NEW, global);
     if (existsSync(path)) actions.push({ type: "remove", rel: rel + NEW, path, quiet: true });
   }
 
@@ -460,7 +467,7 @@ function plan(B, ctx) {
   if (!kitOnly) {
     const instructions = global ? B.pointer.replace(KIT, "~/" + KIT) : B.pointer;
     for (const [rel] of ruleFiles(global, tools)) {
-      const path = safePath(root, rel);
+      const path = locate(root, rel, global);
       const old = readText(path);
       const data = updatePointer(old ?? "", instructions, global);
       pointers.push(rel);
@@ -474,7 +481,7 @@ function plan(B, ctx) {
   if (strict)
     for (const [rel, text] of Object.entries(B.settings)) {
       if (!tools.includes(toolOf(rel))) continue;
-      const path = safePath(root, rel);
+      const path = locate(root, rel, global);
       const old = readText(path);
       let user = {};
       try {
@@ -495,6 +502,24 @@ function plan(B, ctx) {
           old,
         });
     }
+  else if (manifest?.strict) {
+    for (const rel of manifest.settings ?? []) {
+      const path = locate(root, rel, global);
+      const old = readText(path);
+      if (old === null) continue;
+      let user;
+      try {
+        user = JSON.parse(old);
+      } catch {
+        throw Error("Cannot remove quality hooks from " + rel + ": it is not valid JSON. No files written.");
+      }
+      const data = unmergeHooks(user);
+      if (data === user) continue;
+      if (!Object.keys(data).length && manifest.createdSettings?.includes(rel))
+        actions.push({ type: "remove", rel, path });
+      else actions.push({ type: "settings-unmerge", rel, path, data: JSON.stringify(data, null, 2) + "\n", old });
+    }
+  }
 
   const next = {
     name: "banger-ui",
@@ -506,8 +531,8 @@ function plan(B, ctx) {
     installedAt: manifest?.installedAt ?? new Date().toISOString(),
     files,
     pointers,
-    settings: [...new Set([...(manifest?.settings ?? []), ...settings])],
-    createdSettings,
+    settings: strict ? [...new Set([...(manifest?.settings ?? []), ...settings])] : [],
+    createdSettings: strict ? createdSettings : [],
     pending,
   };
   return { actions, manifest: next };
@@ -517,7 +542,7 @@ const comparable = (manifest) => manifest && JSON.stringify({ ...manifest, insta
 
 function apply(root, actions, manifest, previous) {
   const writes = actions.filter((a) =>
-    ["add", "update", "conflict", "pointer", "settings"].includes(a.type),
+    ["add", "update", "conflict", "pointer", "settings", "settings-unmerge"].includes(a.type),
   );
   for (const action of writes) writeFile(action.path, action.data, action.old);
   for (const action of actions.filter((a) => a.type === "remove")) {
@@ -558,6 +583,7 @@ function summarise(actions, verbose) {
       lines.push("    " + a.type + " " + a.rel);
   for (const a of of("pointer")) lines.push((a.old === null ? "  Add pointer " : "  Update pointer ") + a.rel);
   for (const a of of("settings")) lines.push("  Merge quality hooks into " + a.rel);
+  for (const a of of("settings-unmerge")) lines.push("  Remove Banger hooks from " + a.rel);
   for (const a of of("conflict"))
     lines.push("  Kept your edits: " + a.rel + "  (new version saved as " + a.rel + NEW + ")");
   for (const a of of("kept"))
@@ -613,8 +639,11 @@ async function latestVersion() {
 }
 
 function installCommand(version, sub = "") {
-  const [major, minor] = version.split(".");
-  return "npx github:" + REPO + "#cli-v" + major + (minor !== "0" ? "." + minor : "") + (sub ? " " + sub : "");
+  const [major, minor, patch] = version.split(".");
+  const tag = Number(major) > 3 || (Number(major) === 3 && (Number(minor) > 1 || (Number(minor) === 1 && Number(patch) >= 1)))
+    ? version
+    : major + (minor !== "0" ? "." + minor : "");
+  return "npx github:" + REPO + "#cli-v" + tag + (sub ? " " + sub : "");
 }
 
 async function doctor(B, options, cli) {
@@ -666,9 +695,9 @@ async function doctor(B, options, cli) {
       for (const tool of Object.keys(TOOLS)) {
         const roles = Object.keys(B.files).filter((r) => r.startsWith("." + tool + "/agents/"));
         const commands = Object.keys(B.files).filter((r) => new RegExp("^\\." + tool + "/(commands|prompts)/").test(r));
-        const count = (list) => list.filter((r) => existsSync(locate(root, r))).length;
+        const count = (list) => list.filter((r) => existsSync(locate(root, r, global))).length;
         const rule = ruleFiles(global, Object.keys(TOOLS)).find(([, t]) => t === tool)[0];
-        const pointer = (readText(resolve(root, rule)) ?? "").includes("<!-- banger-ui:v2 -->");
+        const pointer = (readText(locate(root, rule, global)) ?? "").includes("<!-- banger-ui:v2 -->");
         const parts = [
           (pointer ? "pointer in " : "no pointer in ") + rule,
           "roles " + count(roles) + "/" + roles.length,
@@ -681,7 +710,7 @@ async function doctor(B, options, cli) {
           const settings = Object.keys(B.settings).find((r) => toolOf(r) === tool);
           if (settings)
             parts.push(
-              (readText(resolve(root, settings)) ?? "").includes("banger-ui/.ui-hooks/")
+              (readText(locate(root, settings, global)) ?? "").includes("banger-ui/.ui-hooks/")
                 ? "hooks merged"
                 : "hooks missing",
             );
@@ -719,7 +748,7 @@ async function doctor(B, options, cli) {
         "  Grok Build: no native Banger files (its agent folders are not verified); uses the AGENTS.md pointer if it reads one · " +
           (onPath("grok") ? "installed on PATH" : "not on PATH"),
       );
-      const pendingFiles = Object.keys(manifest?.pending ?? {}).filter((r) => existsSync(locate(root, r + NEW)));
+      const pendingFiles = Object.keys(manifest?.pending ?? {}).filter((r) => existsSync(locate(root, r + NEW, global)));
       if (pendingFiles.length) {
         console.log("  New versions waiting for your review (compare, merge, then delete the .banger-new file):");
         for (const rel of pendingFiles) console.log("    " + rel + NEW);
@@ -778,7 +807,7 @@ async function uninstall(B, target, options, cli) {
   for (const rel of candidates) {
     // Codex prompts are shared with the global install; leave them to it.
     if (sharedPrompts && rel.startsWith(".codex/prompts/")) continue;
-    const path = locate(root, rel);
+    const path = locate(root, rel, global);
     const text = readText(path);
     if (text === null) continue;
     const known = knownHashes(B, manifest, rel);
@@ -786,13 +815,13 @@ async function uninstall(B, target, options, cli) {
     (known.includes(sha(text)) ? remove : kept).push({ rel, path });
   }
   for (const rel of Object.keys(manifest?.pending ?? {})) {
-    const path = locate(root, rel + NEW);
+    const path = locate(root, rel + NEW, global);
     if (existsSync(path)) remove.push({ rel: rel + NEW, path });
   }
   const writes = [];
   const deletes = [];
   for (const [rel] of ruleFiles(global, Object.keys(TOOLS))) {
-    const path = safePath(root, rel);
+    const path = locate(root, rel, global);
     const old = readText(path);
     if (old === null || !old.includes("<!-- banger-ui:")) continue;
     const data = stripPointer(old);
@@ -801,7 +830,7 @@ async function uninstall(B, target, options, cli) {
     else writes.push({ rel, path, data, old, label: "Remove the Banger block from " });
   }
   for (const rel of Object.keys(B.settings)) {
-    const path = safePath(root, rel);
+    const path = locate(root, rel, global);
     const old = readText(path);
     if (old === null) continue;
     let user;
@@ -859,6 +888,7 @@ async function main(B, cli = false) {
       verbose: flag,
       "kit-only": flag,
       strict: flag,
+      "no-strict": flag,
       yes: { ...flag, short: "y" },
       ...(!cli && { apply: flag }),
     },
@@ -882,6 +912,7 @@ async function main(B, cli = false) {
         "  --cwd <folder>     Choose an existing project from anywhere",
         "  --kit-only         Leave AGENTS.md, CLAUDE.md and GEMINI.md alone (roles and commands still install)",
         "  --strict           Also install the optional quality hooks (merged into tool settings)",
+        "  --no-strict        Remove installed quality hooks on update",
         "  --dry-run          Show changes without writing (also --preview)",
         "  --yes              With doctor: remove unchanged files left by Banger v1–v3",
         "  --verbose          List every changed file",
@@ -903,6 +934,8 @@ async function main(B, cli = false) {
     );
   if (options.global && options.cwd !== undefined)
     throw Error("Choose either --cwd or --global.");
+  if (options.strict && options["no-strict"])
+    throw Error("Choose either --strict or --no-strict.");
   const preview = options.preview || options["dry-run"];
   if (!cli && options.apply && preview)
     throw Error("Choose either --apply or --dry-run.");
@@ -914,7 +947,7 @@ async function main(B, cli = false) {
   const { root, global, home } = target;
   const manifest = readManifest(root);
   const updating = command === "update";
-  const strict = !!options.strict || !!manifest?.strict;
+  const strict = options["no-strict"] ? false : !!options.strict || !!manifest?.strict;
   const kitOnly = updating && !options["kit-only"] ? !!manifest?.kitOnly : !!options["kit-only"];
   const tools = detectTools(root, global);
   const writing = !preview && (cli || options.apply);

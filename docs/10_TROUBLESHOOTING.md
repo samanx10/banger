@@ -1,6 +1,6 @@
 # 10 — Troubleshooting
 
-Start with `npx github:samanx10/banger#cli-v3.1 doctor`. It writes nothing, and it says what's missing and how to fix it.
+Start with `npx github:samanx10/banger#cli-v3.1.1 doctor`. It writes nothing, and it says what's missing and how to fix it.
 
 ---
 

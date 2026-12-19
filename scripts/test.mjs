@@ -12,6 +12,7 @@ import {
   readdirSync,
   rmSync,
   statSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -275,6 +276,68 @@ test("--strict merges hooks into existing settings", () => {
   run("uninstall");
   assert.deepEqual(JSON.parse(read(project, ".claude/settings.json")), mine);
   assert.ok(!existsSync(join(project, ".codex/hooks.json")));
+});
+
+test("--no-strict removes only Banger hooks and keeps user settings", () => {
+  const project = folder("no-strict");
+  const run = runner(fixture, project);
+  mkdirSync(join(project, ".claude"));
+  const mine = { permissions: { allow: ["Bash(ls)"] }, hooks: { Stop: [{ hooks: [{ type: "command", command: "echo mine" }] }] } };
+  writeFileSync(join(project, ".claude/settings.json"), JSON.stringify(mine));
+  run("--strict");
+  assert.match(run("update", "--no-strict", "--dry-run"), /Remove Banger hooks/);
+  assert.ok(existsSync(join(project, KIT, ".ui-hooks/ui-hooks.mjs")));
+  run("update", "--no-strict");
+  assert.deepEqual(JSON.parse(read(project, ".claude/settings.json")), mine);
+  assert.ok(!existsSync(join(project, ".codex/hooks.json")));
+  assert.ok(!existsSync(join(project, ".gemini/settings.json")));
+  assert.ok(!existsSync(join(project, KIT, ".ui-hooks/ui-hooks.mjs")));
+  assert.equal(JSON.parse(read(project, MANIFEST)).strict, false);
+  assert.match(run("update"), /already up to date/);
+  fails(() => run("--strict", "--no-strict"), /either --strict or --no-strict/);
+});
+
+test("--no-strict stops safely on malformed settings", () => {
+  const project = folder("no-strict-malformed");
+  const run = runner(fixture, project);
+  run("--strict");
+  writeFileSync(join(project, ".claude/settings.json"), "{ invalid");
+  fails(() => run("update", "--no-strict"), /not valid JSON.*No files written/);
+  assert.ok(existsSync(join(project, KIT, ".ui-hooks/ui-hooks.mjs")));
+  assert.equal(JSON.parse(read(project, MANIFEST)).strict, true);
+});
+
+test("global install uses custom Claude and Codex config locations", () => {
+  const home = folder("custom-config-home");
+  const claude = folder("custom-claude");
+  const codex = folder("custom-codex");
+  const run = runner(fixture, home, home, { CLAUDE_CONFIG_DIR: claude, CODEX_HOME: codex });
+  run("--global", "--strict");
+  assert.ok(existsSync(join(claude, "agents/ui-builder.md")));
+  assert.ok(existsSync(join(claude, "settings.json")));
+  assert.ok(existsSync(join(codex, "prompts/banger-fixture.md")));
+  assert.ok(existsSync(join(codex, "agents/ui-builder.toml")));
+  assert.ok(existsSync(join(codex, "hooks.json")));
+  assert.ok(!existsSync(join(home, ".claude")));
+  assert.ok(!existsSync(join(home, ".codex/prompts")));
+  assert.match(run("update", "--global"), /already up to date/);
+  run("update", "--global", "--no-strict");
+  assert.ok(!existsSync(join(claude, "settings.json")));
+  assert.ok(!existsSync(join(codex, "hooks.json")));
+  run("uninstall", "--global");
+  assert.ok(!existsSync(join(claude, "agents/ui-builder.md")));
+  assert.ok(!existsSync(join(codex, "prompts/banger-fixture.md")));
+  assert.ok(!existsSync(join(codex, "agents/ui-builder.toml")));
+});
+
+test("installer refuses symlinked custom config paths", () => {
+  const home = folder("linked-config-home");
+  const actual = folder("linked-config-real");
+  const linked = join(home, "linked-claude");
+  symlinkSync(actual, linked, "dir");
+  const run = runner(fixture, home, home, { CLAUDE_CONFIG_DIR: linked });
+  fails(() => run("--global"), /symlink/);
+  assert.deepEqual(files(actual), []);
 });
 
 // Every hook command string (command and Codex's commandWindows) in a merged settings file.

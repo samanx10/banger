@@ -17,7 +17,7 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. npx github:samanx10/banger#cli-v3.1 --global
+        1. npx github:samanx10/banger#cli-v3.1.1 --global
         2. Asked the agent to ...
         3. ...
     validations:
@@ -63,7 +63,7 @@ body:
     id: doctor
     attributes:
       label: "`banger doctor` output"
-      description: Run `npx github:samanx10/banger#cli-v3.1 doctor` (add `--global` if you installed globally) and paste the full output.
+      description: Run `npx github:samanx10/banger#cli-v3.1.1 doctor` (add `--global` if you installed globally) and paste the full output.
       render: text
     validations:
       required: true

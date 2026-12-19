@@ -2,25 +2,14 @@ import type { MetadataRoute } from "next";
 import { absolute } from "./search";
 export const dynamic = "force-static";
 
-// Banger is built for coding agents and publishes /llms.txt, so AI crawlers
-// and agent fetchers are welcome. Cloudflare's managed robots.txt must be off
-// in the dashboard, or it prepends rules that block these bots.
+// Cloudflare manages training crawler rules. Keep search and user fetchers explicit.
 const agents = [
-  "ClaudeBot",
   "Claude-User",
   "Claude-SearchBot",
-  "anthropic-ai",
-  "GPTBot",
   "OAI-SearchBot",
   "ChatGPT-User",
-  "Google-Extended",
-  "GoogleOther",
   "PerplexityBot",
   "Perplexity-User",
-  "Applebot-Extended",
-  "CCBot",
-  "meta-externalagent",
-  "Amazonbot",
   "DuckAssistBot",
   "MistralAI-User",
 ];
