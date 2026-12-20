@@ -1,0 +1,109 @@
+.page {
+  padding-bottom: 56px;
+}
+
+.eyebrow,
+.sectionLabel,
+.statusHead {
+  color: var(--muted, #52645c);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.page h1 {
+  margin-bottom: 20px;
+}
+
+.lead {
+  max-width: 660px;
+  font-size: clamp(19px, 2.5vw, 24px);
+  line-height: 1.45;
+}
+
+.status {
+  margin: 52px 0 70px;
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--surface, #f4f7f0);
+}
+
+.statusHead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.signal {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status h2 {
+  margin: 18px 0 10px;
+  font-size: clamp(30px, 4vw, 44px);
+}
+
+.status p {
+  max-width: 590px;
+}
+
+.section {
+  border-top: 1px solid var(--rule);
+  padding: 20px 0 42px;
+}
+
+.section h2 {
+  margin: 14px 0 20px;
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+.section p + p,
+.section ul + p {
+  margin-top: 18px;
+}
+
+.section ul {
+  padding-left: 1.3em;
+}
+
+.section li {
+  padding-left: 0.25em;
+  margin: 9px 0;
+}
+
+.tableScroll {
+  margin-top: 24px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.table th,
+.table td {
+  min-width: 100px;
+  padding: 11px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  background: var(--surface, #f4f7f0);
+  font-weight: 700;
+}
+
+.runId {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted, #52645c);
+  font-size: 12px;
+}

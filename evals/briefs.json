@@ -1,0 +1,8 @@
+[
+  {"id":"G1","archetype":"B2B SaaS app","prompt":"A shared inbox for a 5-person support team: assign, reply, tag, see who's handling what. Desktop-first; must handle 500+ conversations."},
+  {"id":"G2","archetype":"Dashboard","prompt":"A sales dashboard for a 3-branch bakery chain: which products sell best by branch and week, what's trending down, what to bake more of tomorrow. Mostly viewed on a phone at 6am."},
+  {"id":"G3","archetype":"Landing + pricing","prompt":"A landing page with pricing for a privacy-friendly website analytics tool for small businesses. Free and paid plans. Must feel trustworthy, not salesy."},
+  {"id":"G4","archetype":"Consumer mobile-first","prompt":"A habit tracker for students preparing for competitive exams in India: daily study goals, streaks that forgive missed days, share progress with a study buddy on WhatsApp."},
+  {"id":"G5","archetype":"Fintech flow","prompt":"Send money to a contact: choose contact, amount (INR), note, review, confirm with PIN, receipt. Include failure and pending states."},
+  {"id":"G6","archetype":"AI-native","prompt":"A research assistant that answers questions from uploaded PDFs with citations, lets users edit and export answers, and shows what the AI did. Include streaming, stop, regenerate, and feedback."}
+]

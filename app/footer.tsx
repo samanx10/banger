@@ -9,6 +9,7 @@ export default function Footer() {
       <nav aria-label="Site">
         <a href="/library/">Library</a>
         <a href="/changelog/">Changelog</a>
+        <a href="/benchmarks/">Benchmarks</a>
         <a href="/privacy/">Privacy</a>
         <a href={repo}>GitHub ↗</a>
         <a href={repo + "/blob/main/LICENSE"}>MIT License ↗</a>
