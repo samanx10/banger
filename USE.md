@@ -9,7 +9,7 @@ Read [Your first project](docs/01_YOUR_FIRST_PROJECT.md) first.
 In your project folder, with Node.js 22+ and Git:
 
 ```sh
-npx github:samanx10/banger#cli-v3.1.1
+npx github:samanx10/banger#cli-v3.2.0
 ```
 
 Add `--global` to use it in every project on this computer. Then start a **fresh** session in your coding agent.
@@ -102,7 +102,7 @@ real `evidence/` screenshots, flag placeholder content, keep the critic read-onl
 `--strict`:
 
 ```sh
-npx github:samanx10/banger#cli-v3.1.1 --strict
+npx github:samanx10/banger#cli-v3.2.0 --strict
 ```
 
 Hooks are optional and fail open: a broken hook never blocks your edits, so run `doctor` to check they can run. To
@@ -118,9 +118,9 @@ no design knowledge needed. The agent treats your answers as a hint; your users'
 ## Keep it current
 
 ```sh
-npx github:samanx10/banger#cli-v3.1.1 update     # get the latest; keeps files you edited
-npx github:samanx10/banger#cli-v3.1.1 doctor     # check the install
-npx github:samanx10/banger#cli-v3.1.1 uninstall  # remove it
+npx github:samanx10/banger#cli-v3.2.0 update     # get the latest; keeps files you edited
+npx github:samanx10/banger#cli-v3.2.0 doctor     # check the install
+npx github:samanx10/banger#cli-v3.2.0 uninstall  # remove it
 ```
 
 Something wrong? [Troubleshooting](docs/10_TROUBLESHOOTING.md) · [FAQ](docs/11_FAQ.md) · [Glossary](docs/12_GLOSSARY.md)

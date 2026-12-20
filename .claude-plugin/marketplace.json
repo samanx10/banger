@@ -1,0 +1,14 @@
+{
+  "name": "banger",
+  "description": "UI design and frontend workflows",
+  "owner": {
+    "name": "Banger"
+  },
+  "plugins": [
+    {
+      "name": "banger-ui",
+      "source": "./plugins/banger-ui",
+      "description": "Design, build, review, and verify user interfaces with Banger."
+    }
+  ]
+}

@@ -33,4 +33,10 @@ jobs:
       - name: Build, verify and publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/release.mjs --publish
+        run: node scripts/release.mjs --out dist --publish
+      - name: Save npm tarball
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-tarball
+          path: dist/*.tgz
+          if-no-files-found: error

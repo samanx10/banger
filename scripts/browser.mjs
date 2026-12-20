@@ -123,7 +123,7 @@ try {
     /name: taste-engine/,
   );
   await page.keyboard.press("Escape");
-  const command = "npx github:samanx10/banger#cli-v3.1.1";
+  const command = "npx github:samanx10/banger#cli-v3.2.0";
   await page.getByText(command, { exact: true }).click();
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
@@ -132,7 +132,7 @@ try {
   await page.getByText("Copy agent prompt").click();
   assert.match(
     await page.evaluate(() => navigator.clipboard.readText()),
-    /npx github:samanx10\/banger#cli-v3.1.1 --dry-run/,
+    /npx github:samanx10\/banger#cli-v3.2.0 --dry-run/,
   );
   const scope = page.getByRole("group", { name: "Install location" });
   await scope.getByText("This device").click();

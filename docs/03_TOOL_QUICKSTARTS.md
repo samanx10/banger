@@ -1,14 +1,14 @@
 # 03 — Tool Quickstarts
 
 The same install works for every tool. This page says what each tool gets, how to start, and which optional extras
-to add. Install first ([02](02_INSTALL_AND_SETUP.md)): `npx github:samanx10/banger#cli-v3.1.1`
+to add. Install first ([02](02_INSTALL_AND_SETUP.md)): `npx github:samanx10/banger#cli-v3.2.0`
 
 | Tool | Reads Banger from | Roles | Commands |
 |---|---|---|---|
 | Claude Code | `CLAUDE.md` | `.claude/agents/` | `/banger`, `/banger-quick`, `/banger-critique`, `/banger-retro` |
 | Codex | `AGENTS.md` and `.agents/skills/` | `.codex/agents/` | `/prompts:banger` and the others (see below) |
 | Gemini CLI | `GEMINI.md` and `.agents/skills/` | `.gemini/agents/` | `/banger`, `/banger-quick`, `/banger-critique`, `/banger-retro` |
-| Cursor, Copilot, Windsurf, others | `AGENTS.md` | Ask by name | Say "Use Banger to …" |
+| Cursor, GitHub Copilot, Windsurf, OpenCode | `AGENTS.md` and `.agents/skills/` | Ask by name | Say "Use Banger to …" |
 
 ---
 
@@ -47,15 +47,29 @@ In Gemini CLI the critic's tool list has no write, edit or shell tools, so it re
 saves it to `reviews/`. Strict mode's role lock works only in Claude Code, because Gemini CLI doesn't tell hooks which
 agent is running (see [17 §1](17_STRICT_MODE_AND_ADVANCED_CHECKS.md)).
 
-## Cursor, GitHub Copilot, Windsurf, OpenCode, Amp, Grok Build and others
+## Cursor, GitHub Copilot, Windsurf and OpenCode
 
-These tools read `AGENTS.md` in the project root, so the default install's Banger block reaches them. Roles and
-slash commands aren't installed for them.
+These tools support project `AGENTS.md`, so the default install's Banger block reaches them. The kit is also in the
+shared `.agents/skills/banger-ui/` directory. The installer detects these tools when it finds their command or config
+folder, and reports them in the install summary and `doctor`. It does not create native roles or commands for them.
 
 1. Open the project and start a new chat.
 2. Say "Use Banger to build a pricing page". If the agent doesn't seem to know Banger, start with "Read
    `.agents/skills/banger-ui/SKILL.md` and follow it."
 3. Ask for roles by name: "Now act as Banger's design-critic for the latest round, in a fresh chat."
+
+For a project install, check that `AGENTS.md` contains the Banger block and
+`.agents/skills/banger-ui/SKILL.md` exists. For a global install, open a project with an `AGENTS.md` pointer or
+explicitly invoke the skill. `doctor` reports presence of a provider, not that its current chat loaded the skill.
+
+See [Cursor's Agent Skills announcement](https://cursor.com/changelog/2-4),
+[GitHub Copilot's instructions reference](https://docs.github.com/en/copilot/reference/customization-cheat-sheet),
+and [OpenCode's instructions guide](https://opencode.ai/docs/instructions/) for each tool's discovery behavior.
+
+## Amp, Grok Build and others
+
+If an agent reads `AGENTS.md`, use the same prompt above. Banger does not verify native role or command support for
+these tools.
 
 Grok Build also reads Claude Code's files (`CLAUDE.md`, `.claude/`), so the Claude Code roles may work there.
 We haven't tested this.

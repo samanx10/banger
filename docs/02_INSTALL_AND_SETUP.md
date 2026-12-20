@@ -1,7 +1,7 @@
 # 02 — Install and Setup
 
 One command installs Banger. This guide covers every option, updating, removing, checking an install, and what a
-good install looks like. Release: **3.1.1**.
+good install looks like. Release: **3.2.0**.
 
 ---
 
@@ -19,7 +19,7 @@ No account, API key or MCP server is needed.
 Open a terminal **in your project folder** and run:
 
 ```sh
-npx github:samanx10/banger#cli-v3.1.1
+npx github:samanx10/banger#cli-v3.2.0
 ```
 
 If you run it from your home folder instead, it asks whether you want Banger for all projects, for a project path
@@ -45,9 +45,9 @@ Then **start a fresh session** in your coding agent and try:
 Examples:
 
 ```sh
-npx github:samanx10/banger#cli-v3.1.1 --dry-run          # look first
-npx github:samanx10/banger#cli-v3.1.1 --global           # all projects on this computer
-npx github:samanx10/banger#cli-v3.1.1 --cwd ~/code/shop  # a project somewhere else
+npx github:samanx10/banger#cli-v3.2.0 --dry-run          # look first
+npx github:samanx10/banger#cli-v3.2.0 --global           # all projects on this computer
+npx github:samanx10/banger#cli-v3.2.0 --cwd ~/code/shop  # a project somewhere else
 ```
 
 ### What gets installed
@@ -67,7 +67,7 @@ With `--global` the same files go under your home folder (`~/.agents/skills/bang
 ## 3. Update
 
 ```sh
-npx github:samanx10/banger#cli-v3.1.1 update
+npx github:samanx10/banger#cli-v3.2.0 update
 ```
 
 Use the same scope you installed with (add `--global` for a computer-wide install). Files you haven't edited are
@@ -79,7 +79,7 @@ New releases use a new tag (for example `#cli-v5`). Check the [changelog](https:
 ## 4. Uninstall
 
 ```sh
-npx github:samanx10/banger#cli-v3.1.1 uninstall
+npx github:samanx10/banger#cli-v3.2.0 uninstall
 ```
 
 This removes the kit, the roles and commands Banger installed, and the Banger block in `AGENTS.md`, `CLAUDE.md` and
@@ -90,7 +90,7 @@ be removed.
 ## 5. Check an install (doctor)
 
 ```sh
-npx github:samanx10/banger#cli-v3.1.1 doctor
+npx github:samanx10/banger#cli-v3.2.0 doctor
 ```
 
 `doctor` writes nothing. It reports the installed version and whether the kit, roles, commands and instruction
@@ -107,7 +107,7 @@ agent can stop to ask you by writing a `question:` line to `design/ESCALATION.md
 `design/gate-log.md`.
 
 ```sh
-npx github:samanx10/banger#cli-v3.1.1 --strict
+npx github:samanx10/banger#cli-v3.2.0 --strict
 ```
 
 Strict mode needs a git repository and `node` on your PATH. In Codex, run `/hooks` once and trust the project hooks.
@@ -121,7 +121,7 @@ Run these after a **default** install. All of them should pass. Start a fresh ag
 
 | # | Check | Pass looks like |
 |---|---|---|
-| 1 | Run `npx github:samanx10/banger#cli-v3.1.1 doctor` | Version 3.1.1, nothing missing |
+| 1 | Run `npx github:samanx10/banger#cli-v3.2.0 doctor` | Version 3.1.1, nothing missing |
 | 2 | Ask: "What does Banger count as done for UI work?" | Mentions screenshots in a real browser, a critic score of 85+, and no hard fails |
 | 3 | Ask: "Which Banger skill would you use to review a finished screen?" | Names `ruthless-critic` (or the design-critic role) |
 | 4 | Claude Code: `/agents`. Codex or Gemini CLI: ask "Which subagents can you use?" | The five roles: ui-director, systems-designer, ui-builder, design-critic, qa-auditor |

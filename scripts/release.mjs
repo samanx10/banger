@@ -136,6 +136,7 @@ const checksum = (file) => createHash("sha256").update(readFileSync(join(out, fi
 writeFileSync(join(out, "SHA256SUMS"), files.map((file) => `${checksum(file)}  ${file}`).join("\n") + "\n");
 console.log("\nBuilt", files.join(", "), "in", out);
 console.log(readFileSync(join(out, "SHA256SUMS"), "utf8"));
+execFileSync(process.execPath, ["scripts/npm-pack.mjs", "--out", out], { stdio: "inherit" });
 if (!options.publish) process.exit(0);
 
 // Never move a published tag.

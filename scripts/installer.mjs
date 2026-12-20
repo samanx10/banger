@@ -24,6 +24,12 @@ const MANIFEST = KIT + ".banger-manifest.json";
 const REPO = "samanx10/banger";
 const TOOLS = { claude: "Claude Code", codex: "Codex", gemini: "Gemini CLI" };
 const BINARIES = { claude: "claude", codex: "codex", gemini: "gemini", grok: "grok" };
+const OTHER_TOOLS = {
+  cursor: { name: "Cursor", binary: "cursor", project: [".cursor"], global: [".cursor"] },
+  copilot: { name: "GitHub Copilot", binary: "copilot", project: [".github/copilot-instructions.md"], global: [".copilot", ".config/github-copilot"] },
+  windsurf: { name: "Windsurf", binary: "windsurf", project: [".windsurf"], global: [".codeium/windsurf"] },
+  opencode: { name: "OpenCode", binary: "opencode", project: [".opencode", "opencode.json", "opencode.jsonc"], global: [".config/opencode"] },
+};
 const NEW = ".banger-new";
 
 const lf = (text) => text.replaceAll("\r\n", "\n");
@@ -158,6 +164,12 @@ function detectTools(root, global) {
       onPath(BINARIES[tool]),
   );
   return found.length ? found : all;
+}
+
+function detectOtherTools(root, global) {
+  return Object.values(OTHER_TOOLS).filter(({ binary, project, global: folders }) =>
+    onPath(binary) || (global ? folders : project).some((path) => existsSync(join(root, path))),
+  );
 }
 
 function ruleFiles(global, tools) {
@@ -627,12 +639,15 @@ const newer = (a, b) => {
 async function latestVersion() {
   if (process.env.BANGER_NO_UPDATE_CHECK) return null;
   try {
-    const response = await fetch(
-      "https://raw.githubusercontent.com/" + REPO + "/main/package.json",
-      { signal: AbortSignal.timeout(2000) },
-    );
+    const response = await fetch("https://api.github.com/repos/" + REPO + "/tags?per_page=100", {
+      headers: { Accept: "application/vnd.github+json" },
+      signal: AbortSignal.timeout(2000),
+    });
     if (!response.ok) return null;
-    return (await response.json()).version ?? null;
+    const versions = (await response.json())
+      .map(({ name }) => /^cli-v(\d+\.\d+\.\d+)$/.exec(name)?.[1])
+      .filter(Boolean);
+    return versions.reduce((latest, version) => !latest || newer(version, latest) ? version : latest, null);
   } catch {
     return null;
   }
@@ -718,6 +733,11 @@ async function doctor(B, options, cli) {
         parts.push(onPath(BINARIES[tool]) ? "installed on PATH" : "not on PATH");
         console.log("  " + TOOLS[tool] + ": " + parts.join(" · "));
       }
+      const other = detectOtherTools(root, global);
+      if (other.length)
+        console.log("  Other tools found: " + other.map(({ name }) => name).join(", ") + ". " +
+          (global ? "Open a project with Banger's AGENTS.md or invoke the shared skill." :
+            "Use the AGENTS.md pointer and shared skill; no native roles or commands installed."));
       if (manifest?.strict) {
         // Hooks fail open, so a broken hook is silent in the agent. This is the only place it shows.
         const scripts = [
@@ -964,6 +984,11 @@ async function main(B, cli = false) {
     console.log("Found an install without a manifest (Banger 3 or older). Files you have not edited will be updated.");
   if (global && tools.length < 3)
     console.log("Tools found:", tools.map((t) => TOOLS[t]).join(", "));
+  const other = detectOtherTools(root, global);
+  if (other.length)
+    console.log("Other tools found:", other.map(({ name }) => name).join(", "));
+  if (!global && other.length && !kitOnly)
+    console.log("  Cursor, Copilot, Windsurf and OpenCode use the AGENTS.md pointer and shared skill. No native roles or commands are installed for them.");
   for (const line of summarise(actions, options.verbose)) console.log(line);
   if (!global && actions.some((a) => ["add", "update"].includes(a.type) && a.rel.startsWith(".codex/prompts/")))
     console.log("  Codex prompts go to " + join(codexHome(), "prompts") + " (Codex reads prompts only there)");

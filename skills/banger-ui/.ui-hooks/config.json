@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "minScore": 85,
+  "minCategory": 6,
+  "maxGateBlocksPerChange": 2,
+  "quickMaxChangedFiles": 2,
+  "quickMaxChangedLines": 30,
+  "reviewsDir": "reviews",
+  "evidenceDir": "evidence",
+  "requireAxe": false,
+  "uiExtensions": [".tsx", ".jsx", ".vue", ".svelte", ".astro", ".css", ".scss", ".html", ".mdx"]
+}

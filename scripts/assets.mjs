@@ -98,6 +98,7 @@ export function cliPackage(version) {
         license: "MIT",
         repository: "github:samanx10/banger",
         bin: { banger: "banger.mjs" },
+        files: ["banger.mjs", "README.md", "LICENSE"],
         engines: { node: ">=22" },
       },
       null,

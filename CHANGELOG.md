@@ -5,6 +5,13 @@ All notable changes to Banger are listed here. The format follows
 [Semantic Versioning](https://semver.org/). Each release is installed from its git tag,
 for example `npx github:samanx10/banger#cli-v3.1`.
 
+## [3.2.0] - 2026-12-20
+
+- Package the kit for Claude Code, Codex and Gemini CLI plugins and skills.sh.
+- Detect Cursor, Copilot, Windsurf and OpenCode during setup.
+- Prepare the npm package and verify an offline install from its tarball.
+- Check released versions when suggesting an update.
+
 ## [3.1.1] - 2026-12-19
 
 - Resolve macOS path aliases when checking UI edits and critic permissions.

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "banger-ui",
+  "version": "3.2.0",
+  "description": "Design, build, review, and verify user interfaces with Banger.",
+  "author": {
+    "name": "Banger"
+  },
+  "homepage": "https://github.com/samanx10/banger",
+  "repository": "https://github.com/samanx10/banger",
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "design",
+    "frontend",
+    "accessibility"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Banger UI",
+        "shortDescription": "Design, build, and review interfaces",
+        "developerName": "Banger"
+      }
+    }
+  }
+}

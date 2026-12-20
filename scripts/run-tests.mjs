@@ -23,12 +23,13 @@ const suites = [
   "scripts/search-test.mjs",
   // Added by the hooks work; skipped until that file exists.
   "scripts/hooks-test.mjs",
+  "scripts/plugins.mjs",
 ];
 for (const suite of suites) {
   if (!existsSync(suite)) {
     console.log("\n- skipping " + suite + " (not present)");
     continue;
   }
-  run([suite], "node " + suite);
+  run(suite === "scripts/plugins.mjs" ? [suite, "--check"] : [suite], "node " + suite);
 }
 console.log("\nAll test suites passed.");

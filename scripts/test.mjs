@@ -187,6 +187,43 @@ test("fresh project install, re-install no-op, doctor", () => {
   assert.match(run("--check"), /Doctor/);
 });
 
+test("other providers are detected without provider-specific files", () => {
+  const project = folder("other-providers");
+  const run = runner(fixture, project);
+  mkdirSync(join(project, ".cursor"));
+  mkdirSync(join(project, ".windsurf"));
+  mkdirSync(join(project, ".github"));
+  writeFileSync(join(project, ".github/copilot-instructions.md"), "Existing instructions\n");
+  writeFileSync(join(project, "opencode.json"), "{}\n");
+  const output = run();
+  assert.match(output, /Other tools found: Cursor, GitHub Copilot, Windsurf, OpenCode/);
+  assert.match(output, /AGENTS\.md pointer and shared skill/);
+  assert.equal(read(project, ".github/copilot-instructions.md"), "Existing instructions\n");
+  for (const path of [".cursor/agents", ".windsurf/agents", ".opencode/agents"])
+    assert.ok(!existsSync(join(project, path)), path);
+  assert.match(run("doctor"), /Other tools found: Cursor, GitHub Copilot, Windsurf, OpenCode/);
+});
+
+test("doctor checks published CLI tags instead of the main branch version", () => {
+  const project = folder("released-version");
+  const preload = join(scratch, "mock-tags.cjs");
+  writeFileSync(preload, `globalThis.fetch = async (url) => {
+    if (url !== "https://api.github.com/repos/samanx10/banger/tags?per_page=100") throw Error("Unexpected URL: " + url);
+    return { ok: true, json: async () => [
+      { name: "cli-v3.1.1" }, { name: "cli-v3.2.1" },
+      { name: "cli-v3.2.1-beta.1" }, { name: "unreleased-v9.0.0" }
+    ] };
+  };\n`);
+  const run = runner(fixture, project, folder("release-home"), {
+    BANGER_NO_UPDATE_CHECK: "",
+    NODE_OPTIONS: "--require=" + preload,
+  });
+  run();
+  const output = run("doctor");
+  assert.match(output, /Banger 3\.2\.1 is available/);
+  assert.match(output, /#cli-v3\.2\.1 update/);
+});
+
 test("update keeps edited files and replaces unchanged ones", () => {
   const project = folder("update");
   const run = runner(fixture, project);

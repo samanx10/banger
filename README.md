@@ -23,7 +23,7 @@ time you ask for UI. You can skip the design jargon and get straight to what peo
 With Node.js 22+, npm and Git installed, run this in your project folder:
 
 ```sh
-npx github:samanx10/banger#cli-v3.1.1
+npx github:samanx10/banger#cli-v3.2.0
 ```
 
 From your home folder instead, it asks whether to install for all projects, for a project path you type, or to
@@ -41,6 +41,19 @@ Prefer to have your agent handle setup? [Open Auto mode](https://lab.samanp.xyz/
 copy the instructions into your agent.
 
 Next: [Your first project](docs/01_YOUR_FIRST_PROJECT.md) · [Everyday use](USE.md) · [All docs](docs/README.md)
+
+## Install through your coding tool
+
+The CLI above installs the shared kit, agent roles, and commands in a project or on your device. You can also use each tool's extension system:
+
+```sh
+claude plugin install samanx10/banger
+codex plugin marketplace add samanx10/banger
+gemini extensions install https://github.com/samanx10/banger
+npx skills add samanx10/banger
+```
+
+After adding the Codex marketplace, install **Banger UI** from the plugin directory. The skills.sh command installs the skill, while the CLI installs the full provider setup. [Compare the options](docs/03_TOOL_QUICKSTARTS.md).
 
 ## Choose where Banger lives
 
@@ -83,7 +96,7 @@ a passing review and flags placeholder content as it’s written. [More about st
 ## Update
 
 ```sh
-npx github:samanx10/banger#cli-v3.1.1 update
+npx github:samanx10/banger#cli-v3.2.0 update
 ```
 
 Use the same scope you installed with (add `--global` if you used it). Files you haven’t changed are updated; files
@@ -96,7 +109,7 @@ folder (v1) or other skill copies; `doctor` lists any old Banger files it finds 
 ## Uninstall
 
 ```sh
-npx github:samanx10/banger#cli-v3.1.1 uninstall
+npx github:samanx10/banger#cli-v3.2.0 uninstall
 ```
 
 It removes the kit, roles, commands and the Banger blocks. Your own text, your code, your project’s `design/`,
@@ -105,7 +118,7 @@ It removes the kit, roles, commands and the Banger blocks. Your own text, your c
 
 ## Troubleshooting
 
-Start with `npx github:samanx10/banger#cli-v3.1.1 doctor`. It changes nothing and tells you what’s missing.
+Start with `npx github:samanx10/banger#cli-v3.2.0 doctor`. It changes nothing and tells you what’s missing.
 
 - **The agent ignores Banger:** start a new session. Still nothing? Say “Read `.agents/skills/banger-ui/SKILL.md`
   and follow it.”
