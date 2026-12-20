@@ -76,7 +76,7 @@ export default function Auto() {
             scope={scope}
           />
           <p>
-            Run once in your terminal with Node.js 22+ and Git. Confirm the
+            Run once in your terminal with Node.js 22+. Confirm the
             package if prompted. Works on macOS, Windows and Linux.
           </p>
           <details>

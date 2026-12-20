@@ -50,7 +50,7 @@ your computer without adding files to each repo.
 For a team, yes: commit them so every clone has Banger. For a personal experiment, it doesn't matter.
 
 ## How do I update or remove it?
-`npx github:samanx10/banger#cli-v3.2.0 update` and `npx github:samanx10/banger#cli-v3.2.0 uninstall`.
+`npx banger-ui@3.2.0 update` and `npx banger-ui@3.2.0 uninstall`.
 Both keep files you edited. See [02](02_INSTALL_AND_SETUP.md).
 
 ## Will it overwrite my AGENTS.md or CLAUDE.md?

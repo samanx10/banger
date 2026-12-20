@@ -7,7 +7,7 @@ every plate before it reaches a customer.
 This guide assumes Banger is installed. If not, run this in your project folder first (Node.js 22+ needed):
 
 ```sh
-npx github:samanx10/banger#cli-v3.2.0
+npx banger-ui@3.2.0
 ```
 
 ---

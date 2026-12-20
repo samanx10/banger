@@ -20,10 +20,10 @@ time you ask for UI. You can skip the design jargon and get straight to what peo
 
 ## Get started
 
-With Node.js 22+, npm and Git installed, run this in your project folder:
+With Node.js 22+, run this in your project folder:
 
 ```sh
-npx github:samanx10/banger#cli-v3.2.0
+npx banger-ui@3.2.0
 ```
 
 From your home folder instead, it asks whether to install for all projects, for a project path you type, or to
@@ -96,7 +96,7 @@ a passing review and flags placeholder content as it’s written. [More about st
 ## Update
 
 ```sh
-npx github:samanx10/banger#cli-v3.2.0 update
+npx banger-ui@3.2.0 update
 ```
 
 Use the same scope you installed with (add `--global` if you used it). Files you haven’t changed are updated; files
@@ -109,7 +109,7 @@ folder (v1) or other skill copies; `doctor` lists any old Banger files it finds 
 ## Uninstall
 
 ```sh
-npx github:samanx10/banger#cli-v3.2.0 uninstall
+npx banger-ui@3.2.0 uninstall
 ```
 
 It removes the kit, roles, commands and the Banger blocks. Your own text, your code, your project’s `design/`,
@@ -118,11 +118,11 @@ It removes the kit, roles, commands and the Banger blocks. Your own text, your c
 
 ## Troubleshooting
 
-Start with `npx github:samanx10/banger#cli-v3.2.0 doctor`. It changes nothing and tells you what’s missing.
+Start with `npx banger-ui@3.2.0 doctor`. It changes nothing and tells you what’s missing.
 
 - **The agent ignores Banger:** start a new session. Still nothing? Say “Read `.agents/skills/banger-ui/SKILL.md`
   and follow it.”
-- **`npx` fails:** check `node --version` (22 or newer) and `git --version`.
+- **`npx` fails:** check `node --version` (22 or newer) and your npm connection.
 - **A small fix takes too long:** use `/banger-quick` or say “Use Banger (quick) to …”.
 - **No screenshots:** your agent needs a browser tool. See [optional extras](docs/03_TOOL_QUICKSTARTS.md#optional-extras-for-every-tool).
 

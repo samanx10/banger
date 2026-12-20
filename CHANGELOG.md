@@ -9,7 +9,7 @@ for example `npx github:samanx10/banger#cli-v3.1`.
 
 - Package the kit for Claude Code, Codex and Gemini CLI plugins and skills.sh.
 - Detect Cursor, Copilot, Windsurf and OpenCode during setup.
-- Prepare the npm package and verify an offline install from its tarball.
+- Publish `banger-ui` on npm and verify an install from the registry.
 - Check released versions when suggesting an update.
 
 ## [3.1.1] - 2026-12-19
@@ -83,7 +83,9 @@ A reliability release based on a full audit of the kit, installer, docs and site
   one `npx` command instead of manual copying.
 - Site with the library, a captioned setup walkthrough and the before/after demo.
 
-[3.1.0]: https://github.com/samanx10/banger/compare/cli-v3...main
+[3.2.0]: https://github.com/samanx10/banger/releases/tag/cli-v3.2.0
+[3.1.1]: https://github.com/samanx10/banger/releases/tag/cli-v3.1.1
+[3.1.0]: https://github.com/samanx10/banger/releases/tag/cli-v3.1
 [3.0.0]: https://github.com/samanx10/banger/releases/tag/cli-v3
 [2.0.0]: https://github.com/samanx10/banger/releases/tag/cli-v2
 [1.0.0]: https://github.com/samanx10/banger/releases/tag/cli-v1

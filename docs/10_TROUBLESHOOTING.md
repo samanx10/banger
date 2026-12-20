@@ -1,6 +1,6 @@
 # 10 — Troubleshooting
 
-Start with `npx github:samanx10/banger#cli-v3.2.0 doctor`. It writes nothing, and it says what's missing and how to fix it.
+Start with `npx banger-ui@3.2.0 doctor`. It writes nothing, and it says what's missing and how to fix it.
 
 ---
 
@@ -10,12 +10,12 @@ Start with `npx github:samanx10/banger#cli-v3.2.0 doctor`. It writes nothing, an
 Banger needs Node.js 22 or newer. Check with `node --version`. Install the current LTS from nodejs.org (or with a
 version manager such as `nvm` or `fnm`), open a new terminal and run the command again.
 
-**"git: command not found", or the download fails.**
-The command downloads Banger from GitHub with Git. Install Git (git-scm.com), open a new terminal and retry. Behind a
-company proxy, ask IT whether GitHub is reachable. No Node or Git at all? Use the zip ([02 §8](02_INSTALL_AND_SETUP.md)).
+**The package download fails.**
+Check that npm can reach the registry. Behind a company proxy, ask IT whether registry.npmjs.org is reachable. You can
+also use the standalone installer ([02 §8](02_INSTALL_AND_SETUP.md)).
 
 **The download is slow.**
-The first run can take a minute or more while Git fetches the repo. Later runs are faster.
+The first run downloads the npm package. Later runs can use npm's cache. Check your connection if it takes unusually long.
 
 **It installed somewhere I didn't expect.**
 Without options, Banger installs in the folder you ran it from. From your home folder it asks first. Run `doctor` to
