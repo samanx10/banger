@@ -132,6 +132,26 @@
   padding-right: 16px;
   border-radius: 0 24px 24px 0;
 }
+.npm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--pen);
+  font-size: 12px;
+}
+.npm span {
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.npm a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .agent button,
 .agent button:hover {
   background: transparent;

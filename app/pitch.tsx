@@ -110,6 +110,10 @@ export default function Pitch() {
             <code>{command}</code>
           </CopyButton>
         </div>
+        <div className={styles.npm}>
+          <span>npm</span>
+          <a href="https://www.npmjs.com/package/banger-ui">View package and downloads ↗</a>
+        </div>
         <div className={styles.agent}>
           <CopyButton
             label="Copy agent prompt"
