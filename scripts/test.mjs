@@ -113,6 +113,22 @@ test("bundle uses LF and the package.json version", () => {
   assert.match(runner(cli, folder("v"))("--version"), new RegExp("Banger UI " + version.replaceAll(".", "\\.")));
 });
 
+test("small entry files route to a complete on-demand catalog", () => {
+  const bundle = buildBundle();
+  const entry = ["SKILL.md", "AGENTS.md", "INDEX.md"]
+    .map((file) => bundle.files[KIT + file]);
+  assert.ok(entry.every(Boolean));
+  assert.ok(entry.join("").length < 11000, "startup instructions should stay small");
+  const catalog = bundle.files[KIT + "CATALOG.md"];
+  const paths = [...catalog.matchAll(/^\| `([^`]+)` \|/gm)].map((match) => match[1]);
+  const expected = [...Object.keys(bundle.files), ...Object.keys(bundle.strict)]
+    .filter((path) => path.startsWith(KIT) && path !== KIT + "CATALOG.md")
+    .map((path) => path.slice(KIT.length));
+  assert.deepEqual(paths.sort(), expected.sort());
+  assert.ok(bundle.files[KIT + "rules/LEAN.md"]);
+  assert.ok(bundle.files[KIT + "rules/VERIFIED.md"]);
+});
+
 test("zip downloads", () => {
   const docs = files("docs").length;
   for (const mode of ["standard", "strict", "claude", "codex", "gemini", "grok"]) {
@@ -210,8 +226,8 @@ test("doctor checks published CLI tags instead of the main branch version", () =
   writeFileSync(preload, `globalThis.fetch = async (url) => {
     if (url !== "https://api.github.com/repos/samanx10/banger/tags?per_page=100") throw Error("Unexpected URL: " + url);
     return { ok: true, json: async () => [
-      { name: "cli-v3.1.1" }, { name: "cli-v3.2.1" },
-      { name: "cli-v3.2.1-beta.1" }, { name: "unreleased-v9.0.0" }
+      { name: "cli-v3.1.1" }, { name: "cli-v3.2.2" },
+      { name: "cli-v3.2.2-beta.1" }, { name: "unreleased-v9.0.0" }
     ] };
   };\n`);
   const run = runner(fixture, project, folder("release-home"), {
@@ -220,8 +236,8 @@ test("doctor checks published CLI tags instead of the main branch version", () =
   });
   run();
   const output = run("doctor");
-  assert.match(output, /Banger 3\.2\.1 is available/);
-  assert.match(output, /#cli-v3\.2\.1 update/);
+  assert.match(output, /Banger 3\.2\.2 is available/);
+  assert.match(output, /#cli-v3\.2\.2 update/);
 });
 
 test("update keeps edited files and replaces unchanged ones", () => {

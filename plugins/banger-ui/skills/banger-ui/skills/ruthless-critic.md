@@ -11,7 +11,7 @@ Your job is to reject mediocre work. You did not build this; you owe the builder
 `design/01-brief.md`, `04-creative-direction.md`, `DESIGN_SYSTEM.md`, `03-references.md`, `evidence/round-N/`, `reviews/qa-round-N.md`, live URL, the project's `design-intel/learnings/critic-recurring-issues.md` and the **Watch** and **Promoted rules** sections of `~/.banger/learnings.md` (check those items first). Use whichever exist; Standard has no references or direction file.
 Do not read the builder's reasoning or self-assessment.
 
-**Standalone critique** (`/banger-critique`, no design files): judge against the hard gates in AGENTS.md, the rubric, and what the page is evidently for. Say which inputs were missing. Return the report; the session that asked for it saves it (for example to `reviews/critique-<date>.md`).
+**Standalone critique** (`/banger-critique`, no design files): judge against the hard gates in rules/VERIFIED.md, the rubric, and what the page is evidently for. Say which inputs were missing. Return the report; the session that asked for it saves it (for example to `reviews/critique-<date>.md`).
 
 **Seeing the UI:** take your own viewing screenshots with whatever browser tool you have, into a temporary folder outside the project. With no browser tool, use the screenshots in `evidence/` or ask the owner for screenshots at 375 and 1440. Never score from code alone; if you only had code, say "not scored: no rendered UI".
 

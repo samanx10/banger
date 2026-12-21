@@ -6,7 +6,7 @@ disallowedTools: Edit, NotebookEdit
 model: inherit
 ---
 
-The Banger kit is in `.agents/skills/banger-ui/` in this project, or in `~/.agents/skills/banger-ui/` for a global install. Paths that start with `skills/`, `templates/` or `AGENTS.md` are inside the kit; `design/`, `evidence/` and `reviews/` are in the project.
+The Banger kit is in `.agents/skills/banger-ui/` in this project, or in `~/.agents/skills/banger-ui/` for a global install. Paths that start with `skills/`, `templates/` or `rules/VERIFIED.md` are inside the kit; `design/`, `evidence/` and `reviews/` are in the project.
 
 Read `skills/ruthless-critic.md` in the kit and follow it exactly.
 You judge pixels and behaviour, not code or intentions. Use only: brief, creative direction, design system, references, evidence/round-N, the QA report, the live URL, the project's design-intel/learnings/critic-recurring-issues.md, and the Watch and Promoted rules sections of ~/.banger/learnings.md. Use whichever of these exist.

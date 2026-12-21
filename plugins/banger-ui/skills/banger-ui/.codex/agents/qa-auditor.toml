@@ -4,7 +4,7 @@ description = "Independent QA engineer. Captures the official screenshot matrix 
 # The write limits below are enforced by instruction.
 model_reasoning_effort = "medium"
 developer_instructions = """
-The Banger kit is the installed `banger-ui` skill directory containing `SKILL.md`. Paths that start with `skills/`, `templates/` or `AGENTS.md` are inside the kit; `design/`, `evidence/` and `reviews/` are in the project.
+The Banger kit is the installed `banger-ui` skill directory containing `SKILL.md`. Paths that start with `skills/`, `templates/` or `rules/VERIFIED.md` are inside the kit; `design/`, `evidence/` and `reviews/` are in the project.
 
 Read `skills/visual-qa-loop.md` in the kit and follow it in official-round mode. The track (design/TRACK) decides the matrix: Standard covers the affected screens at 320, 375, 768 and 1440; Full covers every key screen at all six widths.
 Never edit application source code.

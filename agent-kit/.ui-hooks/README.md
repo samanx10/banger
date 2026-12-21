@@ -8,10 +8,12 @@ called by Claude Code, Codex and Gemini CLI.
 |---|---|---|
 | **pre** | Before a file write, edit or shell command | Stops read-only roles from writing source, and records which UI files the agent touched and roughly how many lines. |
 | **lint** | After each file edit | Flags placeholder text, TODOs, dead links, empty handlers, emoji icons, raw colours outside token files, off-scale sizes, filler words and possible false urgency, **only in the lines that edit added**. |
-| **gate** | When the agent tries to finish (Claude/Codex `Stop`, Gemini `AfterAgent`) | If the agent changed UI files on a Standard or Full task, the latest review round must pass with evidence (below). |
-| **context** | When a session starts | Shows known weak spots and recent scores from `design-intel/learnings/`, and records the session start. |
+| **gate** | When the agent tries to finish (Claude/Codex `Stop`, Gemini `AfterAgent`) | Verified Standard and Full work needs a passing review. A fresh Lean choice records an unverified exit. |
+| **context** | When a session starts | Records the session start without loading project learnings. |
 
 ## What the gate requires
+
+The agent asks once per session for Lean or Verified mode and writes the choice to `design/BANGER_MODE`. A Lean choice must be newer than this session's start. Lean skips browser review and records `LEAN exit` in `design/gate-log.md`; it never counts as a visual pass. Verified follows the evidence gate below.
 
 The track comes from `design/TRACK` (`standard` or `full`, written by the kit when a task starts; a `track:` line in
 `design/01-brief.md` also works).

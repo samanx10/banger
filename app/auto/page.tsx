@@ -159,7 +159,9 @@ export default function Auto() {
         <h2>Start building</h2>
         <p>
           Start a fresh session. Say “Use Banger” and describe the screen you
-          want. You can also ask for UI in your own words.
+          want. Your agent asks once whether you want Lean mode for fewer tokens
+          and code checks, or Verified mode with browser review. It then reads
+          only the kit files needed for your task.
         </p>
         <blockquote>{example}</blockquote>
         <CopyButton label="Copy request" value={example} />

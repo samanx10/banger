@@ -148,4 +148,3 @@
 - **Deliverables:** App code + evidence pack.
 - **Failure conditions:** Stat-card dashboard as home without justification; fake data that's too tidy; dead buttons.
 - **Handoff:** Review round.
-

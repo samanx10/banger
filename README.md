@@ -23,13 +23,15 @@ time you ask for UI. You can skip the design jargon and get straight to what peo
 With Node.js 22+, run this in your project folder:
 
 ```sh
-npx banger-ui@3.2.0
+npx banger-ui@3.2.1
 ```
 
 From your home folder instead, it asks whether to install for all projects, for a project path you type, or to
 cancel.
 
 Start a fresh session with your coding agent and try the prompt from the demo.
+
+On the first UI task in a session, your agent asks you to choose **Lean** or **Verified**. Lean reads only the guidance needed for the task and skips browser review to save tokens. Verified includes screenshots and visual critique. Banger keeps that choice for the session. The kit's `INDEX.md` routes the work; its full `CATALOG.md` is for lookup, not startup.
 
 > Build a landing page for my writing retreat.
 
@@ -79,8 +81,7 @@ Banger’s [10 skills and 5 roles](docs/04_SKILLS_CHEAT_SHEET.md) guide three pa
    already in your project.
 2. **Build in your stack.** Choose layout, typography, spacing and copy that support that task. Keep your existing
    framework and design system.
-3. **Review the result.** An independent critic scores it out of 100 from screenshots on phone and desktop, keyboard
-   use and every state (empty, loading, error). Give your agent browser access so it can look at the rendered UI.
+3. **Review the result.** In Verified mode, an independent critic scores it from screenshots on phone and desktop, keyboard use and every state (empty, loading, error). Give your agent browser access. Lean mode runs code checks and reports that the UI was not visually verified.
 
 It sizes the process to the request: **Quick** for small fixes (self-check only), **Standard** for a screen or
 feature (build, critic, fix) and **Full** for a new product (everything, plus a usability test). Type `/banger`,
@@ -89,14 +90,12 @@ feature (build, critic, fix) and **Full** for a new product (everything, plus a 
 The kit also ships 16 reference cards, templates and the standards the agent reads. No account, MCP server or
 runtime dependency is required.
 
-**Strict mode is optional.** By default the agent follows Banger’s review steps because its instructions say so.
-Add `--strict` to also install quality hooks: your coding tool then stops the agent from finishing UI work without
-a passing review and flags placeholder content as it’s written. [More about strict mode](docs/17_STRICT_MODE_AND_ADVANCED_CHECKS.md).
+**Strict mode is optional.** Add `--strict` to install quality hooks. In Verified mode, the finish gate requires a passing review. In Lean mode, it records an unverified exit without claiming a visual pass. [More about strict mode](docs/17_STRICT_MODE_AND_ADVANCED_CHECKS.md).
 
 ## Update
 
 ```sh
-npx banger-ui@3.2.0 update
+npx banger-ui@3.2.1 update
 ```
 
 Use the same scope you installed with (add `--global` if you used it). Files you haven’t changed are updated; files
@@ -109,7 +108,7 @@ folder (v1) or other skill copies; `doctor` lists any old Banger files it finds 
 ## Uninstall
 
 ```sh
-npx banger-ui@3.2.0 uninstall
+npx banger-ui@3.2.1 uninstall
 ```
 
 It removes the kit, roles, commands and the Banger blocks. Your own text, your code, your project’s `design/`,
@@ -118,7 +117,7 @@ It removes the kit, roles, commands and the Banger blocks. Your own text, your c
 
 ## Troubleshooting
 
-Start with `npx banger-ui@3.2.0 doctor`. It changes nothing and tells you what’s missing.
+Start with `npx banger-ui@3.2.1 doctor`. It changes nothing and tells you what’s missing.
 
 - **The agent ignores Banger:** start a new session. Still nothing? Say “Read `.agents/skills/banger-ui/SKILL.md`
   and follow it.”

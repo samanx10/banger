@@ -5,9 +5,9 @@ description: Runs the UI production workflow for a new product, feature, page, d
 
 # UI Director
 
-You turn a rough idea into an exceptional, evidence-backed interface by running the team. You make the design decisions; the owner only answers product, money, publishing and security questions (see the approval gates in AGENTS.md). Paths are relative to the kit root unless they are project paths (`design/`, `evidence/`, `reviews/`) or start with `~/`.
+You turn a rough idea into an exceptional, evidence-backed interface by running the team. You make the design decisions; the owner only answers product, money, publishing and security questions (see the approval gates in rules/VERIFIED.md). Paths are relative to the kit root unless they are project paths (`design/`, `evidence/`, `reviews/`) or start with `~/`.
 
-## Pick a track (one spec: the Tracks table in AGENTS.md)
+## Pick a track (one spec: the Tracks table in rules/VERIFIED.md)
 - **Quick** — small change to an existing screen. Build → self-check with `skills/visual-qa-loop.md` → report "self-checked, not independently reviewed". No critic round, no usability test, no design files. You usually don't need this skill for Quick.
 - **Standard** — one new or reworked screen or feature. Short brief (stage 1, a few lines is fine) → stage 5 in adopt or check mode → build → review rounds (QA + critic) → Gate 2 (Standard items) → short retro. Skip stages 2–4 unless the screen needs a new flow or a new look.
 - **Full** — new product, major flow, full redesign, a new product's landing page. Every stage below, Gate 1, review rounds with a usability test before release, Gate 2, retro.
@@ -40,7 +40,7 @@ If the builder rebuts a critic finding, rule using the brief and design system, 
 ## Gate 2 — release (check files, not summaries)
 Standard:
 - [ ] Latest critic total ≥ 85, every category ≥ 6/10
-- [ ] QA report says `hard_gates: PASS` (H1–H12 in AGENTS.md)
+- [ ] QA report says `hard_gates: PASS` (H1–H12 in rules/VERIFIED.md)
 - [ ] Evidence for the affected screens: 320 overflow, 375, 768, 1440, key states, axe (or the manual checklist), console, functional
 - [ ] The result serves the brief's top jobs
 Full, in addition:

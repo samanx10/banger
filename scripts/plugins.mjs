@@ -41,19 +41,21 @@ function adaptSkillText(path, content) {
   return content;
 }
 
-function copyTree(source, destination) {
-  for (const entry of readdirSync(join(kit, source), { withFileTypes: true })) {
+function copyTree(source, destination, base = kit) {
+  for (const entry of readdirSync(join(base, source), { withFileTypes: true })) {
     const from = join(source, entry.name);
     const to = join(destination, entry.name);
-    if (entry.isDirectory()) copyTree(from, to);
-    else if (entry.isFile()) add(to, adaptSkillText(to, readFileSync(join(kit, from), "utf8")));
+    if (entry.isDirectory()) copyTree(from, to, base);
+    else if (entry.isFile()) add(to, adaptSkillText(to, readFileSync(join(base, from), "utf8")));
   }
 }
 
 function skill(destination) {
-  for (const file of ["SKILL.md", "AGENTS.md", "CLAUDE.md"]) add(join(destination, file), adaptSkillText(join(destination, file), readFileSync(join(kit, file), "utf8")));
+  for (const file of ["SKILL.md", "AGENTS.md", "CLAUDE.md", "INDEX.md", "CATALOG.md"]) add(join(destination, file), adaptSkillText(join(destination, file), readFileSync(join(kit, file), "utf8")));
+  copyTree("rules", join(destination, "rules"));
   copyTree("templates", join(destination, "templates"));
   copyTree("design-intel", join(destination, "design-intel"));
+  copyTree("docs", join(destination, "ui-system-docs"), root);
   copyTree(".ui-hooks", join(destination, ".ui-hooks"));
   for (const entry of readdirSync(join(kit, ".agents/skills"), { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
@@ -104,6 +106,7 @@ for (const [path, content] of generated) {
       stale++;
     }
   } else {
+    if (existsSync(target) && readFileSync(target, "utf8") === content) continue;
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, content);
   }

@@ -5,7 +5,7 @@ description: Mandatory real-browser screenshot iteration and evidence capture fo
 
 # Visual QA Loop
 
-No UI is done because the build passed. You must look at it in a real browser. What each track needs is in the definition of done in AGENTS.md; the tools named below are optional, each with a fallback.
+No UI is done because the build passed. You must look at it in a real browser. What each track needs is in the definition of done in rules/VERIFIED.md; the tools named below are optional, each with a fallback.
 
 ## Two modes
 - **Self-check** (ui-builder, and the whole check on the Quick track): as often as useful, saves to `evidence/self-check/`. Minimum: the changed screen at 375 and 1440, the 320px overflow check, keyboard and focus on touched controls, an accessibility scan or the manual checklist, console errors. Doesn't count as an official review.

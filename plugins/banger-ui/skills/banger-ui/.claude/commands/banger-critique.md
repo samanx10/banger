@@ -8,9 +8,6 @@ Critique this UI with Banger. Review only: do not edit or create project files.
 
 $ARGUMENTS
 
-The Banger kit is the installed `banger-ui` skill directory containing `SKILL.md`.
-- Use the design-critic agent if your tool has it. Otherwise act as the design-critic yourself, ideally in a fresh session that hasn't seen the build: read its role file (`.claude/agents/design-critic.md`, `.codex/agents/design-critic.toml` or `.gemini/agents/design-critic.md`, in the project or under `~/`) and the kit's `skills/ruthless-critic.md` (standalone critique).
-- Look at the rendered UI, not the code: take your own viewing screenshots at 375 and 1440 into a temporary folder outside the project, or use the screenshots given. If you have neither a browser tool nor screenshots, ask for screenshots at 375 and 1440.
-- Return the score out of 100, the lowest category, the top 5 issues with exact value-level fixes, up to 3 things that work, and a verdict (PASS, ITERATE or RETHINK). Say which inputs were missing.
+Read `.agents/skills/banger-ui/SKILL.md` in this project, or `~/.agents/skills/banger-ui/SKILL.md` for a global install. Ask for Lean or Verified mode once per session unless already chosen. In Lean, give a source-based critique with no visual score or browser claim. In Verified, follow the review route in `INDEX.md` and `skills/ruthless-critic.md`; inspect rendered evidence before scoring. Return findings in chat without changing project files.
 
 If no URL, screenshot or screen was given above, ask for one.

@@ -5,6 +5,13 @@ All notable changes to Banger are listed here. The format follows
 [Semantic Versioning](https://semver.org/). Each release is installed from its git tag,
 for example `npx github:samanx10/banger#cli-v3.1`.
 
+## [3.2.1] - 2026-12-21
+
+- Route agent work through a small task index and open kit files only when needed.
+- Ask once per session for Lean or Verified mode. Lean skips browser review and visual scores to save tokens.
+- Stop strict installs from preloading project learnings at session start. Record Lean exits as unverified.
+- Include the full kit catalog and mode rules in plugin distributions.
+
 ## [3.2.0] - 2026-12-20
 
 - Package the kit for Claude Code, Codex and Gemini CLI plugins and skills.sh.
@@ -83,6 +90,7 @@ A reliability release based on a full audit of the kit, installer, docs and site
   one `npx` command instead of manual copying.
 - Site with the library, a captioned setup walkthrough and the before/after demo.
 
+[3.2.1]: https://github.com/samanx10/banger/releases/tag/cli-v3.2.1
 [3.2.0]: https://github.com/samanx10/banger/releases/tag/cli-v3.2.0
 [3.1.1]: https://github.com/samanx10/banger/releases/tag/cli-v3.1.1
 [3.1.0]: https://github.com/samanx10/banger/releases/tag/cli-v3.1

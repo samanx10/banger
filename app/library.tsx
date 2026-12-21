@@ -52,7 +52,9 @@ function QuickStart({ tool }: { tool: string }) {
       <h2>Quick start</h2>
       <p>
         Install the kit once. Your agent reads the design instructions when you
-        ask it to build UI.
+        ask it to build UI. It asks once per session: Lean for fewer tokens and
+        code checks, or Verified for browser review. It then opens only the kit
+        files needed for your task.
       </p>
       <h3>1. Choose a kit</h3>
       <select

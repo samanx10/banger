@@ -439,6 +439,17 @@ function gate(input, cfg) {
   const latestUi = Math.max(...changed.map(([rel]) => safeMtime(join(root, rel))));
   const totalLines = changed.reduce((s, [, n]) => Math.min(BIG, s + n), 0);
 
+  const modeFile = join(root, 'design/BANGER_MODE');
+  const mode = readText(modeFile).match(/^mode:\s*(lean|verified)\s*$/m)?.[1];
+  if (mode === 'lean' && st.start && safeMtime(modeFile) >= st.start) {
+    if (st.leanFor !== latestUi) {
+      st.leanFor = latestUi; writeJson(sf, st);
+      logProject(root, cfg, `LEAN exit: ${changed.length} UI file(s), NOT visually verified`);
+      emitGateNote('Banger Lean mode: UI work is NOT visually verified. Report code checks and any remaining browser review accurately.');
+    }
+    silentAllow();
+  }
+
   // 1. Track. The kit writes design/TRACK ("standard" or "full") when a Standard or Full task starts.
   //    No track file = Quick track (or not a Banger task): self-check only, no critic round.
   //    A Standard task whose whole change is still tiny is treated as Quick too (quickMaxChanged*; set 0 to disable).
@@ -631,15 +642,7 @@ function context(input) {
   const sf = sessionFile(root, input);
   const st = readJson(sf);
   if (!st.start || input.source === 'startup' || input.source === 'clear') writeJson(sf, { start: Date.now(), touched: {} });
-  const parts = [];
-  const rec = readText(join(root, 'design-intel', 'learnings', 'critic-recurring-issues.md'));
-  const watch = rec.split('\n').filter((l) => /^\|/.test(l) && /\b(WATCH|PROMOTED)\b/.test(l));
-  if (watch.length) parts.push('Known weak spots to prevent (from past critic reviews):\n' + watch.slice(0, 8).join('\n'));
-  const met = readText(join(root, 'design-intel', 'learnings', 'metrics.md'));
-  const rows = met.split('\n').filter((l) => /^\|/.test(l) && !/^\|\s*-/.test(l) && !/Project\s*\|\s*Date/.test(l));
-  if (rows.length) parts.push('Recent project scores:\n' + rows.slice(-3).join('\n'));
-  if (!parts.length) silentAllow();
-  emitContext(('Banger: session context\n' + parts.join('\n\n')).slice(0, 2500));
+  silentAllow();
 }
 
 // ---------- main ----------

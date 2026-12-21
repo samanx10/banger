@@ -11,7 +11,7 @@ The checks that make Banger harder to fool: optional quality hooks (strict mode)
 Turn it on when you install or update:
 
 ```sh
-npx banger-ui@3.2.0 --strict
+npx banger-ui@3.2.1 --strict
 ```
 
 It needs Node.js on your PATH and a git repository (the gate uses git to see which UI files changed; outside a git
@@ -22,17 +22,19 @@ Codex and Gemini CLI. The kit's `.ui-hooks/README.md` is the full reference.
 
 | Check | When it runs | What it does |
 |---|---|---|
-| **Gate: no evidence, no done** | When the agent tries to finish (Claude Code and Codex `Stop`, Gemini CLI `AfterAgent`) | If the agent changed UI files on a Standard or Full task, sends it back until the latest review round passes with evidence (below). |
+| **Gate: no evidence, no done** | When the agent tries to finish (Claude Code and Codex `Stop`, Gemini CLI `AfterAgent`) | In Verified mode, Standard and Full tasks need a passing review. In Lean mode, the gate records an unverified exit. |
 | **Pre: role lock and change log** | Before each file write, edit or shell command | Records which UI files the agent touched. In Claude Code it also keeps `design-critic` writing only under `reviews/` and `qa-auditor` only under `evidence/`, `tests/`, `e2e/` and `reviews/`, including writes through shell commands. |
 | **Lint: slop tripwire** | After each file edit | Flags placeholder text, `TODO`, `href="#"`, empty handlers, emoji used as icons, raw colours outside token files, off-scale sizes and filler words, only in the lines that edit added. |
-| **Context: learnings on start** | Session start | Adds the recurring critic issues and recent scores from `design-intel/learnings/` to the session. |
+| **Session marker** | Session start | Records when the session began. It does not preload project learnings into context. |
+
+**Modes.** On the first UI task in a session, the agent asks whether you want Lean or Verified mode. It records the answer in `design/BANGER_MODE`. A Lean choice from an earlier session does not bypass Verified review. Lean skips browser and screenshot checks, and the gate writes `LEAN exit` to `design/gate-log.md` with a clear unverified note. A Verified choice follows the review gate below.
 
 **Tracks.** The gate reads the track from `design/TRACK` (one word, `standard` or `full`, written by the agent when a
 Standard or Full task starts), or else from a `Track:` line in `design/01-brief.md`. No track = Quick: no critic gate,
 self-check only. `/banger-quick` never sets a stricter track (it changes a leftover `design/TRACK` to `quick`). A
 Standard task whose whole change is tiny (by default at most 2 UI files and 30 lines) is treated as Quick; Full never is.
 
-**What a pass needs (Standard and Full).** The latest `reviews/critic-round-N.md` and `reviews/qa-round-N.md` must be
+**What a Verified pass needs (Standard and Full).** The latest `reviews/critic-round-N.md` and `reviews/qa-round-N.md` must be
 newer than the last UI edit, with `total:` at least 85, `lowest_category:` at least 6, `verdict: PASS` and
 `hard_gates: PASS`. They must also **cite evidence**: project-relative paths such as `evidence/round-1/home__375.png`
 that exist, including at least one screenshot newer than the last UI edit. Every cited path must exist, and any cited

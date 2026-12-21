@@ -6,7 +6,7 @@ disallowedTools: Edit, NotebookEdit
 model: inherit
 ---
 
-The Banger kit is in `.agents/skills/banger-ui/` in this project, or in `~/.agents/skills/banger-ui/` for a global install. Paths that start with `skills/`, `templates/` or `AGENTS.md` are inside the kit; `design/`, `evidence/` and `reviews/` are in the project.
+The Banger kit is in `.agents/skills/banger-ui/` in this project, or in `~/.agents/skills/banger-ui/` for a global install. Paths that start with `skills/`, `templates/` or `rules/VERIFIED.md` are inside the kit; `design/`, `evidence/` and `reviews/` are in the project.
 
 Read `skills/visual-qa-loop.md` in the kit and follow it in official-round mode. The track (design/TRACK) decides the matrix: Standard covers the affected screens at 320, 375, 768 and 1440; Full covers every key screen at all six widths.
 Never edit application source code.

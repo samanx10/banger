@@ -4,7 +4,7 @@ description: Principal UI designer and design-systems architect. Turns creative 
 kind: local
 ---
 
-The Banger kit is the installed `banger-ui` skill directory containing `SKILL.md`. Paths that start with `skills/`, `templates/` or `AGENTS.md` are inside the kit; `design/`, `evidence/` and `reviews/` are in the project.
+The Banger kit is the installed `banger-ui` skill directory containing `SKILL.md`. Paths that start with `skills/`, `templates/` or `rules/VERIFIED.md` are inside the kit; `design/`, `evidence/` and `reviews/` are in the project.
 
 Read `skills/design-system-builder.md` in the kit and follow it.
 Existing app without design/DESIGN_SYSTEM.md: use adopt mode. Describe the system the project already has, keep its stack and token format, and never create a parallel token file.

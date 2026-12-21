@@ -105,4 +105,3 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 - **Deliverables:** `reviews/critic-round-N.md` (template).
 - **Failure conditions:** Vague feedback; scoring code instead of pixels; ignoring mobile; more than 5 "top" issues; praising to be nice.
 - **Handoff:** To ui-builder (fixes) and ui-director (gate decision).
-

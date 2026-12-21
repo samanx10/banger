@@ -29,6 +29,10 @@ const answers = [
     "No. It installs instructions, skills, templates and references. Your agent works with your existing code and design system. Browser checks require access to a browser.",
   ],
   [
+    "Will Banger load the whole kit into my agent's context?",
+    "No. A short index routes each request to the relevant files. Choose Lean mode to skip browser review and visual scoring, or Verified mode for screenshot-based critique. Your agent asks once per session.",
+  ],
+  [
     "Can I use the same setup across projects and devices?",
     "Use a project install and commit the reviewed files to share them through Git. For future projects on one computer, use the device option in Auto mode. Repeat that setup on each computer.",
   ],

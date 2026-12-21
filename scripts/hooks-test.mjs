@@ -462,13 +462,32 @@ test('paths: state is kept in .git/banger, never inside the installed kit', () =
   assert.ok(!existsSync(join(r.root, KIT_REL, 'state')), 'state written inside the kit');
   assert.ok(existsSync(join(r.root, '.git', 'banger', 'session-s1.json')));
 });
-test('paths: no PROGRESS_LOG.md reference; context hook reads project learnings', () => {
+test('paths: no PROGRESS_LOG.md reference; context hook does not preload learnings', () => {
   assert.doesNotMatch(readFileSync(join(KIT_HOOKS, 'ui-hooks.mjs'), 'utf8'), /PROGRESS_LOG/);
   const r = makeRepo();
   put(r, 'design-intel/learnings/critic-recurring-issues.md', '| empty states | WATCH | 2 |\n');
   const c = run(r, 'claude', 'context', { source: 'startup' });
-  assert.match(c.out, /empty states/);
-  assert.equal(run(r, 'gemini', 'context', { source: 'startup' }).json.hookSpecificOutput.hookEventName, 'SessionStart');
+  assert.equal(c.out, '');
+  assert.equal(run(r, 'gemini', 'context', { source: 'startup' }).out, '');
+});
+
+test('gate: fresh Lean choice records an unverified exit once', () => {
+  const r = makeRepo(); startSession(r); put(r, 'design/TRACK', 'standard\n');
+  agentWrite(r, 'src/App.tsx', bigTsx, 10);
+  put(r, 'design/BANGER_MODE', 'mode: lean\n');
+  const first = run(r, 'claude', 'gate', { stop_hook_active: false });
+  assert.ok(!blocked(first));
+  assert.match(first.json.systemMessage, /NOT visually verified/);
+  assert.equal(run(r, 'claude', 'gate', { stop_hook_active: false }).out, '');
+  const log = readFileSync(join(r.root, 'design/gate-log.md'), 'utf8');
+  assert.equal((log.match(/LEAN exit/g) || []).length, 1);
+});
+
+test('gate: old Lean choice does not bypass Verified review', () => {
+  const r = makeRepo(); put(r, 'design/BANGER_MODE', 'mode: lean\n', -100);
+  startSession(r); put(r, 'design/TRACK', 'standard\n');
+  agentWrite(r, 'src/App.tsx', bigTsx, 10);
+  assert.ok(blocked(run(r, 'claude', 'gate', { stop_hook_active: false })));
 });
 
 if (!process.env.HOOKS_TEST_KEEP) rmSync(TMP, { recursive: true, force: true });
