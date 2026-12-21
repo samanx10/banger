@@ -43,4 +43,4 @@ jobs:
           path: dist/*.tgz
           if-no-files-found: error
       - name: Publish npm package
-        run: npm publish "dist/banger-ui-$(node -p 'require("./.cli/package.json").version').tgz" --access public
+        run: npm publish ./dist/banger-ui-*.tgz --access public
