@@ -23,7 +23,7 @@ time you ask for UI. You can skip the design jargon and get straight to what peo
 With Node.js 22+, run this in your project folder:
 
 ```sh
-npx banger-ui@3.2.1
+npx banger-ui@3.2.2
 ```
 
 From your home folder instead, it asks whether to install for all projects, for a project path you type, or to
@@ -122,7 +122,7 @@ Run `npx banger-ui card evidence/check-XXXXXX` to make `card.svg` from a scored 
 
 The composite action in [.github/actions/check](.github/actions/check/action.yml) runs `check` against a URL that the runner can reach, such as a preview deployment. It uploads the screenshots and reports as an artifact and writes a job summary. The job fails on automated blockers (exit 1) or a failed run (exit 2). Use a Linux runner.
 
-`version` has to be a release that includes `check`. The published 3.2.1 does not.
+`version` has to be 3.2.2 or newer, the first release that includes `check`.
 
 ```yaml
 name: UI check
@@ -143,7 +143,7 @@ Use the `pull_request` event, not `pull_request_target`. Anyone who can download
 ## Update
 
 ```sh
-npx banger-ui@3.2.1 update
+npx banger-ui@3.2.2 update
 ```
 
 Use the same scope you installed with (add `--global` if you used it). Files you haven’t changed are updated; files
@@ -156,7 +156,7 @@ folder (v1) or other skill copies; `doctor` lists any old Banger files it finds 
 ## Uninstall
 
 ```sh
-npx banger-ui@3.2.1 uninstall
+npx banger-ui@3.2.2 uninstall
 ```
 
 It removes the kit, roles, commands and the Banger blocks. Your own text, your code, your project’s `design/`,
@@ -165,7 +165,7 @@ It removes the kit, roles, commands and the Banger blocks. Your own text, your c
 
 ## Troubleshooting
 
-Start with `npx banger-ui@3.2.1 doctor`. It changes nothing and tells you what’s missing.
+Start with `npx banger-ui@3.2.2 doctor`. It changes nothing and tells you what’s missing.
 
 - **The agent ignores Banger:** start a new session. Still nothing? Say “Read `.agents/skills/banger-ui/SKILL.md`
   and follow it.”

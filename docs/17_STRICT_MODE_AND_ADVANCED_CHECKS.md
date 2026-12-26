@@ -11,7 +11,7 @@ The checks that make Banger harder to fool: optional quality hooks (strict mode)
 Turn it on when you install or update:
 
 ```sh
-npx banger-ui@3.2.1 --strict
+npx banger-ui@3.2.2 --strict
 ```
 
 It needs Node.js on your PATH and a git repository (the gate uses git to see which UI files changed; outside a git

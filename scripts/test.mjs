@@ -245,12 +245,12 @@ test("other providers are detected without provider-specific files", () => {
   assert.match(run("doctor"), /Other tools found: Cursor, GitHub Copilot, Windsurf, OpenCode/);
 });
 
-test("doctor checks published CLI tags instead of the main branch version", () => {
+test("doctor suggests the newest version on npm", () => {
   const project = folder("released-version");
   const preload = join(scratch, "mock-registry.cjs");
   writeFileSync(preload, `globalThis.fetch = async (url) => {
     if (url !== "https://registry.npmjs.org/banger-ui/latest") throw Error("Unexpected URL: " + url);
-    return { ok: true, json: async () => ({ version: "3.2.2" }) };
+    return { ok: true, json: async () => ({ version: "99.0.0" }) };
   };\n`);
   const run = runner(fixture, project, folder("release-home"), {
     BANGER_NO_UPDATE_CHECK: "",
@@ -258,8 +258,8 @@ test("doctor checks published CLI tags instead of the main branch version", () =
   });
   run();
   const output = run("doctor");
-  assert.match(output, /Banger 3\.2\.2 is available/);
-  assert.match(output, /npx banger-ui@3\.2\.2 update/);
+  assert.match(output, /Banger 99\.0\.0 is available/);
+  assert.match(output, /npx banger-ui@99\.0\.0 update/);
 });
 
 test("update keeps edited files and replaces unchanged ones", () => {

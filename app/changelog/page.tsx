@@ -23,7 +23,7 @@ export default function Changelog() {
         <h1>Changelog</h1>
         <p>
           What changed in each release. Install a specific version by its number,
-          for example <code>npx banger-ui@3.2.1</code>.{" "}
+          for example <code>npx banger-ui@3.2.2</code>.{" "}
           <a href="/changelog/rss.xml">Follow with RSS</a>
         </p>
         {releases().map((release) => (

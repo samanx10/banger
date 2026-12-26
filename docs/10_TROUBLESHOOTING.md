@@ -1,6 +1,6 @@
 # 10 - Troubleshooting
 
-Start with `npx banger-ui@3.2.1 doctor`. It writes nothing, and it says what's missing and how to fix it.
+Start with `npx banger-ui@3.2.2 doctor`. It writes nothing, and it says what's missing and how to fix it.
 
 ---
 

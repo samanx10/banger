@@ -6,7 +6,7 @@ inputs:
     description: HTTP or HTTPS address of the running page. It must be reachable from the runner.
     required: true
   version:
-    description: Exact banger-ui release from npm. It must include the check command, which 3.2.1 does not.
+    description: Exact banger-ui release from npm. Use 3.2.2 or newer, which includes the check command.
     required: true
   color-scheme:
     description: light or dark. Empty uses the browser default.

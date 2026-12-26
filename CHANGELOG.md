@@ -2,9 +2,9 @@
 
 All notable changes to Banger are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and releases use
-[Semantic Versioning](https://semver.org/). Install the current release with `npx banger-ui@latest` or pin a version, for example `npx banger-ui@3.2.1`.
+[Semantic Versioning](https://semver.org/). Install the current release with `npx banger-ui@latest` or pin a version, for example `npx banger-ui@3.2.2`.
 
-## [Unreleased]
+## [3.2.2] - 2026-12-27
 
 ### Added
 
@@ -123,6 +123,7 @@ A reliability release based on a full audit of the kit, installer, docs and site
   one `npx` command instead of manual copying.
 - Site with the library, a captioned setup walkthrough and the before/after demo.
 
+[3.2.2]: https://github.com/samanx10/banger/releases/tag/cli-v3.2.2
 [3.2.1]: https://github.com/samanx10/banger/releases/tag/cli-v3.2.1
 [3.2.0]: https://github.com/samanx10/banger/releases/tag/cli-v3.2.0
 [3.1.1]: https://github.com/samanx10/banger/releases/tag/cli-v3.1.1
