@@ -14,7 +14,7 @@ export const metadata = meta(
 const answers = [
   [
     "What is Banger?",
-    "Banger is a set of ten UI design skills, five agent roles and project instructions. Your coding agent reads the kit when you ask for an interface and uses it to plan the layout, write the code and review the result.",
+    "Banger is a set of seventeen UI design skills, five agent roles and project instructions. Your coding agent reads the kit when you ask for an interface and uses it to plan the layout, write the code and review the result.",
   ],
   [
     "Do I need to know design or write special prompts?",
@@ -22,7 +22,7 @@ const answers = [
   ],
   [
     "Which coding agents can use Banger?",
-    "The kit includes adapters for Claude Code, Codex, Gemini CLI and Grok Build. Other tools can read the Markdown instructions. Automatic use depends on your agent loading those instructions.",
+    "Claude Code, Codex and Gemini CLI get native roles and commands. Grok Build and other tools read the Markdown instructions. Automatic use depends on your agent loading those instructions.",
   ],
   [
     "Does Banger add a UI framework to my app?",
@@ -75,6 +75,16 @@ export default function Page() {
           url: absolute("/"),
           codeRepository: "https://github.com/samanx10/banger",
           programmingLanguage: "JavaScript",
+        }}
+      />
+      <Schema
+        data={{
+          "@type": "FAQPage",
+          mainEntity: answers.map(([name, text]) => ({
+            "@type": "Question",
+            name,
+            acceptedAnswer: { "@type": "Answer", text },
+          })),
         }}
       />
       {absolute("/") && (

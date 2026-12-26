@@ -1,12 +1,12 @@
-# 04 — Skills, Roles and Commands Cheat Sheet
+# 04 - Skills, Roles and Commands Cheat Sheet
 
-Banger has **10 skills** (instruction manuals the agent reads when it needs them), **5 roles** (separate agents with
+Banger has **17 skills** (instruction manuals the agent reads when it needs them), **5 roles** (separate agents with
 one job each) and **4 commands**. You rarely name any of them: "Use Banger to …" is enough, and the `ui-director`
 picks the rest. Name one when you want just that part.
 
 ---
 
-## The 10 skills
+## The 17 skills
 
 Each lives in the kit at `skills/<name>.md`.
 
@@ -20,6 +20,13 @@ Each lives in the kit at `skills/<name>.md`.
 | `visual-qa-loop` | Opens the UI in a real browser, screenshots it at several sizes and states, fixes what looks wrong, repeats | Before any "done"; every review round | "Use Banger to screenshot and check the dashboard on phone and desktop" |
 | `ruthless-critic` | Scores the screens out of 100, lists the five biggest problems with exact fixes, says PASS, ITERATE or RETHINK | Every Standard or Full review round; never by the builder | `/banger-critique` |
 | `usability-test` | Fresh "mystery users" with no code access try your top tasks and report where they got stuck | Full track before release (optional on Standard) | "Use Banger to run a usability test on checkout" |
+| `motion-design` | Plans motion, chooses a renderer and checks playback | Animation, transitions and exports | "Use Banger to animate the save confirmation and test reduced motion" |
+| `data-and-forms` | Chart choice, number display, table and data states, form fields and validation | Dashboards, tables and any multi-field input | "Use Banger to fix the sign-up form" |
+| `redesign-and-handoff` | Redesigns an existing app without losing behaviour, or builds from a screenshot or Figma file and compares | Redesigns and supplied designs | "Use Banger to build this screenshot with our components" |
+| `landing-page` | Page order, first screen, conversion copy and honest proof | Landing, pricing and waitlist pages | "Use Banger to write and build a landing page for this" |
+| `accessibility-audit` | Automated and manual WCAG 2.2 AA checks with a findings report | When you ask for an audit | "Use Banger to audit checkout for accessibility" |
+| `mobile-and-rtl` | Touch layout, right-to-left mirroring and locale-safe text and formats | Phone, Arabic or Hebrew, and translation work | "Use Banger to make the settings page work in Arabic" |
+| `design-review` | Runs the base and the pull request, compares evidence and lists regressions | Reviewing a PR or preview | "Use Banger to do a design review of PR 42" |
 | `ui-retro` | Records what worked and what didn't, saves cross-project lessons to `~/.banger/learnings.md`, and proposes rule changes for next time | End of every Standard or Full task | `/banger-retro` |
 | `owner-taste` | A 10-minute interview (A/B picks, no design words) that saves your taste as a soft input | Only when you ask | "Use Banger's owner taste interview" |
 

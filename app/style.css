@@ -1060,6 +1060,17 @@ html {
 .reader .sheet nav {
   gap: 10px;
 }
+.reader .about h2 {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+.reader .about ul {
+  padding-left: 1.25em;
+}
+.reader .about li + li {
+  margin-top: 8px;
+}
 #system .intro p a {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1178,12 +1189,35 @@ mark.fill {
 [data-theme="dark"] .snippet mark {
   background: #4a3f16;
 }
+.reader .bar {
+  flex-wrap: wrap;
+}
 .reader .bar .search {
+  min-width: min(100%, 240px);
   flex: 1;
   max-width: 520px;
 }
 .reader .bar .search input {
+  min-width: 0;
   width: 100%;
+}
+.bookmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.bookmark:hover {
+  background: var(--hover);
+}
+.bookmark[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
 }
 .reader section h2 {
   font-size: clamp(28px, 3vw, 40px);
@@ -1228,4 +1262,55 @@ mark.fill {
 .sheet article table td:first-child {
   white-space: nowrap;
   font-weight: 550;
+}
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: 30;
+  padding: 8px 14px;
+  border-radius: 100px;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.skip:focus {
+  top: 8px;
+}
+.runner {
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 4px 18px 16px;
+  margin-top: 28px;
+}
+.reader .runner h2 {
+  font-size: 26px;
+  margin: 16px 0 12px;
+}
+.runner label {
+  display: block;
+  font-weight: 550;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.runner textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  resize: vertical;
+}
+.runner [role="alert"]:empty {
+  display: none;
+}
+.reader .runner .hint {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
 }

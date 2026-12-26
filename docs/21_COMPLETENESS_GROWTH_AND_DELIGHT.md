@@ -1,4 +1,4 @@
-# 21 — Product Completeness: Growth, Delight and Inclusion
+# 21 - Product Completeness: Growth, Delight and Inclusion
 
 Part of the [Product Completeness Catalogue](15_PRODUCT_COMPLETENESS_CATALOGUE.md). Read §0 there first. Section numbers continue across the catalogue's files. Status labels: ✅ verified · 📚 established practice (re-verify) · ⚖️ legal requirement in some regions.
 
@@ -11,18 +11,18 @@ Part of the [Product Completeness Catalogue](15_PRODUCT_COMPLETENESS_CATALOGUE.m
 ### 3.1 Sharing (including "Share on X")
 Build sharing as a **progressive ladder**:
 
-1. **Native share sheet first** — the Web Share API (`navigator.share`) opens the device's own share menu (all installed apps). Support is uneven (MDN marks it "limited availability" — Safari and Chromium support it, Firefox only behind a flag), so always **feature-detect and fall back**.
+1. **Native share sheet first**: the Web Share API (`navigator.share`) opens the device's own share menu (all installed apps). Support is uneven (MDN marks it "limited availability": Safari and Chromium support it, Firefox only behind a flag), so always **feature-detect and fall back**.
 2. **Fallback menu:** Copy link (with "Copied ✓" feedback) · X · LinkedIn · WhatsApp (essential for Indian audiences) · Email · Threads/Bluesky if your audience is there.
-3. ✅ **X share link:** `https://x.com/intent/tweet?text=…&url=…&via=…&hashtags=…` — URL-encode every value; keep text + url + hashtags + via within 280 characters; `via` appends "via @yourhandle". Threads has an equivalent at `https://www.threads.com/intent/post?text=…`.
+3. ✅ **X share link:** `https://x.com/intent/tweet?text=…&url=…&via=…&hashtags=…`; URL-encode every value; keep text + url + hashtags + via within 280 characters; `via` appends "via @yourhandle". Threads has an equivalent at `https://www.threads.com/intent/post?text=…`.
 4. **What gets shared matters more than the button:** a per-page OG image; a pre-written share text that's specific ("I just cut my invoice time from 2h to 10min with …") and editable; a canonical URL with UTM tags.
-5. **Shareable artefacts** — the stand-out move: generate a beautiful image/card of the user's *own* result (a report, a streak, a year-in-review, a finished design) with one-click share. This is how products spread.
+5. **Shareable artefacts** (the stand-out move): generate a beautiful image/card of the user's *own* result (a report, a streak, a year-in-review, a finished design) with one-click share. This is how products spread.
 
 Rules: never auto-post; never require login to share public content; no sharing buttons on private/sensitive data; no third-party share scripts that track users (plain links are enough).
 
 ### 3.2 Feedback button
 **Done right:**
-- Always reachable (user menu, help menu, or a small persistent "Feedback" button — not a giant floating bubble covering content).
-- **One field + optional type** (Bug / Idea / Question / Praise) — quick to send.
+- Always reachable (user menu, help menu, or a small persistent "Feedback" button, not a giant floating bubble covering content).
+- **One field + optional type** (Bug / Idea / Question / Praise): quick to send.
 - **Captures context automatically:** page URL, app version, browser/OS, user ID (if signed in), and optionally a screenshot the user can mark up and choose to include. Ask before capturing anything visual.
 - Confirms receipt with a human tone and expected reply time.
 - **Closes the loop:** when an idea ships, notify the people who asked (via changelog link). This is what makes users feel heard.
@@ -31,11 +31,11 @@ Rules: never auto-post; never require login to share public content; no sharing 
 **Options:** build a simple form (→ your DB + email/Slack), or use a tool: Featurebase, Canny, Gleap, Userback, Usersnap, or open-source Fider (self-hosted). In-app feedback typically gets far higher response rates than emailed surveys, because it's asked at the moment of experience. Pick one; don't stack widgets.
 
 ### 3.3 "Email the maker" / talk to the founder
-A small, personal touch that signals a human cares — strongest for indie products, early-stage startups and premium tools.
-- Placement: help menu, footer, onboarding last step, cancellation flow ("Before you go — can I ask why?").
-- Use a `mailto:` link with a **pre-filled subject and body**: subject like "Hello from [user's plan] — [page]", body with blank space for the message followed by app version and page (so they don't have to explain). Also show the address as plain text with a copy button (many people don't have a mail app configured).
+A small, personal touch that signals a human cares: strongest for indie products, early-stage startups and premium tools.
+- Placement: help menu, footer, onboarding last step, cancellation flow ("Before you go, can I ask why?").
+- Use a `mailto:` link with a **pre-filled subject and body**: subject like "Hello from [user's plan], [page]", body with blank space for the message followed by app version and page (so they don't have to explain). Also show the address as plain text with a copy button (many people don't have a mail app configured).
 - Honest promise: "I read every email. Usually reply within 2 days."
-- Optional: personal photo and signature (owner's own photo only), a Cal.com/Calendly link for a 15-min chat (only if the owner agrees — approval gate).
+- Optional: personal photo and signature (owner's own photo only), a Cal.com/Calendly link for a 15-min chat (only if the owner agrees: approval gate).
 
 ### 3.4 Other growth surfaces (pick per product)
 Invite teammates (with role) · referral programme with clear reward · waitlist with position · "Built with [product]" badge or embeddable widget · public profile/portfolio pages · templates gallery users can share · review/rating prompt at a moment of success (never after an error) · newsletter signup with a sample issue.
@@ -101,4 +101,4 @@ Status dot (links to status page) · theme switcher · language/region selector 
 ---
 
 ### 5.1 AI-agent readiness (optional, Trial)
-More users will send AI agents to act for them. Make that work well: semantic HTML and real `<form>`/`<label>` elements; stable, descriptive button text; no essential actions hidden behind hover; structured data; and, for booking/e-commerce/support products, consider **WebMCP** (`navigator.modelContext`) — a proposed standard (Chrome dev trial; origin trial announced for Chrome 149) that lets a page expose explicit tools like "search" or "book". Feature-detect it so nothing breaks where it's absent. Agent actions on behalf of users still need the same confirmations for money and deletion.
+More users will send AI agents to act for them. Make that work well: semantic HTML and real `<form>`/`<label>` elements; stable, descriptive button text; no essential actions hidden behind hover; structured data; and, for booking/e-commerce/support products, consider **WebMCP** (`navigator.modelContext`), a proposed standard (Chrome dev trial; origin trial announced for Chrome 149) that lets a page expose explicit tools like "search" or "book". Feature-detect it so nothing breaks where it's absent. Agent actions on behalf of users still need the same confirmations for money and deletion.

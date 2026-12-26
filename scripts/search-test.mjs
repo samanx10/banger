@@ -6,7 +6,7 @@ const resources = readdirSync("out/library", { withFileTypes: true })
   // Next emits segment-prefetch folders such as out/library/__next.library/; they are not pages.
   .filter((item) => item.isDirectory() && !item.name.startsWith("__next"))
   .map((item) => "/library/" + item.name + "/");
-const paths = ["/", "/auto/", "/library/", "/changelog/", "/privacy/", ...resources];
+const paths = ["/", "/auto/", "/about/", "/benchmarks/", "/showcase/", "/library/", "/changelog/", "/privacy/", ...resources];
 const index = read("/library/index.html");
 const home = read("/index.html");
 const origin = home.match(
@@ -49,12 +49,23 @@ for (const path of paths) {
     assert.ok(index.includes('href="' + path + '"'), path);
     assert.match(html, /<article>[\s\S]{200,}<\/article>/);
     assert.equal(schema[0]["@type"], "TechArticle");
+    if (origin) {
+      const crumbs = schema.find((item) => item["@type"] === "BreadcrumbList");
+      assert.deepEqual(crumbs.itemListElement.map((item) => item.position), [1, 2]);
+      assert.equal(crumbs.itemListElement[0].item, origin + "/library/");
+    }
   }
   if (path === "/" && origin)
     assert.ok(
       schema.some((item) => item["@type"] === "VideoObject" && item.transcript),
     );
 }
+const lastmods = read("/sitemap.xml").match(/<lastmod>.*?<\/lastmod>/g) ?? [];
+for (const tag of lastmods)
+  assert.ok(Date.parse(tag.slice(9, -10)) <= Date.now(), tag);
+// A full checkout dates every page; a shallow one dates none.
+if (origin && lastmods.length)
+  assert.ok(new Set(lastmods).size > 1, "every page has the same lastmod");
 const urls = Array.from(
   read("/sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g),
   (m) => m[1],

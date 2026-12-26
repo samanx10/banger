@@ -1,0 +1,4 @@
+{
+  "agent": "build01",
+  "notes": "Roughly 4 minutes. 624 demo conversations, five assignees, replies, drafts, tags, search, sorting and status filters. Local persistence and simulated team activity. JS syntax and smoke checks for loading, search, replies and resolution. No builder visual review."
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay | Send money</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f3;color:#172f29;font:15px system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #dce3de}
+nav,main{max-width:960px;margin:auto;padding:0 24px}
+nav,.row,.person,.bank,.steps,.chips,.controls{display:flex;align-items:center;gap:12px}
+nav{height:76px}
+.logo{display:flex;gap:3px;transform:skew(-20deg)}
+.logo i{background:#087755;width:8px;height:26px;border-radius:2px}
+.logo i:last-child{height:18px;background:#31c895}
+.brand{font-size:26px;font-weight:750;letter-spacing:-1.4px}
+small,.muted{color:#59716a;font-size:14px}
+nav small{margin-left:auto}
+nav b,.avatar{border-radius:50%;display:grid;place-items:center;width:42px;height:42px;background:#dbeee6;font-size:14px}
+main{margin:48px auto}
+h1{font-size:36px;letter-spacing:-1.7px;margin:0}
+h2{font-size:21px;letter-spacing:-.6px;margin:0 0 22px}
+.row{justify-content:space-between}
+.steps{font-size:14px;color:#687a74}
+.steps span+span:before{content:'›';margin-right:12px;color:#82948e}
+.active{font-weight:650;color:#087755}
+article{display:grid;grid-template-columns:39% 61%;border:1px solid #d8e2dc;border-radius:22px;overflow:hidden;margin:26px 0 20px;background:white;box-shadow:0 8px 24px #23392708}
+aside{background:#ecf3ef;padding:32px 24px;border-right:1px solid #dae5df}
+section{padding:32px 38px}
+input,button,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:transparent;padding:0}
+input,select{border:1px solid #ccd8d2;border-radius:10px;padding:12px;background:white;width:100%;min-width:0}
+:focus-visible{outline:3px solid #28b48b;outline-offset:2px}
+.search{position:relative}
+.search:before{content:'';position:absolute;border:2px solid #698078;border-radius:50%;width:12px;height:12px;top:14px;left:16px}
+.search:after{content:'';position:absolute;background:#698078;width:8px;height:2px;transform:rotate(45deg);left:28px;top:29px}
+.search input{padding-left:44px}
+h3{font-size:13px;margin:26px 0 10px;color:#546c64}
+.person{width:100%;padding:12px;text-align:left;border-radius:13px;border:1px solid transparent}
+.person:hover{background:#ffffff88}
+.person[aria-pressed=true]{background:white;border-color:#76ba9f}
+.person[aria-pressed=true]:after{content:'✓';margin-left:auto;color:#087755;font-size:20px}
+.avatar{flex-shrink:0;font-weight:600;width:46px;height:46px}
+.person small,.bank small{display:block;margin-top:4px}
+label{display:block;font-weight:600}
+.amount{display:flex;align-items:center;font-size:50px;font-weight:600;letter-spacing:-2px;margin:8px 0 14px}
+.amount input{border:0;font:inherit;letter-spacing:inherit;padding:0 10px}
+.amount input::placeholder{color:#8e9e98}
+.chips{gap:8px;flex-wrap:wrap}
+.chips button,.secondary{padding:9px 15px;border-radius:9px;background:#f0f5f2;font-weight:550}
+.chips button:hover,.secondary:hover{background:#dcf0e5}
+.note{margin:28px 0 8px}
+.bank{margin:24px 0;padding:16px 0;border-block:1px solid #e2e8e4}
+.bank b{display:grid;place-items:center;background:#153e68;color:white;border-radius:10px;width:42px;height:42px;font-size:20px}
+.bank span:last-child{text-align:right;margin-left:auto}
+.primary{background:#087755;color:white;width:100%;padding:15px;border-radius:11px;font-weight:650}
+.primary:hover{background:#056348}
+.controls{justify-content:flex-end;font-size:14px}
+select{width:auto;padding:7px}
+.summary{padding:20px 0;border-block:1px solid #e2e8e4;margin:22px 0}
+.summary .row{margin:14px 0;overflow-wrap:anywhere}
+.summary .row span:last-child{text-align:right}
+.total{font-size:32px;letter-spacing:-1px;font-weight:650}
+.error{color:#ad3737}
+.back{color:#087755;font-weight:600;padding:14px;width:100%}
+#pin{font-size:24px;letter-spacing:10px;text-align:center;margin:12px 0}
+@media(max-width:760px){
+main{margin:24px auto}nav,main{padding:0 16px}nav{height:64px}
+article{display:block;margin-top:16px}aside,section{padding:22px 18px}
+aside{border-right:0;border-bottom:1px solid #dae5df}
+h1{font-size:28px}.row{flex-wrap:wrap}
+.steps{width:100%}#contacts{max-height:160px;overflow:auto}
+h3{margin:16px 0 4px}.amount{font-size:40px}
+.chips button{padding:9px 12px}
+}
+</style>
+<header><nav><span class="logo"><i></i><i></i><i></i></span><span class="brand">Relay</span><small>Demo account</small><b>AK</b></nav></header>
+<main>
+<div class="row"><h1>Send money</h1><div class="steps" id="steps"></div></div>
+<article>
+<aside>
+<h2>Choose a contact</h2>
+<div class="search"><input id="search" aria-label="Search contacts" placeholder="Search name or UPI ID"></div>
+<h3>Recent contacts</h3>
+<div id="contacts"></div>
+</aside>
+<section id="panel" aria-live="polite"></section>
+</article>
+<div class="controls"><label for="outcome">Demo outcome</label><select id="outcome"><option>Success</option><option>Pending</option><option>Failed</option></select></div>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const people = [
+ ['Priya Sharma','priya@okaxis','#f8dccc'],
+ ['Arjun Mehta','arjun@oksbi','#d7e4fa'],
+ ['Neha Patel','neha@okhdfc','#e5d9f6'],
+ ['Rohan Singh','rohan@okicici','#f5e6b9'],
+ ['Ananya Rao','ananya@ybl','#cce7dd']
+]
+let selected=people[0], amount='', note='', balance=24500, state=0, reference='', time=''
+const money=value=>'₹'+value.toLocaleString('en-IN',{maximumFractionDigits:2})
+function contacts(){
+ const query=$('search').value.trim().toLowerCase()
+ $('contacts').replaceChildren()
+ for(const person of people){
+  const [name,upi,color]=person
+  if(!name.toLowerCase().includes(query)&&!upi.includes(query)) continue
+  const button=document.createElement('button')
+  button.className='person'
+  button.setAttribute('aria-pressed',selected===person)
+  button.innerHTML='<span class="avatar" style="background:'+color+'">'+name.split(' ').map(word=>word[0]).join('')+'</span><span><strong>'+name+'</strong><small>'+upi+'</small></span>'
+  button.onclick=()=>{selected=person;contacts();render();$('amount').focus()}
+  $('contacts').append(button)
+ }
+ if(!$('contacts').children.length) $('contacts').textContent='No matching contacts'
+}
+$('search').oninput=contacts
+const bank=()=>'<div class="bank"><b>H</b><span><strong>HDFC Bank</strong><small>•••• 4821</small></span><span><strong>'+money(balance)+'</strong><small>Available balance</small></span></div>'
+function render(){
+ $('steps').innerHTML=['Details','Review','PIN','Receipt'].map((step,i)=>'<span class="'+(i===Math.min(3,state)?'active':'')+'">'+step+'</span>').join('')
+ document.querySelector('aside').inert=state!==0
+ $('outcome').disabled=state>=3
+ const panel=$('panel')
+ const [name,upi]=selected
+ if(!state){
+  panel.innerHTML='<form><h2>Pay '+name+'</h2><label for="amount">Amount</label><div class="amount">₹<input id="amount" inputmode="decimal" placeholder="0" maxlength="10"></div><div class="chips">'+[100,500,1000,2000].map(n=>'<button type="button" value="'+n+'">'+money(n)+'</button>').join('')+'</div><label class="note" for="note">Note <small>(optional)</small></label><input id="note" maxlength="100" placeholder="What’s this for?">'+bank()+'<p class="error" role="alert"></p><button class="primary">Review payment →</button></form>'
+  $('amount').value=amount
+  $('note').value=note
+  $('amount').oninput=e=>{amount=e.target.value;error('')}
+  $('note').oninput=e=>note=e.target.value
+  panel.querySelectorAll('.chips button').forEach(button=>button.onclick=()=>{
+   $('amount').value=amount=button.value
+   error('')
+  })
+  panel.querySelector('form').onsubmit=e=>{
+   e.preventDefault()
+   amount=amount.trim()
+   if(!/^\d+(\.\d{1,2})?$/.test(amount)||Number(amount)<=0) return error('Enter an amount above ₹0 with up to two decimal places.')
+   if(Number(amount)>balance) return error('Amount exceeds your available balance.')
+   go(1)
+  }
+  return
+ }
+ const title=['','Review payment','Confirm with PIN','Payment successful','Payment pending','Payment failed'][state]
+ panel.innerHTML='<h2 tabindex="-1">'+title+'</h2><div class="total">'+money(Number(amount))+'</div><div class="summary"><div class="row"><span class="muted">To</span><span><strong>'+name+'</strong><small style="display:block">'+upi+'</small></span></div><div class="row"><span class="muted">From</span><span>HDFC Bank •••• 4821</span></div><div class="row"><span class="muted">Note</span><span id="memo"></span></div>'+(state>=3?'<div class="row"><span class="muted">Reference</span><span>'+reference+'</span></div><small>'+time+'</small>':'')+'</div>'
+ $('memo').textContent=note.trim()||'None'
+ if(state===2){
+  panel.insertAdjacentHTML('beforeend','<form><label for="pin">Enter demo PIN 1234</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><p class="error" role="alert"></p><button class="primary">Confirm payment</button></form>')
+  $('pin').focus()
+  panel.querySelector('form').onsubmit=e=>{
+   e.preventDefault()
+   if($('pin').value!=='1234') return error('Incorrect PIN. Try again.')
+   reference=String(Date.now())
+   time=new Date().toLocaleString('en-IN')
+   go($('outcome').selectedIndex+3)
+  }
+ }else{
+  const description=['','','','Payment sent to '+name+'.','Awaiting bank confirmation. Check status before sending again.','Bank declined this payment. Your balance is unchanged.'][state]
+  const action=['','Continue to PIN','','Send another payment','Check status','Try again'][state]
+  panel.insertAdjacentHTML('beforeend','<p>'+description+'</p><button class="primary">'+action+'</button>')
+  panel.querySelector('.primary').onclick=()=>{
+   if(state===1)return go(2)
+   if(state===4)return go(3)
+   if(state===5)return go(1)
+   amount=note=''
+   go(0)
+  }
+ }
+ if(state<3||state===5){
+  panel.insertAdjacentHTML('beforeend','<button class="back">'+(state===2?'Back to review':'Edit payment')+'</button>')
+  panel.querySelector('.back').onclick=()=>go(state===2?1:0)
+ }
+}
+function error(message){$('panel').querySelector('.error').textContent=message}
+function go(next){
+ if(next===3)balance=Math.round((balance-Number(amount))*100)/100
+ state=next
+ render()
+ if(state!==2) $('panel').querySelector('h2').focus()
+}
+contacts()
+render()
+</script>
+</html>

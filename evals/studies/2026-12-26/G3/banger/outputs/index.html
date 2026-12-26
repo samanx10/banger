@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tallyview | Privacy-friendly website analytics</title>
+<style>
+:root {
+  --ink: #142c32;
+  --muted: #53686d;
+  --teal: #08776a;
+  --line: #dce6e3;
+  --pale: #e7f5ef;
+  font: 16px/1.55 Arial, sans-serif;
+  color: var(--ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+a, button { color: inherit; text-decoration: none; cursor: pointer }
+button, select { font: inherit; background: none; border: none; padding: 0 }
+a:hover, button:hover { color: var(--teal) }
+:focus-visible { outline: 3px solid #348eaa; outline-offset: 4px }
+.wrap { width: min(1180px, 90%); margin: auto }
+header { border-bottom: 1px solid var(--line) }
+header .wrap, footer, nav, .logo, .actions, .button, .toolbar, .site, .stat, .row {
+  display: flex; align-items: center
+}
+header .wrap, footer, .toolbar, .row { justify-content: space-between }
+header .wrap { min-height: 84px }
+.logo { font-weight: 700; font-size: 24px; letter-spacing: -1px; gap: 9px }
+.mark { display: flex; align-items: end; gap: 3px; height: 26px }
+.mark i { width: 7px; height: 50%; border-radius: 3px; background: var(--teal) }
+.mark i:nth-child(2) { height: 100% }
+.mark i:last-child { height: 72% }
+nav { gap: 36px; font-size: 15px; font-weight: 500 }
+.button { justify-content: center; gap: 12px; padding: 13px 23px; border: 1px solid #b7ccc7; border-radius: 9px; font-weight: 600; font-size: 15px }
+.button:hover { background: var(--pale) }
+.primary { background: var(--teal); color: white; border-color: var(--teal) }
+.primary:hover { background: #055f56; color: white }
+.arrow { font-size: 20px; line-height: 1 }
+header .button { padding: 9px 18px }
+.hero { background: linear-gradient(112deg,#fcfdfb 32%,#edf8f4); border-bottom: 1px solid var(--line) }
+.hero .wrap { display: grid; grid-template-columns: 46% 51%; gap: 3%; align-items: center; padding: 86px 0 }
+h1 { font-size: clamp(46px, 4.7vw, 65px); line-height: 1.06; letter-spacing: -.057em }
+h1 span { color: var(--teal) }
+.intro p { font-size: 19px; line-height: 1.65; max-width: 455px; color: var(--muted); margin: 24px 0 32px }
+.actions { gap: 24px }
+.actions a:last-child { font-size: 15px; font-weight: 600; border-bottom: 1px solid #aec3bf }
+.dashboard { padding: 24px 26px; background: white; border-radius: 18px; border: 1px solid #d7e5df; box-shadow: 0 20px 52px #143f3212, 0 4px 10px #143f3208 }
+.toolbar { gap: 10px }
+.site { gap: 9px; font-weight: bold; font-size: 17px; letter-spacing: -.4px }
+.site i { font: italic bold 18px Georgia; color: white; background: #a4613e; border-radius: 7px; width: 28px; text-align: center; line-height: 28px }
+select { cursor: pointer; border: 1px solid var(--line); border-radius: 7px; font-size: 13px; padding: 7px; color: var(--ink) }
+.stats { display: flex; gap: 7%; margin-top: 20px; border-bottom: 1px solid var(--line) }
+.stat { flex-direction: column; align-items: start; font-size: 13px; color: var(--muted); padding: 0 0 11px; border-bottom: 2px solid transparent }
+.stat[aria-pressed=true] { color: var(--teal); border-color: var(--teal) }
+.stat strong { color: var(--ink); font-size: 27px; letter-spacing: -1px }
+.stat small { font-size: 12px; color: var(--teal); letter-spacing: 0; font-weight: normal }
+canvas { width: 100%; display: block; height: 174px; margin: 15px 0 22px }
+.tables { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; font-size: 13px }
+.row { gap: 6px; padding: 6px 0 }
+.row span:first-child { position: relative; isolation: isolate; flex: 1; padding-left: 6px }
+.row i { position: absolute; inset: 0 auto 0 0; z-index: -1; background: var(--pale); border-radius: 4px }
+.row b { font-weight: 500; font-variant-numeric: tabular-nums }
+.table-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; font-weight: bold; font-size: 15px }
+.table-title small, .caption { color: var(--muted); font-weight: normal; font-size: 12px }
+.caption { text-align: center; margin-top: 14px }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; padding: 52px 0 }
+.features article { display: grid; grid-template-columns: 44px 1fr; gap: 16px }
+.icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--teal); background: var(--pale); font-size: 24px }
+h3 { font-size: 18px; letter-spacing: -.4px }
+.features p, .plan p, details p, dialog p { color: var(--muted); margin-top: 6px; font-size: 15px }
+.pricing { background: #f5f9f7; padding: 76px 0 }
+h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.14; letter-spacing: -.045em; text-align: center }
+.pricing .wrap, .faq { max-width: 800px }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 38px }
+.plan, dialog { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 32px }
+.price { margin-top: 14px; color: var(--muted) }
+.price strong { font-size: 42px; color: var(--ink); letter-spacing: -2px }
+ul { padding: 0; list-style: none; margin: 24px 0 }
+li { margin-top: 9px; font-size: 15px }
+li::before { content: '✓'; color: var(--teal); margin-right: 10px }
+.plan button, dialog .button { width: 100% }
+.faq { padding: 76px 0 }
+.faq h2 { margin-bottom: 32px }
+details { border-bottom: 1px solid var(--line); padding: 20px 0 }
+summary { cursor: pointer; font-size: 18px; font-weight: 600 }
+details p { max-width: 65ch; margin: 12px 0 4px }
+footer { padding: 32px 0; border-top: 1px solid var(--line) }
+dialog { width: min(90vw, 440px); color: var(--ink) }
+dialog::backdrop { background: #0d282c75 }
+dialog .button { margin-top: 24px }
+@media(max-width: 1100px) {
+  .hero .wrap { grid-template-columns: 44% 53%; padding: 64px 0 }
+  h1 { font-size: 4.65vw }
+  .dashboard { padding: 20px }
+  .stat strong { font-size: 23px }
+  .stats { gap: 5% }
+  .intro p { font-size: 17px }
+}
+@media(max-width: 880px) {
+  .hero .wrap { grid-template-columns: 100%; gap: 44px; max-width: 600px }
+  h1 { font-size: clamp(36px, 8vw, 58px) }
+  .features { grid-template-columns: 1fr; gap: 24px; max-width: 600px }
+  nav { gap: 18px }
+}
+@media(max-width: 680px) {
+  header .wrap { flex-wrap: wrap; padding: 15px 0 }
+  nav { order: 3; width: 100%; justify-content: space-between; margin-top: 18px }
+  .hero .wrap { padding: 44px 0 }
+  .plans { grid-template-columns: 1fr }
+  .pricing, .faq { padding: 48px 0 }
+  .dashboard { padding: 15px }
+  .stat strong { font-size: 20px }
+  .stats { justify-content: space-between; gap: 2% }
+  .stat small { display: block }
+  .stat { font-size: 12px }
+  .site { font-size: 15px }
+  .tables { gap: 12px; font-size: 12px }
+  .table-title { font-size: 13px }
+  .table-title small { display: none }
+  .logo { font-size: 21px }
+  .actions { gap: 16px }
+  .button { padding: 12px 16px }
+  header .button { padding: 7px 12px }
+}
+@media(prefers-reduced-motion: reduce) { :root { scroll-behavior: auto } }
+</style>
+</head>
+<body>
+<header id="overview">
+  <div class="wrap">
+    <a class="logo" href="#overview"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Tallyview</a>
+    <nav aria-label="Main"><a href="#overview">Overview</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <a class="button" href="#demo">View demo <span class="arrow" aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <h1>Website analytics<br><span>without cookies.</span></h1>
+        <p>See how people find your business, which pages they visit, and what brings them to your door. All without tracking individuals.</p>
+        <div class="actions"><a class="button primary" href="#pricing">See pricing <span class="arrow" aria-hidden="true">↓</span></a><a href="#privacy">How privacy works</a></div>
+      </div>
+      <div id="demo">
+        <section class="dashboard" aria-label="Sample analytics">
+          <div class="toolbar">
+            <div class="site"><i aria-hidden="true">B</i>Baker &amp; Co.</div>
+            <select id="range" aria-label="Report period"><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select>
+          </div>
+          <div class="stats" aria-label="Chart metric" role="group">
+            <button class="stat" aria-pressed="true">Visits<strong></strong></button>
+            <button class="stat" aria-pressed="false">Page views<strong></strong></button>
+            <button class="stat" aria-pressed="false">Bounce rate<strong></strong></button>
+          </div>
+          <canvas role="img"></canvas>
+          <div class="tables">
+            <div><div class="table-title">Top sources <small>Visits</small></div><div id="sources"></div></div>
+            <div><div class="table-title">Top pages <small>Views</small></div><div id="pages"></div></div>
+          </div>
+        </section>
+        <p class="caption">Interactive demo with sample data</p>
+      </div>
+    </div>
+  </section>
+  <section id="privacy" class="features wrap" aria-label="Privacy and reporting">
+    <article><span class="icon" aria-hidden="true">◎</span><div><h3>Anonymous by design</h3><p>We count visits without storing IP addresses or building visitor profiles.</p></div></article>
+    <article><span class="icon" aria-hidden="true">↗</span><div><h3>Know what brings traffic</h3><p>Compare search, social media, and referrals to see where to spend your time.</p></div></article>
+    <article><span class="icon" aria-hidden="true">⇩</span><div><h3>Keep your data</h3><p>Download your reports as CSV files or delete your site’s data anytime.</p></div></article>
+  </section>
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <h2>Plans for small businesses</h2>
+      <div class="plans">
+        <article class="plan">
+          <h3>Free</h3><div class="price"><strong>$0</strong> / month</div>
+          <p>For a single website.</p>
+          <ul><li>1 website</li><li>5,000 page views per month</li><li>30 days of history</li><li>CSV exports</li></ul>
+          <button class="button" data-plan="Free">Preview Free plan</button>
+        </article>
+        <article class="plan">
+          <h3>Business</h3><div class="price"><strong>$9</strong> / month</div>
+          <p>For growing traffic and multiple sites.</p>
+          <ul><li>Up to 5 websites</li><li>100,000 page views per month</li><li>12 months of history</li><li>CSV exports</li></ul>
+          <button class="button primary" data-plan="Business">Preview Business plan</button>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="faq wrap" id="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>What information do you collect?</summary><p>We count page views, visits, and single-page visits. We keep the page path and referring domain for each report. We strip query strings and discard IP addresses after processing each request.</p></details>
+    <details><summary>How do you count visits without cookies?</summary><p>Each page sends a short-lived visit ID held in memory for the current tab. It expires after 30 minutes of inactivity or when the tab closes. Opening a new tab starts a new visit.</p></details>
+    <details><summary>What happens if I reach my monthly limit?</summary><p>Counting pauses until the next month or until you upgrade. You can still view and export existing reports. There are no overage fees.</p></details>
+    <details><summary>How do I install Tallyview?</summary><p>Add the tracking script to your website’s shared header. Your dashboard will show the first visit after you reload the site.</p></details>
+  </section>
+</main>
+<footer class="wrap"><a class="logo" href="#overview"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Tallyview</a><a href="#overview">Back to top ↑</a></footer>
+<dialog aria-labelledby="plan-name">
+  <h3 id="plan-name"></h3>
+  <p id="plan-summary"></p>
+  <p>This is a demo. Account creation and billing are unavailable.</p>
+  <form method="dialog"><button class="button primary">Close preview</button></form>
+</dialog>
+<script>
+const range = document.querySelector('#range')
+const buttons = [...document.querySelectorAll('.stat')]
+const canvas = document.querySelector('canvas')
+const visits = [210,252,222,305,373,332,275,295,367,426,381,330,332,384,442,565,517,421,397,465,531,498,438,505,612,683,589,533,568,702]
+const views = visits.map((value, day) => Math.round(value * (2.1 + .35 * Math.cos(day))))
+const bounce = visits.map((value, day) => Math.round(39 + 8 * Math.sin(day * .8)))
+const sum = values => values.reduce((total, value) => total + value, 0)
+const format = value => value.toLocaleString('en-US')
+let metric = 0
+
+function drawChart() {
+  const values = [visits, views, bounce][metric].slice(-Number(range.value))
+  const width = canvas.clientWidth
+  const height = canvas.clientHeight
+  const ratio = window.devicePixelRatio
+  canvas.width = width * ratio
+  canvas.height = height * ratio
+  const ctx = canvas.getContext('2d')
+  ctx.scale(ratio, ratio)
+  const left = 36
+  const bottom = height - 24
+  const step = [200, 500, 15][metric]
+  const unit = metric === 2 ? '%' : ''
+  const x = index => left + (width - left - 6) * index / (values.length - 1)
+  const y = value => bottom - (bottom - 9) * value / (step * 4)
+  ctx.font = '11px Arial'
+  ctx.fillStyle = '#63787b'
+  ctx.strokeStyle = '#e3ece9'
+  for (let line = 0; line <= 4; line++) {
+    const value = line * step
+    ctx.fillText(value + unit, 0, y(value) + 4)
+    ctx.beginPath()
+    ctx.moveTo(left, y(value))
+    ctx.lineTo(width, y(value))
+    ctx.stroke()
+  }
+  const labels = values.length === 30 ? [0,7,14,21,29] : [0,2,4,6]
+  for (const day of labels) {
+    const label = 'Jun ' + (31 - values.length + day)
+    ctx.fillText(label, Math.min(x(day) - 18, width - 35), height - 4)
+  }
+  ctx.beginPath()
+  ctx.moveTo(left, y(values[0]))
+  for (let day = 1; day < values.length; day++) {
+    const middle = (x(day) + x(day - 1)) / 2
+    ctx.bezierCurveTo(middle, y(values[day - 1]), middle, y(values[day]), x(day), y(values[day]))
+  }
+  ctx.lineWidth = 2.6
+  ctx.strokeStyle = '#0b8c79'
+  ctx.stroke()
+  ctx.lineTo(x(values.length - 1), bottom)
+  ctx.lineTo(left, bottom)
+  const fill = ctx.createLinearGradient(0, 0, 0, bottom)
+  fill.addColorStop(0, '#4ec6a787')
+  fill.addColorStop(1, '#6cd4b60a')
+  ctx.fillStyle = fill
+  ctx.fill()
+  canvas.setAttribute('aria-label', buttons[metric].firstChild.textContent + ' by day in June. ' + values.join(unit + ', ') + unit)
+}
+
+function renderRows(id, names, percentages, total) {
+  document.getElementById(id).innerHTML = names.map((name, index) => {
+    const share = percentages[index]
+    return '<div class="row"><span><i style="width:' + share / percentages[0] * 100 + '%"></i>' + name + '</span><b>' + format(Math.round(total * share / 100)) + '</b></div>'
+  }).join('')
+}
+
+function render() {
+  const days = Number(range.value)
+  const counts = [sum(visits.slice(-days)), sum(views.slice(-days)), Math.round(sum(bounce.slice(-days)) / days)]
+  const changes = days === 30 ? ['+18%', '+12%', '−3 pts'] : ['+9%', '+15%', '−2 pts']
+  buttons.forEach((button, index) => {
+    const value = format(counts[index]) + (index === 2 ? '%' : '')
+    button.querySelector('strong').innerHTML = value + ' <small title="Compared with previous period">' + changes[index] + '</small>'
+  })
+  renderRows('sources', ['Google', 'Direct', 'Instagram'], [44, 29, 13], counts[0])
+  renderRows('pages', ['/', '/menu', '/visit'], [38, 24, 15], counts[1])
+  drawChart()
+}
+
+buttons.forEach((button, index) => button.onclick = () => {
+  metric = index
+  buttons.forEach((item, position) => item.setAttribute('aria-pressed', position === index))
+  drawChart()
+})
+range.onchange = render
+window.addEventListener('resize', drawChart)
+render()
+
+const dialog = document.querySelector('dialog')
+document.querySelectorAll('[data-plan]').forEach(button => button.onclick = () => {
+  const plan = button.closest('.plan')
+  document.querySelector('#plan-name').textContent = button.dataset.plan + ' plan'
+  document.querySelector('#plan-summary').textContent = plan.querySelector('.price').textContent + ' · ' +
+    [...plan.querySelectorAll('li')].map(item => item.textContent).join(' · ')
+  dialog.showModal()
+})
+</script>
+</body>
+</html>

@@ -79,7 +79,7 @@ function QuickStart({ tool }: { tool: string }) {
         ))}
       </select>
       <p>
-        Includes ten skills, five roles, project templates, references and
+        Includes seventeen skills, five roles, project templates, references and
         guides.{" "}
         {mode === "strict"
           ? "Includes executable hooks that can block actions or stop a session from finishing. Review the kit’s .ui-hooks folder and tool settings before enabling. Requires Node.js and Git."
@@ -266,6 +266,9 @@ export default function Library({
   return (
     <>
       <main>
+        <a className="skip" href="#walkthrough">
+          Skip to content
+        </a>
         <section className="hero">
           <header
             className={compact ? "compact" : undefined}
@@ -379,7 +382,7 @@ export default function Library({
           </div>
         </section>
         <Workflow />
-        <div className="agents" aria-label="Included adapters">
+        <div className="agents" aria-label="Supported tools">
           {["Claude Code", "Codex", "Gemini CLI", "Grok Build"].map((name) => (
             <a
               key={name}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "briefId": "G1",
+  "archetype": "B2B SaaS app",
+  "promptSha256": "8b7a0e796d1423e68c3bc72fbf019eb6d7a4ed1f1394ea3e26a0d65d7c50a716",
+  "model": "GPT-6",
+  "configSource": "config.snapshot",
+  "configSha256": "16eb66e57029770382d7183916d91cd754f546bedf4d5f64c77ff198ab5a2202",
+  "preparedAt": "2026-12-26T17:39:45.589Z",
+  "repository": {
+    "commit": "5a46b5aba039cd293ca4ff0532fabe62c5672a37",
+    "dirty": false
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "darwin",
+    "release": "25.6.0",
+    "arch": "arm64",
+    "playwright": "1.66.0",
+    "axePlaywright": "4.14.1"
+  }
+}

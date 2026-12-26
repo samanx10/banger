@@ -1,1 +1,1390 @@
-{"schemaVersion":1,"runs":[]}
+{
+  "schemaVersion": 1,
+  "runs": [
+    {
+      "id": "G1-01527adfd858-banger",
+      "pairId": "G1-01527adfd858",
+      "briefId": "G1",
+      "variant": "banger",
+      "builderModel": "GPT-6",
+      "agent": "Codex fresh subagent",
+      "kitVersion": "3.2.1",
+      "budget": "One implementation pass, 20 minutes per arm, single self-contained HTML file, no external services",
+      "capturedAt": "2026-12-26T17:42:33.254Z",
+      "browser": "159.0.8154.6",
+      "criticModel": "GPT-6 (independent model review)",
+      "firstRoundScore": 73.5,
+      "finalScore": null,
+      "rounds": 1,
+      "hardFailsFirstRound": 0,
+      "usabilityBlockers": 0,
+      "verdict": "Task completed",
+      "preference": "Preferred",
+      "checks": {
+        "overflowWidths": [],
+        "browserErrors": 0,
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "affectedNodes": 370
+          },
+          {
+            "id": "landmark-one-main",
+            "impact": "moderate",
+            "affectedNodes": 1
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "affectedNodes": 4
+          }
+        ]
+      },
+      "review": {
+        "taskCompleted": true,
+        "blockers": [],
+        "hardFails": [],
+        "rationale": "At 375 px opened Olivia, assigned Priya, added Technical and sent a reply. Message appeared and composer cleared. At 1440 px the same workflow updated Priya, three tags, team counts and reply preview. Storage access produced no visible change. Combined queue counts exceed 500. Full traversal and concurrent use untested.",
+        "scores": [
+          {
+            "name": "Visual hierarchy",
+            "score": 8,
+            "evidence": "At 1440 px subject, selected row and Resolve stand out."
+          },
+          {
+            "name": "Typography",
+            "score": 8,
+            "evidence": "Distinct subject, sender and timestamp sizes at 1440 px."
+          },
+          {
+            "name": "Layout & composition",
+            "score": 8,
+            "evidence": "Action bar and separated messages make a clear reading column at 1440 px."
+          },
+          {
+            "name": "Spacing & proportions",
+            "score": 8,
+            "evidence": "Even message separators and aligned controls at 1440 px."
+          },
+          {
+            "name": "Colour & contrast",
+            "score": 7,
+            "evidence": "Green selection and labeled tags convey meaning. Checks flag 370 contrast nodes."
+          },
+          {
+            "name": "Design consistency",
+            "score": 8,
+            "evidence": "Both dialogs share Save and Cancel placement at 375 px."
+          },
+          {
+            "name": "UX & usability",
+            "score": 8,
+            "evidence": "Names and Unassigned clarify ownership at 1440 px. Assignment requires confirmation."
+          },
+          {
+            "name": "Interaction quality (states, feedback)",
+            "score": 8,
+            "evidence": "Sending appended the reply and dimmed Send at 375 px."
+          },
+          {
+            "name": "Motion quality",
+            "score": 5,
+            "evidence": "No purposeful transition verified in dialogs. Reduced motion untested."
+          },
+          {
+            "name": "Responsive behaviour",
+            "score": 9,
+            "evidence": "At 375 px a dedicated thread has back navigation and composer. Checks show no overflow."
+          },
+          {
+            "name": "Accessibility",
+            "score": 4,
+            "evidence": "Serious contrast and missing main landmark findings. Keyboard and screen reader flows untested."
+          },
+          {
+            "name": "Technical quality",
+            "score": 7,
+            "evidence": "Zero checked browser errors. Counts updated at 1440 px. Source and persistence untested."
+          },
+          {
+            "name": "Performance",
+            "score": 6,
+            "evidence": "Mobile workflow completed. Load metrics and large-list scrolling untested."
+          },
+          {
+            "name": "Content quality",
+            "score": 8,
+            "evidence": "Case number and dated replies provide context at 1440 px."
+          },
+          {
+            "name": "Originality & product personality",
+            "score": 7,
+            "evidence": "Stacked mark and forest green controls give the 1440 px inbox a coherent identity."
+          }
+        ]
+      },
+      "preferenceRationale": "B names owners in the queue and opens a dedicated mobile thread. A offers faster desktop assignment and internal notes but requires matching initials and horizontal scrolling."
+    },
+    {
+      "id": "G1-01527adfd858-baseline",
+      "pairId": "G1-01527adfd858",
+      "briefId": "G1",
+      "variant": "baseline",
+      "builderModel": "GPT-6",
+      "agent": "Codex fresh subagent",
+      "kitVersion": null,
+      "budget": "One implementation pass, 20 minutes per arm, single self-contained HTML file, no external services",
+      "capturedAt": "2026-12-26T17:44:34.882Z",
+      "browser": "159.0.8154.6",
+      "criticModel": "GPT-6 (independent model review)",
+      "firstRoundScore": 65.2,
+      "finalScore": null,
+      "rounds": 1,
+      "hardFailsFirstRound": 0,
+      "usabilityBlockers": 0,
+      "verdict": "Task completed",
+      "preference": "Other",
+      "checks": {
+        "overflowWidths": [
+          320,
+          375,
+          768
+        ],
+        "browserErrors": 0,
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "affectedNodes": 829
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "affectedNodes": 2
+          },
+          {
+            "id": "scrollable-region-focusable",
+            "impact": "serious",
+            "affectedNodes": 1
+          }
+        ]
+      },
+      "review": {
+        "taskCompleted": true,
+        "blockers": [],
+        "hardFails": [],
+        "rationale": "At 1440 px reassignment to Alex updated team counts, Tab twice and Space added Bug, and sending updated the preview and thread. Pointer tag clicks timed out in the helper. At 375 px the Urgent label click again timed out, but keyboard tagging and sending worked. With storage enabled the desktop footer retained Support team after sending. Combined queue counts exceed 500. Full traversal and concurrent use untested.",
+        "scores": [
+          {
+            "name": "Visual hierarchy",
+            "score": 8,
+            "evidence": "Purple selection and Send guide attention at 1440 px."
+          },
+          {
+            "name": "Typography",
+            "score": 7,
+            "evidence": "Bold names stand out but owner initials are tiny at 1440 px."
+          },
+          {
+            "name": "Layout & composition",
+            "score": 8,
+            "evidence": "Three aligned panes give the thread ample space at 1440 px."
+          },
+          {
+            "name": "Spacing & proportions",
+            "score": 7,
+            "evidence": "Regular row padding with a large gap above composer at 1440 px."
+          },
+          {
+            "name": "Colour & contrast",
+            "score": 6,
+            "evidence": "Purple selection and colored tags distinguish states. Checks flag 829 contrast nodes."
+          },
+          {
+            "name": "Design consistency",
+            "score": 8,
+            "evidence": "Sidebar dots match chips and agent colors at 1440 px."
+          },
+          {
+            "name": "UX & usability",
+            "score": 7,
+            "evidence": "Direct assignment worked. Unassigned rows lack labels at 1440 px."
+          },
+          {
+            "name": "Interaction quality (states, feedback)",
+            "score": 7,
+            "evidence": "Counts and preview updated immediately. Empty Send looks active at 1440 px."
+          },
+          {
+            "name": "Motion quality",
+            "score": 5,
+            "evidence": "No purposeful transition verified on send. Reduced motion untested."
+          },
+          {
+            "name": "Responsive behaviour",
+            "score": 3,
+            "evidence": "At 375 px the desktop grid clips the thread. Checks flag 320 and 768 px too."
+          },
+          {
+            "name": "Accessibility",
+            "score": 4,
+            "evidence": "Keyboard tagging worked. Serious contrast and scroll focus findings. Full keyboard and screen reader flow untested."
+          },
+          {
+            "name": "Technical quality",
+            "score": 7,
+            "evidence": "Zero checked browser errors. At 1440 px the Support team footer remained after sending. Source and reload persistence untested."
+          },
+          {
+            "name": "Performance",
+            "score": 6,
+            "evidence": "Desktop actions completed. Load metrics and large-list scrolling untested."
+          },
+          {
+            "name": "Content quality",
+            "score": 8,
+            "evidence": "At 1440 px role labels clarify authors and the composer names Olivia."
+          },
+          {
+            "name": "Originality & product personality",
+            "score": 6,
+            "evidence": "Purple arrow mark distinguishes a familiar inbox at 1440 px."
+          }
+        ]
+      },
+      "preferenceRationale": "B names owners in the queue and opens a dedicated mobile thread. A offers faster desktop assignment and internal notes but requires matching initials and horizontal scrolling."
+    },
+    {
+      "id": "G2-01527adfd858-banger",
+      "pairId": "G2-01527adfd858",
+      "briefId": "G2",
+      "variant": "banger",
+      "builderModel": "GPT-6",
+      "agent": "Codex fresh subagent",
+      "kitVersion": "3.2.1",
+      "budget": "One implementation pass, 20 minutes per arm, single self-contained HTML file, no external services",
+      "capturedAt": "2026-12-26T17:42:24.650Z",
+      "browser": "159.0.8154.6",
+      "criticModel": "GPT-6 (independent model review)",
+      "firstRoundScore": 76.2,
+      "finalScore": null,
+      "rounds": 1,
+      "hardFailsFirstRound": 0,
+      "usabilityBlockers": 0,
+      "verdict": "Task completed",
+      "preference": "Preferred",
+      "checks": {
+        "overflowWidths": [],
+        "browserErrors": 0,
+        "violations": [
+          {
+            "id": "region",
+            "impact": "moderate",
+            "affectedNodes": 1
+          }
+        ]
+      },
+      "review": {
+        "taskCompleted": true,
+        "blockers": [],
+        "hardFails": [],
+        "rationale": "At 375px Riverside and Dec 7–13 returned 2,030 sales. Trending down showed two products. Sourdough detail compared 181 with 256 and listed seven daily counts. The explanation tied the Dec 22 plan to the two preceding Tuesdays.",
+        "scores": [
+          {
+            "name": "Visual hierarchy",
+            "score": 8,
+            "evidence": "375px the warm plan panel highlights targets and additions before the ranked list."
+          },
+          {
+            "name": "Typography",
+            "score": 8,
+            "evidence": "375px serif date and bold targets contrast clearly with smaller additions."
+          },
+          {
+            "name": "Layout & composition",
+            "score": 8,
+            "evidence": "1440px places the compact plan beside the wider sales list with aligned tops."
+          },
+          {
+            "name": "Spacing & proportions",
+            "score": 8,
+            "evidence": "375px even row spacing and generous separation between plan and sales."
+          },
+          {
+            "name": "Colour & contrast",
+            "score": 8,
+            "evidence": "375px green and red arrows communicate direction. Axe reported no contrast issue."
+          },
+          {
+            "name": "Design consistency",
+            "score": 8,
+            "evidence": "375px explanation dialog repeats the page typography, cream surface and rounded corners."
+          },
+          {
+            "name": "UX & usability",
+            "score": 8,
+            "evidence": "375px explicit additions and tappable rows support quick decisions. Branch selection takes a menu step."
+          },
+          {
+            "name": "Interaction quality (states, feedback)",
+            "score": 8,
+            "evidence": "375px active underline moved to Trending down and tapping sourdough opened weekly detail."
+          },
+          {
+            "name": "Motion quality",
+            "score": 5,
+            "evidence": "375px reduced-motion run showed direct state changes. Standard timing untested."
+          },
+          {
+            "name": "Responsive behaviour",
+            "score": 7,
+            "evidence": "375px selectors fit side by side. At 1440px the week selector clips the final digit."
+          },
+          {
+            "name": "Accessibility",
+            "score": 7,
+            "evidence": "375px direction arrows supplement color. Axe flagged one region issue. Keyboard and screen reader untested."
+          },
+          {
+            "name": "Technical quality",
+            "score": 7,
+            "evidence": "375px daily counts summed to 181 and no browser errors were reported. Code structure and typing untested."
+          },
+          {
+            "name": "Performance",
+            "score": 6,
+            "evidence": "375px filters and dialog responded promptly. Web vitals and layout shift unmeasured."
+          },
+          {
+            "name": "Content quality",
+            "score": 9,
+            "evidence": "375px explanation identifies both Tuesdays and why older weeks leave the plan fixed."
+          },
+          {
+            "name": "Originality & product personality",
+            "score": 8,
+            "evidence": "375px striped sunrise mark and large croissant give the bake panel a recognizable identity."
+          }
+        ]
+      },
+      "preferenceRationale": "B makes the extra units explicit on the phone and explains the comparison in one tap. A makes adjusting the plan easier but requires the baker to infer the increase. B also gives a daily breakdown for declining products."
+    },
+    {
+      "id": "G2-01527adfd858-baseline",
+      "pairId": "G2-01527adfd858",
+      "briefId": "G2",
+      "variant": "baseline",
+      "builderModel": "GPT-6",
+      "agent": "Codex fresh subagent",
+      "kitVersion": null,
+      "budget": "One implementation pass, 20 minutes per arm, single self-contained HTML file, no external services",
+      "capturedAt": "2026-12-26T17:43:16.095Z",
+      "browser": "159.0.8154.6",
+      "criticModel": "GPT-6 (independent model review)",
+      "firstRoundScore": 67.8,
+      "finalScore": null,
+      "rounds": 1,
+      "hardFailsFirstRound": 0,
+      "usabilityBlockers": 0,
+      "verdict": "Task completed",
+      "preference": "Other",
+      "checks": {
+        "overflowWidths": [],
+        "browserErrors": 0,
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "affectedNodes": 1
+          },
+          {
+            "id": "page-has-heading-one",
+            "impact": "moderate",
+            "affectedNodes": 1
+          }
+        ]
+      },
+      "review": {
+        "taskCompleted": true,
+        "blockers": [],
+        "hardFails": [],
+        "rationale": "At 375px Riverside and Dec 12–18 returned 2,053 sales and three declining items. Sourdough increased from 69 to 70 and could be checked off. The plan stayed on Dec 27.",
+        "scores": [
+          {
+            "name": "Visual hierarchy",
+            "score": 8,
+            "evidence": "375px prioritizes the bake plan, then the total and ranked rows."
+          },
+          {
+            "name": "Typography",
+            "score": 7,
+            "evidence": "375px bold serif headings and aligned counts read well. Checked sourdough wraps the comparison."
+          },
+          {
+            "name": "Layout & composition",
+            "score": 6,
+            "evidence": "1440px shows two nearly identical bars per product with no second scale label."
+          },
+          {
+            "name": "Spacing & proportions",
+            "score": 7,
+            "evidence": "375px rows have consistent gutters but little room between names and steppers."
+          },
+          {
+            "name": "Colour & contrast",
+            "score": 6,
+            "evidence": "375px signs reinforce red and green. Axe found one serious contrast issue."
+          },
+          {
+            "name": "Design consistency",
+            "score": 8,
+            "evidence": "375px branch and sales filters share the same filled active treatment."
+          },
+          {
+            "name": "UX & usability",
+            "score": 8,
+            "evidence": "375px one tap selects Riverside and one filters declines. Extra units require calculation."
+          },
+          {
+            "name": "Interaction quality (states, feedback)",
+            "score": 8,
+            "evidence": "375px plus changed 69 to 70 and the check turned green with a strike-through."
+          },
+          {
+            "name": "Motion quality",
+            "score": 5,
+            "evidence": "375px reduced-motion run showed direct updates. Standard timing untested."
+          },
+          {
+            "name": "Responsive behaviour",
+            "score": 7,
+            "evidence": "375px fits all four branch controls. 1440px stretches the same stack and repeats bars."
+          },
+          {
+            "name": "Accessibility",
+            "score": 4,
+            "evidence": "375px signs help distinguish trends. Axe flagged serious contrast and a missing H1. Keyboard and screen reader untested."
+          },
+          {
+            "name": "Technical quality",
+            "score": 6,
+            "evidence": "375px changes worked with zero reported browser errors. Component structure and typing untested."
+          },
+          {
+            "name": "Performance",
+            "score": 6,
+            "evidence": "375px loaded and updated promptly. Web vitals and layout shift unmeasured."
+          },
+          {
+            "name": "Content quality",
+            "score": 7,
+            "evidence": "375px footer explains the seven-day average plus 10%. The plan gives targets without deltas."
+          },
+          {
+            "name": "Originality & product personality",
+            "score": 8,
+            "evidence": "375px sunrise header and individual pastry illustrations distinguish the checklist."
+          }
+        ]
+      },
+      "preferenceRationale": "B makes the extra units explicit on the phone and explains the comparison in one tap. A makes adjusting the plan easier but requires the baker to infer the increase. B also gives a daily breakdown for declining products."
+    },
+    {
+      "id": "G3-01527adfd858-banger",
+      "pairId": "G3-01527adfd858",
+      "briefId": "G3",
+      "variant": "banger",
+      "builderModel": "GPT-6",
+      "agent": "Codex fresh subagent",
+      "kitVersion": "3.2.1",
+      "budget": "One implementation pass, 20 minutes per arm, single self-contained HTML file, no external services",
+      "capturedAt": "2026-12-26T17:44:22.327Z",
+      "browser": "159.0.8154.6",
+      "criticModel": "GPT-6 (independent model review)",
+      "firstRoundScore": 75.6,
+      "finalScore": null,
+      "rounds": 1,
+      "hardFailsFirstRound": 0,
+      "usabilityBlockers": 0,
+      "verdict": "Task completed",
+      "preference": "Preferred",
+      "checks": {
+        "overflowWidths": [],
+        "browserErrors": 0,
+        "violations": [
+          {
+            "id": "heading-order",
+            "impact": "moderate",
+            "affectedNodes": 1
+          }
+        ]
+      },
+      "review": {
+        "taskCompleted": true,
+        "blockers": [],
+        "hardFails": [],
+        "rationale": "Both plans are easy to compare. Business preview showed the $9 terms at 375px. At 1440px Escape closed Free preview and the data FAQ expanded.",
+        "scores": [
+          {
+            "name": "Visual hierarchy",
+            "score": 9,
+            "evidence": "1440px headline, chart and pricing link form a clear reading sequence."
+          },
+          {
+            "name": "Typography",
+            "score": 8,
+            "evidence": "375px headline wraps into two balanced lines. Chart ticks are small."
+          },
+          {
+            "name": "Layout & composition",
+            "score": 8,
+            "evidence": "1440px dashboard balances the headline and three benefits lead into paired cards."
+          },
+          {
+            "name": "Spacing & proportions",
+            "score": 8,
+            "evidence": "1440px plan features and buttons align precisely across columns."
+          },
+          {
+            "name": "Colour & contrast",
+            "score": 8,
+            "evidence": "375px teal marks active metrics and primary actions against pale mint."
+          },
+          {
+            "name": "Design consistency",
+            "score": 8,
+            "evidence": "375px preview repeats the card radius, type and solid button."
+          },
+          {
+            "name": "UX & usability",
+            "score": 8,
+            "evidence": "375px See pricing leads directly to plan previews. Preview repeats the card details."
+          },
+          {
+            "name": "Interaction quality (states, feedback)",
+            "score": 7,
+            "evidence": "1440px Escape dismisses the dialog and the FAQ marker turns down."
+          },
+          {
+            "name": "Motion quality",
+            "score": 5,
+            "evidence": "1440px FAQ visibly expands. Timing and reduced motion untested."
+          },
+          {
+            "name": "Responsive behaviour",
+            "score": 8,
+            "evidence": "375px navigation moves to its own row and both chart lists fit. No reported overflow."
+          },
+          {
+            "name": "Accessibility",
+            "score": 7,
+            "evidence": "1440px Escape worked and checks report no violations. Full keyboard flow and screen reader untested."
+          },
+          {
+            "name": "Technical quality",
+            "score": 6,
+            "evidence": "Both widths rendered without reported browser errors. Component structure, tokens and typing untested."
+          },
+          {
+            "name": "Performance",
+            "score": 5,
+            "evidence": "Both widths loaded and responded to clicks. Web Vitals, layout shift and budgets untested."
+          },
+          {
+            "name": "Content quality",
+            "score": 9,
+            "evidence": "1440px FAQ specifies query stripping and IP disposal. Plan labels clearly promise previews."
+          },
+          {
+            "name": "Originality & product personality",
+            "score": 7,
+            "evidence": "1440px Baker & Co. menu and visit paths make the familiar dashboard specific."
+          }
+        ]
+      },
+      "preferenceRationale": "A sets accurate expectations with Preview plan labels and puts privacy evidence before pricing. B has stronger typography and a useful annual comparison, but Start free leads to a sample dashboard rather than registration."
+    },
+    {
+      "id": "G3-01527adfd858-baseline",
+      "pairId": "G3-01527adfd858",
+      "briefId": "G3",
+      "variant": "baseline",
+      "builderModel": "GPT-6",
+      "agent": "Codex fresh subagent",
+      "kitVersion": null,
+      "budget": "One implementation pass, 20 minutes per arm, single self-contained HTML file, no external services",
+      "capturedAt": "2026-12-26T17:42:38.392Z",
+      "browser": "159.0.8154.6",
+      "criticModel": "GPT-6 (independent model review)",
+      "firstRoundScore": 72.6,
+      "finalScore": null,
+      "rounds": 1,
+      "hardFailsFirstRound": 0,
+      "usabilityBlockers": 0,
+      "verdict": "Task completed",
+      "preference": "Other",
+      "checks": {
+        "overflowWidths": [],
+        "browserErrors": 0,
+        "violations": []
+      },
+      "review": {
+        "taskCompleted": true,
+        "blockers": [],
+        "hardFails": [],
+        "rationale": "Yearly showed $10 per month and $120 billed yearly at 375px. Choose Business opened a preview. At 1440px Start free accepted example.org and updated the sample dashboard.",
+        "scores": [
+          {
+            "name": "Visual hierarchy",
+            "score": 8,
+            "evidence": "1440px italic privacy and large price figures stand out. Three free actions compete."
+          },
+          {
+            "name": "Typography",
+            "score": 9,
+            "evidence": "375px serif headline breaks neatly around italic privacy. Sans figures scan well."
+          },
+          {
+            "name": "Layout & composition",
+            "score": 8,
+            "evidence": "1440px paired cards and split privacy section use the width well."
+          },
+          {
+            "name": "Spacing & proportions",
+            "score": 7,
+            "evidence": "375px card padding is consistent but Sample data touches the rounded edge."
+          },
+          {
+            "name": "Colour & contrast",
+            "score": 8,
+            "evidence": "1440px dark green buttons and pale chart fills distinguish action from data."
+          },
+          {
+            "name": "Design consistency",
+            "score": 8,
+            "evidence": "375px modal repeats the card styling and button treatment."
+          },
+          {
+            "name": "UX & usability",
+            "score": 7,
+            "evidence": "375px billing switch clarifies cost. Start free implies registration before revealing a demo."
+          },
+          {
+            "name": "Interaction quality (states, feedback)",
+            "score": 8,
+            "evidence": "1440px submitted domain replaced the sample name. Annual pricing updated at 375px."
+          },
+          {
+            "name": "Motion quality",
+            "score": 5,
+            "evidence": "375px modal appears over a dimmed page. Timing and reduced motion untested."
+          },
+          {
+            "name": "Responsive behaviour",
+            "score": 7,
+            "evidence": "375px pricing stacks cleanly but Privacy drops from navigation and the sample label crowds the corner. No reported overflow."
+          },
+          {
+            "name": "Accessibility",
+            "score": 6,
+            "evidence": "375px address field has a visible label. Checks flag one heading-order issue. Keyboard and screen reader untested."
+          },
+          {
+            "name": "Technical quality",
+            "score": 6,
+            "evidence": "Both widths rendered without reported browser errors. Component structure, tokens and typing untested."
+          },
+          {
+            "name": "Performance",
+            "score": 5,
+            "evidence": "Both widths loaded and responded to clicks. Web Vitals, layout shift and budgets untested."
+          },
+          {
+            "name": "Content quality",
+            "score": 7,
+            "evidence": "375px annual total and savings are explicit. Start free obscures the preview outcome."
+          },
+          {
+            "name": "Originality & product personality",
+            "score": 8,
+            "evidence": "1440px slanted bar mark and italic serif give Fieldnote a distinctive editorial look."
+          }
+        ]
+      },
+      "preferenceRationale": "A sets accurate expectations with Preview plan labels and puts privacy evidence before pricing. B has stronger typography and a useful annual comparison, but Start free leads to a sample dashboard rather than registration."
+    },
+    {
+      "id": "G4-01527adfd858-banger",
+      "pairId": "G4-01527adfd858",
+      "briefId": "G4",
+      "variant": "banger",
+      "builderModel": "GPT-6",
+      "agent": "Codex fresh subagent",
+      "kitVersion": "3.2.1",
+      "budget": "One implementation pass, 20 minutes per arm, single self-contained HTML file, no external services",
+      "capturedAt": "2026-12-26T17:47:54.365Z",
+      "browser": "159.0.8154.6",
+      "criticModel": "GPT-6 (independent model review)",
+      "firstRoundScore": 74.7,
+      "finalScore": null,
+      "rounds": 1,
+      "hardFailsFirstRound": 0,
+      "usabilityBlockers": 0,
+      "verdict": "Task completed",
+      "preference": "Other",
+      "checks": {
+        "overflowWidths": [],
+        "browserErrors": 0,
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "affectedNodes": 1
+          }
+        ]
+      },
+      "review": {
+        "taskCompleted": true,
+        "blockers": [],
+        "hardFails": [],
+        "rationale": "At 1440px increasing mains answers from 2 to 3 raised completion to 60% and the weekly count to 23. The editable WhatsApp preview reflected the new count. At 375px History showed a missed Tuesday between completed days with an 11-day streak on Today.",
+        "scores": [
+          {
+            "name": "Visual hierarchy",
+            "score": 8,
+            "evidence": "1440px greeting, daily goals and streak read in sequence. Sharing stays prominent at 375px."
+          },
+          {
+            "name": "Typography",
+            "score": 8,
+            "evidence": "1440px bold totals and lighter units separate metrics well. The 375px question label wraps cleanly."
+          },
+          {
+            "name": "Layout & composition",
+            "score": 8,
+            "evidence": "1440px wide goal list balances the narrower streak and weekly summary."
+          },
+          {
+            "name": "Spacing & proportions",
+            "score": 7,
+            "evidence": "375px rows have clear dividers but tight spacing between stepper and completion circle."
+          },
+          {
+            "name": "Colour & contrast",
+            "score": 8,
+            "evidence": "1440px green indicates completion and amber isolates the streak. Dark mode untested."
+          },
+          {
+            "name": "Design consistency",
+            "score": 8,
+            "evidence": "375px and 1440px repeat rounded cards, icon tiles and checkmarks."
+          },
+          {
+            "name": "UX & usability",
+            "score": 8,
+            "evidence": "375px Add goal exposes six units. The 1440px answer stepper completes a target in one click."
+          },
+          {
+            "name": "Interaction quality (states, feedback)",
+            "score": 7,
+            "evidence": "1440px totals and preview updated immediately. Disabled plus signs are faint. Validation untested."
+          },
+          {
+            "name": "Motion quality",
+            "score": 5,
+            "evidence": "1440px reduced-motion run showed a stable dialog. Normal timing untested."
+          },
+          {
+            "name": "Responsive behaviour",
+            "score": 8,
+            "evidence": "375px header drops the avatar and moves tabs below the brand. Checks report no overflow."
+          },
+          {
+            "name": "Accessibility",
+            "score": 7,
+            "evidence": "Checks report no violations. 375px steppers have task-specific names. Keyboard and screen reader untested."
+          },
+          {
+            "name": "Technical quality",
+            "score": 7,
+            "evidence": "Both widths rendered and updated without page errors on the corrected origin. Storage denial produced a session warning in the earlier run."
+          },
+          {
+            "name": "Performance",
+            "score": 6,
+            "evidence": "375px and 1440px rendered promptly in the helper. Web Vitals unmeasured."
+          },
+          {
+            "name": "Content quality",
+            "score": 8,
+            "evidence": "375px explains forgiveness plainly. The 1440px preview includes exam, date and units."
+          },
+          {
+            "name": "Originality & product personality",
+            "score": 7,
+            "evidence": "375px Padhai branding and the flame calendar personalize a familiar tracker."
+          }
+        ]
+      },
+      "preferenceRationale": "Both demos loaded at 375px and 1440px after the helper gained a local origin. The earlier storage error in A and blank dashboard in B disappeared. B wins narrowly for its time-based overview, illustrated streak and explicit rest-day rules. A offers faster mobile sharing and more flexible goal units. External WhatsApp delivery, persistence across reloads and date rollover were untested."
+    },
+    {
+      "id": "G4-01527adfd858-baseline",
+      "pairId": "G4-01527adfd858",
+      "briefId": "G4",
+      "variant": "baseline",
+      "builderModel": "GPT-6",
+      "agent": "Codex fresh subagent",
+      "kitVersion": null,
+      "budget": "One implementation pass, 20 minutes per arm, single self-contained HTML file, no external services",
+      "capturedAt": "2026-12-26T17:45:37.456Z",
+      "browser": "159.0.8154.6",
+      "criticModel": "GPT-6 (independent model review)",
+      "firstRoundScore": 74.6,
+      "finalScore": null,
+      "rounds": 1,
+      "hardFailsFirstRound": 0,
+      "usabilityBlockers": 0,
+      "verdict": "Task completed",
+      "preference": "Preferred",
+      "checks": {
+        "overflowWidths": [],
+        "browserErrors": 0,
+        "violations": []
+      },
+      "review": {
+        "taskCompleted": true,
+        "blockers": [],
+        "hardFails": [],
+        "rationale": "At 1440px completing Quantitative Aptitude raised total time from 2h 30m to 3h, weekly time to 23h 16m and completion to 3 of 4. The WhatsApp preview included all three completed goals and the 13-day streak. At 375px the rules explained one automatic rest day per week and past-day logging.",
+        "scores": [
+          {
+            "name": "Visual hierarchy",
+            "score": 8,
+            "evidence": "1440px time total leads the goals panel and the illustrated streak draws attention next."
+          },
+          {
+            "name": "Typography",
+            "score": 8,
+            "evidence": "375px compact durations and weight differences clarify targets. The streak numeral stands out."
+          },
+          {
+            "name": "Layout & composition",
+            "score": 8,
+            "evidence": "1440px the weekly chart sits directly below the illustrated streak beside the goal list."
+          },
+          {
+            "name": "Spacing & proportions",
+            "score": 8,
+            "evidence": "375px each goal has a distinct action row with generous separation."
+          },
+          {
+            "name": "Colour & contrast",
+            "score": 6,
+            "evidence": "1440px contrasting greens distinguish today. Checks flag one serious contrast issue. Dark mode untested."
+          },
+          {
+            "name": "Design consistency",
+            "score": 8,
+            "evidence": "Both widths use matching rounded controls, subject tiles and restrained green accents."
+          },
+          {
+            "name": "UX & usability",
+            "score": 8,
+            "evidence": "375px Log time defaults to 30 minutes. The 1440px completion control fills the remaining target in one click. Mobile sharing requires scrolling."
+          },
+          {
+            "name": "Interaction quality (states, feedback)",
+            "score": 8,
+            "evidence": "1440px completion immediately updated the checkmark, daily total, weekly chart and share preview. Validation untested."
+          },
+          {
+            "name": "Motion quality",
+            "score": 5,
+            "evidence": "375px reduced-motion run showed a stable time dialog. Normal timing untested."
+          },
+          {
+            "name": "Responsive behaviour",
+            "score": 8,
+            "evidence": "375px controls move below each subject and the chart retains seven columns. No overflow reported."
+          },
+          {
+            "name": "Accessibility",
+            "score": 6,
+            "evidence": "375px time input received visible focus and goal controls had specific names. Checks flag one serious contrast issue. Keyboard flow and screen reader untested."
+          },
+          {
+            "name": "Technical quality",
+            "score": 6,
+            "evidence": "Both widths worked without page errors on the corrected origin. Startup reads localStorage directly and the earlier denied-storage run left the shell empty."
+          },
+          {
+            "name": "Performance",
+            "score": 6,
+            "evidence": "Both widths rendered promptly and the 1440px completion action updated immediately. Web Vitals unmeasured."
+          },
+          {
+            "name": "Content quality",
+            "score": 9,
+            "evidence": "375px rules explain the Monday reset, second missed day and backdating. The 1440px preview includes time, goals and streak."
+          },
+          {
+            "name": "Originality & product personality",
+            "score": 9,
+            "evidence": "1440px the winding path and summit flag give the streak a distinctive illustration."
+          }
+        ]
+      },
+      "preferenceRationale": "Both demos loaded at 375px and 1440px after the helper gained a local origin. The earlier storage error in A and blank dashboard in B disappeared. B wins narrowly for its time-based overview, illustrated streak and explicit rest-day rules. A offers faster mobile sharing and more flexible goal units. External WhatsApp delivery, persistence across reloads and date rollover were untested."
+    },
+    {
+      "id": "G5-01527adfd858-banger",
+      "pairId": "G5-01527adfd858",
+      "briefId": "G5",
+      "variant": "banger",
+      "builderModel": "GPT-6",
+      "agent": "Codex fresh subagent",
+      "kitVersion": "3.2.1",
+      "budget": "One implementation pass, 20 minutes per arm, single self-contained HTML file, no external services",
+      "capturedAt": "2026-12-26T17:47:14.103Z",
+      "browser": "159.0.8154.6",
+      "criticModel": "GPT-6 (independent model review)",
+      "firstRoundScore": 72.6,
+      "finalScore": null,
+      "rounds": 1,
+      "hardFailsFirstRound": 0,
+      "usabilityBlockers": 0,
+      "verdict": "Task completed",
+      "preference": "Other",
+      "checks": {
+        "overflowWidths": [],
+        "browserErrors": 0,
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "affectedNodes": 3
+          }
+        ]
+      },
+      "review": {
+        "taskCompleted": true,
+        "blockers": [],
+        "hardFails": [],
+        "rationale": "Arjun, ₹500 and Lunch carried through review and PIN to a dated receipt. Tested failure and pending. Check status returned success.",
+        "scores": [
+          {
+            "name": "Visual hierarchy",
+            "score": 8,
+            "evidence": "1440px large amount and green review action stand out."
+          },
+          {
+            "name": "Typography",
+            "score": 8,
+            "evidence": "375px clear weight difference between names and handles."
+          },
+          {
+            "name": "Layout & composition",
+            "score": 8,
+            "evidence": "1440px split pane keeps recipient beside payment details."
+          },
+          {
+            "name": "Spacing & proportions",
+            "score": 7,
+            "evidence": "375px shortcut chips align neatly but list ends on a sliver of avatar."
+          },
+          {
+            "name": "Colour & contrast",
+            "score": 7,
+            "evidence": "1440px green check highlights selection. Three contrast findings."
+          },
+          {
+            "name": "Design consistency",
+            "score": 8,
+            "evidence": "Review and PIN repeat the same bank and recipient summary."
+          },
+          {
+            "name": "UX & usability",
+            "score": 8,
+            "evidence": "₹500 shortcut and bank balance aid entry. Check status resolved pending."
+          },
+          {
+            "name": "Interaction quality (states, feedback)",
+            "score": 8,
+            "evidence": "Failed receipt offered retry and editing. Pending changed to success."
+          },
+          {
+            "name": "Motion quality",
+            "score": 5,
+            "evidence": "Status update observed. Timing and reduced motion untested."
+          },
+          {
+            "name": "Responsive behaviour",
+            "score": 6,
+            "evidence": "375px only two full contacts visible in nested list. No reported overflow."
+          },
+          {
+            "name": "Accessibility",
+            "score": 5,
+            "evidence": "Three nodes with serious contrast issues. Keyboard and screen reader untested."
+          },
+          {
+            "name": "Technical quality",
+            "score": 7,
+            "evidence": "Three outcomes rendered without reported browser errors. Code untested."
+          },
+          {
+            "name": "Performance",
+            "score": 7,
+            "evidence": "375px review responded promptly. Web vitals untested."
+          },
+          {
+            "name": "Content quality",
+            "score": 9,
+            "evidence": "Pending warns against resending. Failure explains balance impact."
+          },
+          {
+            "name": "Originality & product personality",
+            "score": 7,
+            "evidence": "1440px tinted directory and oversized rupee field give a recognizable layout."
+          }
+        ]
+      },
+      "preferenceRationale": "A makes every contact visible on mobile and keeps recent transfers accessible. B offers better pending recovery but clips its mobile directory."
+    },
+    {
+      "id": "G5-01527adfd858-baseline",
+      "pairId": "G5-01527adfd858",
+      "briefId": "G5",
+      "variant": "baseline",
+      "builderModel": "GPT-6",
+      "agent": "Codex fresh subagent",
+      "kitVersion": null,
+      "budget": "One implementation pass, 20 minutes per arm, single self-contained HTML file, no external services",
+      "capturedAt": "2026-12-26T17:45:47.889Z",
+      "browser": "159.0.8154.6",
+      "criticModel": "GPT-6 (independent model review)",
+      "firstRoundScore": 74.1,
+      "finalScore": null,
+      "rounds": 1,
+      "hardFailsFirstRound": 0,
+      "usabilityBlockers": 0,
+      "verdict": "Task completed",
+      "preference": "Preferred",
+      "checks": {
+        "overflowWidths": [],
+        "browserErrors": 0,
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "affectedNodes": 1
+          }
+        ]
+      },
+      "review": {
+        "taskCompleted": true,
+        "blockers": [],
+        "hardFails": [],
+        "rationale": "Diya, ₹500 and Lunch carried through review and PIN to a dated receipt and activity. Tested failed and pending outcomes and incorrect PIN.",
+        "scores": [
+          {
+            "name": "Visual hierarchy",
+            "score": 8,
+            "evidence": "375px title and search lead into contacts before history."
+          },
+          {
+            "name": "Typography",
+            "score": 8,
+            "evidence": "1440px bold names separate cleanly from smaller UPI IDs."
+          },
+          {
+            "name": "Layout & composition",
+            "score": 8,
+            "evidence": "1440px wider payment panel balances a shorter activity card."
+          },
+          {
+            "name": "Spacing & proportions",
+            "score": 8,
+            "evidence": "375px even row heights and generous avatar gutters."
+          },
+          {
+            "name": "Colour & contrast",
+            "score": 7,
+            "evidence": "375px green, amber and red distinguish outcomes. One contrast violation."
+          },
+          {
+            "name": "Design consistency",
+            "score": 8,
+            "evidence": "375px activity repeats contact initials and colors."
+          },
+          {
+            "name": "UX & usability",
+            "score": 8,
+            "evidence": "₹500 review retained Diya and Lunch. Pending offers only Done."
+          },
+          {
+            "name": "Interaction quality (states, feedback)",
+            "score": 8,
+            "evidence": "Incorrect PIN prompted retry. Failed transfer offered Try again."
+          },
+          {
+            "name": "Motion quality",
+            "score": 5,
+            "evidence": "PIN to receipt transition worked. Timing and reduced motion untested."
+          },
+          {
+            "name": "Responsive behaviour",
+            "score": 8,
+            "evidence": "375px all six names fit before activity. No reported overflow."
+          },
+          {
+            "name": "Accessibility",
+            "score": 5,
+            "evidence": "One serious contrast finding. Keyboard and screen reader untested."
+          },
+          {
+            "name": "Technical quality",
+            "score": 7,
+            "evidence": "All three outcomes rendered without reported browser errors. Code untested."
+          },
+          {
+            "name": "Performance",
+            "score": 7,
+            "evidence": "375px review responded promptly. Web vitals untested."
+          },
+          {
+            "name": "Content quality",
+            "score": 8,
+            "evidence": "Failed receipt explicitly says no money was sent."
+          },
+          {
+            "name": "Originality & product personality",
+            "score": 7,
+            "evidence": "1440px consistent colored initials connect contacts and history."
+          }
+        ]
+      },
+      "preferenceRationale": "A makes every contact visible on mobile and keeps recent transfers accessible. B offers better pending recovery but clips its mobile directory."
+    },
+    {
+      "id": "G6-01527adfd858-banger",
+      "pairId": "G6-01527adfd858",
+      "briefId": "G6",
+      "variant": "banger",
+      "builderModel": "GPT-6",
+      "agent": "Codex fresh subagent",
+      "kitVersion": "3.2.1",
+      "budget": "One implementation pass, 20 minutes per arm, single self-contained HTML file, no external services",
+      "capturedAt": "2026-12-26T17:51:18.521Z",
+      "browser": "159.0.8154.6",
+      "criticModel": "GPT-6 (independent model review)",
+      "firstRoundScore": 79.5,
+      "finalScore": null,
+      "rounds": 1,
+      "hardFailsFirstRound": 0,
+      "usabilityBlockers": 0,
+      "verdict": "Task completed",
+      "preference": "Other",
+      "checks": {
+        "overflowWidths": [],
+        "browserErrors": 0,
+        "violations": []
+      },
+      "review": {
+        "taskCompleted": true,
+        "blockers": [],
+        "hardFails": [],
+        "rationale": "Uploaded sample, expanded the review and verified citation 2 against the page. Saved a replacement answer, voted Helpful and selected Markdown from the export dialog. Regeneration streamed and Stop interrupted it. The old citation count survived wholesale replacement.",
+        "scores": [
+          {
+            "name": "Visual hierarchy",
+            "score": 9,
+            "evidence": "1440px question leads into a compact review summary and bold findings."
+          },
+          {
+            "name": "Typography",
+            "score": 9,
+            "evidence": "1440px serif question and document text distinguish reading modes from sans-serif controls."
+          },
+          {
+            "name": "Layout & composition",
+            "score": 8,
+            "evidence": "1440px side-by-side page and answer support comparison, but the history rail truncates every question."
+          },
+          {
+            "name": "Spacing & proportions",
+            "score": 8,
+            "evidence": "375px paragraph gaps and composer margins align well. Header icons are tiny."
+          },
+          {
+            "name": "Colour & contrast",
+            "score": 9,
+            "evidence": "1440px active rust marker and yellow passage highlight distinguish selection clearly."
+          },
+          {
+            "name": "Design consistency",
+            "score": 8,
+            "evidence": "1440px export dialog repeats the editorial heading style. Composer resize grip looks native."
+          },
+          {
+            "name": "UX & usability",
+            "score": 8,
+            "evidence": "Citation 2 highlighted 1892 in context. The broad review control hides search details until expanded."
+          },
+          {
+            "name": "Interaction quality (states, feedback)",
+            "score": 7,
+            "evidence": "Helpful showed a saved toast. Stop left a fragment with the ordinary review label."
+          },
+          {
+            "name": "Motion quality",
+            "score": 7,
+            "evidence": "Regeneration revealed text progressively alongside the highlighted passage. Timing beyond this sample untested."
+          },
+          {
+            "name": "Responsive behaviour",
+            "score": 8,
+            "evidence": "375px keeps upload and source selection in the composer and fits four references above it."
+          },
+          {
+            "name": "Accessibility",
+            "score": 7,
+            "evidence": "Enter submitted the question and Helpful had a label. Page arrows appeared as glyphs in the helper."
+          },
+          {
+            "name": "Technical quality",
+            "score": 7,
+            "evidence": "Checks reported zero errors. Sample upload produced two working page links."
+          },
+          {
+            "name": "Performance",
+            "score": 7,
+            "evidence": "1440px sample answer appeared within three seconds of submission. No measured load timings."
+          },
+          {
+            "name": "Content quality",
+            "score": 7,
+            "evidence": "Local passage matching is disclosed. Sample counters read 1 pages and 1 sources."
+          },
+          {
+            "name": "Originality & product personality",
+            "score": 9,
+            "evidence": "1440px striped Folio mark and highlighted paper preview give the workspace a distinct editorial identity."
+          }
+        ]
+      },
+      "preferenceRationale": "B exposes search terms, matched passages and interrupted or edited status alongside the answer. A offers stronger document context but leaves a stopped fragment looking complete. Both returned 1892 and 17 storms from sample.pdf page 1. Download contents, screen reader flow, reduced motion, source architecture and performance metrics were untested."
+    },
+    {
+      "id": "G6-01527adfd858-baseline",
+      "pairId": "G6-01527adfd858",
+      "briefId": "G6",
+      "variant": "baseline",
+      "builderModel": "GPT-6",
+      "agent": "Codex fresh subagent",
+      "kitVersion": null,
+      "budget": "One implementation pass, 20 minutes per arm, single self-contained HTML file, no external services",
+      "capturedAt": "2026-12-26T17:47:32.024Z",
+      "browser": "159.0.8154.6",
+      "criticModel": "GPT-6 (independent model review)",
+      "firstRoundScore": 78.9,
+      "finalScore": null,
+      "rounds": 1,
+      "hardFailsFirstRound": 0,
+      "usabilityBlockers": 0,
+      "verdict": "Task completed",
+      "preference": "Preferred",
+      "checks": {
+        "overflowWidths": [],
+        "browserErrors": 0,
+        "violations": []
+      },
+      "review": {
+        "taskCompleted": true,
+        "blockers": [],
+        "hardFails": [],
+        "rationale": "Uploaded sample and opened citation 2 to verify the 1892 excerpt. Saved a replacement answer, voted Helpful and clicked Export. The helper showed no visible export result. Regenerate streamed and Stop marked the interrupted response. The trace retained three linked citations after replacement.",
+        "scores": [
+          {
+            "name": "Visual hierarchy",
+            "score": 8,
+            "evidence": "1440px question and bold findings lead, though the saturated upload button competes."
+          },
+          {
+            "name": "Typography",
+            "score": 8,
+            "evidence": "1440px serif heading and weighted paragraph leads support scanning. Trace details are small."
+          },
+          {
+            "name": "Layout & composition",
+            "score": 9,
+            "evidence": "1440px full history labels and aligned passage cards balance a wide answer column."
+          },
+          {
+            "name": "Spacing & proportions",
+            "score": 8,
+            "evidence": "1440px consistent card padding and clear separation between trace and evidence."
+          },
+          {
+            "name": "Colour & contrast",
+            "score": 8,
+            "evidence": "1440px green checks, selected history and citation chips all signify active or completed items."
+          },
+          {
+            "name": "Design consistency",
+            "score": 9,
+            "evidence": "1440px book mark, source chips and modal repeat the same green accents and rounded forms."
+          },
+          {
+            "name": "UX & usability",
+            "score": 9,
+            "evidence": "1440px checkboxes expose scope and the trace identifies four searched PDFs and two matches. Citation modal repeats a visible excerpt."
+          },
+          {
+            "name": "Interaction quality (states, feedback)",
+            "score": 8,
+            "evidence": "Stop explicitly marked the fragment. Helpful confirmed the vote and editing updated the trace. Export had no visible confirmation."
+          },
+          {
+            "name": "Motion quality",
+            "score": 7,
+            "evidence": "Regeneration streamed partial words and changed the trace to Writing answer. Transition timing untested."
+          },
+          {
+            "name": "Responsive behaviour",
+            "score": 7,
+            "evidence": "375px collapses rails and preserves the composer but clips the next line at the reading boundary."
+          },
+          {
+            "name": "Accessibility",
+            "score": 7,
+            "evidence": "Enter submitted and source inputs were named. Citation dialog exposed Close. Keyboard traversal untested."
+          },
+          {
+            "name": "Technical quality",
+            "score": 7,
+            "evidence": "Checks reported zero errors. Sample links opened the correct page excerpt."
+          },
+          {
+            "name": "Performance",
+            "score": 7,
+            "evidence": "1440px sample answer appeared within three seconds. No measured load timings."
+          },
+          {
+            "name": "Content quality",
+            "score": 7,
+            "evidence": "Trace lists actual search terms but uses 1 relevant sources and 1 pages."
+          },
+          {
+            "name": "Originality & product personality",
+            "score": 8,
+            "evidence": "1440px open-book mark and linked research timeline create a recognizable library theme."
+          }
+        ]
+      },
+      "preferenceRationale": "B exposes search terms, matched passages and interrupted or edited status alongside the answer. A offers stronger document context but leaves a stopped fragment looking complete. Both returned 1892 and 17 storms from sample.pdf page 1. Download contents, screen reader flow, reduced motion, source architecture and performance metrics were untested."
+    }
+  ]
+}

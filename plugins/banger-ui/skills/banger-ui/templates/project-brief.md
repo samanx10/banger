@@ -1,7 +1,17 @@
-# 01 — Brief: {{project}}
+# 01 - Brief: {{project}}
 
 Track: {{standard|full}}
 <!-- One of quick, standard, full (see AGENTS.md). Standard and Full also write the same word to design/TRACK, which wins if both exist; strict-mode hooks read design/TRACK, then this line. -->
+
+## Guided brief (when the request is vague)
+Ask these in one message, in plain words. Skip any the request or the code already answers, propose an answer for each you ask, and continue with your proposals if the owner says "you decide". No design questions.
+1. Who uses it, where (phone or desk) and how often?
+2. What is the one thing they come to do? What happens today without it?
+3. What does success look like, in something you could count or watch?
+4. What real content and data exists, and what is the biggest case?
+5. What must not change, and what is out of scope?
+6. Which facts only you know: name, support email, payments, countries, data collected?
+Then fill the sections below, mark guesses as assumptions and read the brief back in 5 lines. Delete this section from the project copy.
 
 ## Product in one sentence
 

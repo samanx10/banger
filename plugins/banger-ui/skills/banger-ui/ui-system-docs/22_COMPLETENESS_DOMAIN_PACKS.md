@@ -1,4 +1,4 @@
-# 22 — Product Completeness: Domain Packs and Tool Picks
+# 22 - Product Completeness: Domain Packs and Tool Picks
 
 Part of the [Product Completeness Catalogue](15_PRODUCT_COMPLETENESS_CATALOGUE.md). Read §0 there first. Section numbers continue across the catalogue's files. Status labels: ✅ verified · 📚 established practice (re-verify) · ⚖️ legal requirement in some regions.
 
@@ -18,7 +18,7 @@ Product listing with filters showing active state and counts · product page: im
 Identity verification (KYC) flow with clear progress and document tips · transaction list with tabular numbers, search, filters, categories · statements & exports (PDF/CSV) · **explicit confirmation step for money movement** (amount, recipient, fee, arrival time) + receipt · masked account/card numbers with reveal · strong auth + session timeout · disputes/chargeback flow · spending insights · notifications for every transaction · regulatory disclosures and licence numbers in footer · calm, precise visual language.
 
 ### 6.4 Healthcare & wellbeing
-Consent capture and records · appointment booking with reminders · telehealth room with device check · records with sensitive-data protection (blur, re-auth) · medication reminders · emergency disclaimer ("If this is an emergency, call…") · region-specific health-data rules (e.g. HIPAA in the US) — escalate to owner for compliance review.
+Consent capture and records · appointment booking with reminders · telehealth room with device check · records with sensitive-data protection (blur, re-auth) · medication reminders · emergency disclaimer ("If this is an emergency, call…") · region-specific health-data rules (e.g. HIPAA in the US): escalate to owner for compliance review.
 
 ### 6.5 Education & learning
 Course catalogue · progress tracking · streaks (gentle, forgiving) · quizzes with instant feedback · certificates (shareable, verifiable link) · notes/bookmarks · parent/teacher views · ⚖️ verifiable parental consent for children's data (e.g. India's DPDP rules; COPPA in the US).
@@ -57,9 +57,9 @@ Permission priming before system prompts · account deletion in-app + web (§1.2
 | Changelog | MDX in repo + in-app badge | Featurebase/Canny changelog | 📚 |
 | Status page | OpenStatus (open source) | Better Stack, Instatus | 📚 |
 | Product analytics | PostHog (self-host option) | Plausible / Umami (cookie-less, no banner needed) | 📚 |
-| Error monitoring | Sentry (also has a user-feedback widget) | — | 📚 |
+| Error monitoring | Sentry (also has a user-feedback widget) | - | 📚 |
 | OG images | `next/og` dynamic images | Satori | 📚 |
 | Search | Built-in DB search → Meilisearch/Typesense | Algolia | 📚 |
-| Legal drafts | Termly / iubenda / Termageddon → lawyer review | — | 📚 |
+| Legal drafts | Termly / iubenda / Termageddon → lawyer review | - | 📚 |
 | Cookie consent (only if needed) | Avoid by using cookie-less analytics | A consent platform that offers equal Accept/Reject | ⚖️ |
-| Licence notices | Generated from dependencies in CI | — | 📚 |
+| Licence notices | Generated from dependencies in CI | - | 📚 |

@@ -1,4 +1,4 @@
-# Critic report — round {{N}} — {{project}}
+# Critic report - round {{N}} - {{project}}
 
 ## Gate summary (keep these exact keys: the director checks them, and strict-mode hooks read them if installed)
 round: {{N}}
@@ -54,5 +54,5 @@ Closest references: · Copy risk (layout/palette/type/signature matches): · Log
 ### 4.
 ### 5.
 
-## What's working (max 3 — don't "fix" these away)
+## What's working (max 3 - don't "fix" these away)
 -

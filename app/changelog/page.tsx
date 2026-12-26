@@ -22,7 +22,7 @@ export default function Changelog() {
       <div className="sheet">
         <h1>Changelog</h1>
         <p>
-          What changed in each release. Install a specific version with its tag,
+          What changed in each release. Install a specific version by its number,
           for example <code>npx banger-ui@3.2.1</code>.{" "}
           <a href="/changelog/rss.xml">Follow with RSS</a>
         </p>

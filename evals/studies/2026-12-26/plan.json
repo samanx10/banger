@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "model": "GPT-6",
+  "agent": "Codex fresh subagent",
+  "budget": "One implementation pass, 20 minutes per arm, single self-contained HTML file, no external services",
+  "version": "3.2.1",
+  "installerSha256": "6400340649bac2d13fdeec81b2e362013844c612b39de78da0f1f959ab43554f",
+  "rubricSha256": "fe7d73042af2119e4102b8e0ae9b00ce38bf2350872b0ea3a0e70cf945d3c917",
+  "createdAt": "2026-12-26T17:39:45.420Z",
+  "briefs": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6"
+  ]
+}

@@ -1,8 +1,8 @@
-# 09 — Design System Playbook
+# 09 - Design System Playbook
 
 This covers the rule that **every project gets its own design system**, and the decision framework that lets agents choose fonts, colours and spacing without asking you.
 
-**Analogy:** a design system is the LEGO set for one product. Before building anything, you decide which bricks exist (sizes, colours, shapes). Then 15 builders can build 15 rooms and it still looks like one house — because nobody can use a brick that isn't in the box.
+**Analogy:** a design system is the LEGO set for one product. Before building anything, you decide which bricks exist (sizes, colours, shapes). Then 15 builders can build 15 rooms and it still looks like one house, because nobody can use a brick that isn't in the box.
 
 ---
 
@@ -17,10 +17,10 @@ This covers the rule that **every project gets its own design system**, and the 
 
 ## 2. Build order (systems-designer follows this exactly)
 
-### Step 1 — Inherit the direction
+### Step 1 - Inherit the direction
 Copy from `04-creative-direction.md`: personality adjectives, "never" word, density, signature element. Every token decision below must be traceable to one of these.
 
-### Step 2 — Typography
+### Step 2 - Typography
 
 **2a. Choose families by role** (max 2 + optional mono):
 
@@ -28,12 +28,12 @@ Copy from `04-creative-direction.md`: personality adjectives, "never" word, dens
 |---|---|---|---|
 | Developer tool, precise | Neo-grotesk with tight metrics (e.g. Geist, IBM Plex Sans) | Same family, heavier/tighter | Geist Mono, JetBrains Mono, IBM Plex Mono |
 | Finance / B2B trust | Humanist or neutral sans with excellent tabular figures (e.g. Source Sans 3, Public Sans, IBM Plex Sans) | Optional restrained serif (Source Serif 4, Newsreader) | Plex Mono for figures if needed |
-| Editorial / content | Serif for reading (Literata, Newsreader, Source Serif 4) | Expressive serif (Fraunces, Instrument Serif) | — |
-| Consumer, warm | Rounded/humanist sans (Figtree, Nunito Sans, DM Sans) | Characterful grotesk (Bricolage Grotesque) | — |
+| Editorial / content | Serif for reading (Literata, Newsreader, Source Serif 4) | Expressive serif (Fraunces, Instrument Serif) | - |
+| Consumer, warm | Rounded/humanist sans (Figtree, Nunito Sans, DM Sans) | Characterful grotesk (Bricolage Grotesque) | - |
 | Creative / bold | Grotesk with personality (Hanken Grotesk, Schibsted Grotesk, Onest) | Display face with strong shapes (Syne, Instrument Serif) | Mono as a design accent |
 | Industrial / hardware | Condensed or technical sans | Same, uppercase labels | Mono for labels and data |
 
-These are starting points, not a fixed list — agents may choose others. Check licences (prefer OFL / self-hostable via Fontsource). **Inter, Roboto, Arial, system-ui and Space Grotesk are overused defaults:** allowed only with a written reason.
+These are starting points, not a fixed list: agents may choose others. Check licences (prefer OFL / self-hostable via Fontsource). **Inter, Roboto, Arial, system-ui and Space Grotesk are overused defaults:** allowed only with a written reason.
 
 **2b. Scale.** Pick a ratio by density:
 
@@ -47,7 +47,7 @@ Produce 7–9 named steps (e.g. `text-xs … text-5xl`) each with size, line-hei
 
 **2c. Details.** Tabular numerals for numbers in tables/metrics; `text-wrap: balance` for headings, `pretty` for paragraphs; define weights by role (e.g. 400 body, 500 UI labels, 600 headings) and use no others.
 
-### Step 3 — Colour
+### Step 3 - Colour
 
 **3a. Build in OKLCH** (perceptually even; easier contrast control and dark mode).
 
@@ -69,26 +69,26 @@ Produce 7–9 named steps (e.g. `text-xs … text-5xl`) each with size, line-hei
 
 **3e. Verify contrast** for every text/background role pair: ≥ 4.5:1 body, ≥ 3:1 large text and UI component boundaries/focus ring. Record the table in DESIGN_SYSTEM.md.
 
-### Step 4 — Spacing
+### Step 4 - Spacing
 4px base. Scale: `0, 1(4), 2(8), 3(12), 4(16), 5(20), 6(24), 8(32), 10(40), 12(48), 16(64), 20(80), 24(96), 32(128)`.
 Rules: space inside a group < space between groups; section spacing uses the top of the scale; dense apps live mostly at 4–16, marketing at 24–128.
 
-### Step 5 — Layout
+### Step 5 - Layout
 - Breakpoints: `sm 640, md 768, lg 1024, xl 1280, 2xl 1536` (adjust if the product needs).
 - Grid: 4 columns mobile, 8 tablet, 12 desktop; gutters from spacing scale.
 - Max content widths: reading ≈ 65ch; app content as wide as useful; marketing container ≈ 1200–1280px.
 - Use container queries for components that live in different-width slots.
 
-### Step 6 — Shape: radius & borders
+### Step 6 - Shape: radius & borders
 Radius scale tied to personality and element size (e.g. `none, xs 2, sm 4, md 6, lg 10, xl 16, full`). Rule: smaller elements get smaller radius; nested radius = outer − padding. Border widths: 1px hairline default; 2px for focus/selected only.
 
-### Step 7 — Elevation
+### Step 7 - Elevation
 3–5 levels with meaning: flat (page) → raised (cards, if used) → overlay (popover/menu) → modal → toast. In dark mode, express elevation with lighter surfaces more than shadows.
 
-### Step 8 — Iconography
+### Step 8 - Iconography
 One set (Lucide **or** Phosphor **or** custom). Sizes 16/20/24 tied to text sizes; stroke width consistent; icons align to text baseline/cap height. No emoji as icons.
 
-### Step 9 — Motion tokens
+### Step 9 - Motion tokens
 ```
 --duration-instant 80ms   (press feedback)
 --duration-fast    150ms  (hover, small state)
@@ -100,16 +100,16 @@ One set (Lucide **or** Phosphor **or** custom). Sizes 16/20/24 tied to text size
 ```
 Adjust to the personality (snappier for tools, softer for consumer). Write the **motion character** in one sentence and the reduced-motion rule (usually: replace movement with opacity, or no animation).
 
-### Step 10 — Z-index scale
+### Step 10 - Z-index scale
 `base 0, raised 10, sticky 100, dropdown 1000, overlay 1100, modal 1200, toast 1300, tooltip 1400`.
 
-### Step 11 — Component inventory
+### Step 11 - Component inventory
 For each component: purpose, anatomy, variants, sizes, **states** (default, hover, focus-visible, active, disabled, loading, invalid, selected), keyboard behaviour, primitive used (Base UI/Radix/React Aria), do/don't. Minimum set for most apps: Button, IconButton, Link, Input, Textarea, Select/Combobox, Checkbox, Radio, Switch, Field (label+help+error), Dialog, Drawer/Sheet, Popover, Tooltip, Menu, Tabs, Table, Badge, Avatar, Toast, Skeleton, EmptyState, ErrorState, Command palette, Navigation (sidebar/topbar).
 
-### Step 12 — Content & voice rules
+### Step 12 - Content & voice rules
 Sentence case; button labels are verbs ("Create invoice"); errors say what happened + what to do; empty states teach the next action; numbers formatted consistently (units, decimals, locale).
 
-### Step 13 — Write `tokens.css` and `tokens.json`
+### Step 13 - Write `tokens.css` and `tokens.json`
 CSS custom properties for all tokens with light and dark mappings; wire into Tailwind v4 theme so utilities map to tokens.
 Also export `design/tokens.json` in the **DTCG 2025.10** format (the Design Tokens Community Group's first stable spec), with light/dark as themes. This keeps the system portable to Figma/Tokens Studio and future native apps. `tokens.css` and `tokens.json` must hold the same values.
 
@@ -148,4 +148,4 @@ Use the kit's `templates/DESIGN_SYSTEM.md` (copy it into the project's `design/`
 4. Never "just this once" override in a component.
 
 ## 7. Across projects
-After each project, `ui-retro` saves anything structurally reusable (e.g. a great table pattern, a contrast-safe dark palette approach) into `design-intel/learnings/patterns.md` — as a **pattern**, not a copy-paste theme, so the next product still gets its own identity.
+After each project, `ui-retro` saves anything structurally reusable (e.g. a great table pattern, a contrast-safe dark palette approach) into `design-intel/learnings/patterns.md`, as a **pattern**, not a copy-paste theme, so the next product still gets its own identity.

@@ -1,4 +1,4 @@
-# 04 — Creative direction: {{project}}
+# 04 - Creative direction: {{project}}
 
 ## Personality
 Three adjectives: · · · Never: ·

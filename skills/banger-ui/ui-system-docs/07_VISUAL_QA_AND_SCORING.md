@@ -1,4 +1,4 @@
-# 07 — Visual QA and Scoring
+# 07 - Visual QA and Scoring
 
 This document covers **mandatory screenshot iteration**, the 100-point rubric and the release gates.
 
@@ -6,7 +6,7 @@ This document covers **mandatory screenshot iteration**, the 100-point rubric an
 
 ---
 
-## Part A — The non-negotiable rule
+## Part A - The non-negotiable rule
 
 > **No agent may call a UI "done", "finished", "complete", "polished" or "ready" without an evidence pack from a real browser.**
 > "The build passed" and "the code looks right" are not evidence.
@@ -15,7 +15,7 @@ This rule is in `AGENTS.md`, so every agent sees it on every task.
 
 ---
 
-## Part B — The screenshot loop
+## Part B - The screenshot loop
 
 ```
  build ─▶ open in real browser ─▶ capture matrix ─▶ inspect ─▶ list flaws
@@ -65,7 +65,7 @@ Looking at a screenshot is a skill. Agents must run these specific tests, not ju
 - **Diminishing returns stop:** if the score rises < 2 points over two consecutive rounds, the critic must recommend a *structural* change (layout or direction), not more polish.
 - Builders may run as many informal self-check loops as they like; only `qa-auditor` captures count as official evidence.
 
-### B4. Screenshots aren't enough — functional checks (qa-auditor)
+### B4. Screenshots aren't enough - functional checks (qa-auditor)
 | Check | Tool |
 |---|---|
 | Click every interactive element; each key flow end-to-end | playwright-cli / Playwright tests |
@@ -77,7 +77,7 @@ Looking at a screenshot is a skill. Agents must run these specific tests, not ju
 | Zoom to 200% text | Browser zoom screenshot |
 | Completeness (H11) | Walk every In-scope row of `design/completeness-checklist.md`: exists, reachable, works, accessible |
 
-Minimal axe check (for reference — agents write the full tests):
+Minimal axe check (for reference: agents write the full tests):
 ```ts
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
@@ -92,7 +92,7 @@ Automated tools catch only part of accessibility problems; the keyboard walk and
 
 ---
 
-## Part C — The 100-point rubric
+## Part C - The 100-point rubric
 
 | # | Category | Weight |
 |---|---|---|
@@ -126,7 +126,7 @@ Score each category on a 0–10 scale using the anchors below, then multiply by 
 
 ### Category anchors (what 5 vs 8 vs 10 looks like)
 
-| Category | 5 — Acceptable | 8 — Excellent | 10 — Exceptional |
+| Category | 5: Acceptable | 8: Excellent | 10: Exceptional |
 |---|---|---|---|
 | Visual hierarchy | Can find things with effort | Clear 1st/2nd/3rd read on every screen | Eye is guided effortlessly; nothing competes |
 | Typography | One family, sizes vary ad hoc | Clear scale, good measure, weights with roles | Type alone carries the brand; perfect details (tabular nums, balanced headings) |
@@ -138,7 +138,7 @@ Score each category on a 0–10 scale using the anchors below, then multiply by 
 | Interaction quality | Hover only | All states, clear feedback, optimistic updates | Every interaction feels crafted and responsive |
 | Motion | None or random | Purposeful, consistent timing, reduced-motion | Motion explains the product; signature but subtle |
 | Responsive | Stacks without breaking | Re-thought per breakpoint | Mobile feels native, not adapted |
-| Accessibility | No serious axe issues | Full keyboard, focus, labels, contrast, reduced motion | Exemplary — screen-reader flow designed, not just passing |
+| Accessibility | No serious axe issues | Full keyboard, focus, labels, contrast, reduced motion | Exemplary: screen-reader flow designed, not just passing |
 | Technical | Works | Clean components, tokens only, typed, no console errors | Exemplary architecture; easy to extend |
 | Performance | Loads OK | Good Core Web Vitals; no layout shift | Feels instant; perf budget enforced |
 | Content | Real but bland | Clear, specific, helpful microcopy & errors | Voice is distinctive and useful |
@@ -146,13 +146,13 @@ Score each category on a 0–10 scale using the anchors below, then multiply by 
 
 ---
 
-## Part D — Release gates
+## Part D - Release gates
 
 **Gate 2 passes only if ALL of these are true:**
 
 1. Critic total **≥ 85**.
 2. **No category below 6/10** (60% of its weight).
-3. **All hard fails (06 §1) clear** — verified by QA evidence.
+3. **All hard fails (06 §1) clear**: verified by QA evidence.
 4. Evidence pack complete (Part B1 + B4).
 5. Director confirms fit to brief.
 
@@ -160,32 +160,32 @@ Score each category on a 0–10 scale using the anchors below, then multiply by 
 
 | Total | Label |
 |---|---|
-| < 60 | Poor — rethink direction |
-| 60–74 | Acceptable — not shippable under this system |
-| 75–84 | Good — keep iterating |
-| 85–92 | Excellent — ship |
-| 93–100 | Exceptional — ship and add to taste library as an internal reference |
+| < 60 | Poor: rethink direction |
+| 60–74 | Acceptable, not shippable under this system |
+| 75–84 | Good: keep iterating |
+| 85–92 | Excellent: ship |
+| 93–100 | Exceptional: ship and add to taste library as an internal reference |
 
 ---
 
-## Part D2 — Keeping the critic honest
+## Part D2 - Keeping the critic honest
 
 LLM judges tend to favour their own outputs and their own model family, and are swayed by the order options appear in. Countermeasures (all required):
-1. **Cross-family critic** — a different vendor's model from the builder.
-2. **Blind evidence** — no model/agent names in files the critic reads.
-3. **Position swap** — when comparing variants, score twice with order swapped; if the winner flips, call it a tie and decide on the brief.
-4. **Anchored scores** — every score cites its rubric anchor and an evidence file.
-5. **Calibration** — every ~5 projects, compare critic preferences with the owner's blind picks (see `17` §8).
+1. **Cross-family critic**: a different vendor's model from the builder.
+2. **Blind evidence**: no model/agent names in files the critic reads.
+3. **Position swap**: when comparing variants, score twice with order swapped; if the winner flips, call it a tie and decide on the brief.
+4. **Anchored scores**: every score cites its rubric anchor and an evidence file.
+5. **Calibration**: every ~5 projects, compare critic preferences with the owner's blind picks (see `17` §8).
 
 Mystery-user results (`usability-test` skill; required on the Full track, optional on Standard) are reported alongside the critic; any **Blocker** friction fails the round.
 
-## Part E — Critic report format (enforced by `templates/critic-report.md`)
+## Part E - Critic report format (enforced by `templates/critic-report.md`)
 
 1. Scores table (15 rows + total + band).
 2. Verdict: PASS / ITERATE / RETHINK.
 3. Originality check: closest reference(s) and whether it crosses into copying.
 4. **Top 5 issues**, each with: screen + viewport + location · what's wrong · the principle it breaks · **exact fix** (values, not adjectives) · severity · expected score impact.
-5. What's genuinely working (max 3 bullets — so good things aren't "fixed" away).
+5. What's genuinely working (max 3 bullets, so good things aren't "fixed" away).
 
 **Banned feedback words** unless followed by specifics: *polish, pop, clean, modern, sleek, premium, elevate, more professional, better spacing.*
 Bad: "Make the header more polished."

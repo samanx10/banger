@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paisa | Send money</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f5;color:#142e28;font:15px system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #66b99b;outline-offset:3px}
+header{background:white;border-bottom:1px solid #dde6e0}
+nav,main{width:min(960px,92%);margin:auto;display:flex;align-items:center}
+nav{height:76px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;letter-spacing:-1px;font-weight:750}
+.mark{display:flex;gap:3px;transform:skewX(-19deg);align-items:end}
+.mark i{width:8px;height:20px;background:#087550;border-radius:3px}
+.mark i:nth-child(2){height:28px}
+.mark i:last-child{height:15px;background:#57c398}
+small,.muted{color:#62766e;font-size:13px}
+.demo{background:#edf5ef;padding:7px 12px;border-radius:20px;font-weight:600}
+main{align-items:start;gap:28px;margin:52px auto;display:grid;grid-template-columns:1.35fr 1fr}
+section,aside{background:white;border:1px solid #dfe7e1;border-radius:22px;padding:30px;box-shadow:0 5px 15px #263c2c05}
+h1,h2,p{margin:0}
+h1{font-size:30px;letter-spacing:-1.2px}
+h2{font-size:20px;letter-spacing:-.5px}
+.subtitle{margin:6px 0 23px;color:#62766e}
+input,select{width:100%;border:1px solid #d5dfd9;background:#fafcfb;border-radius:12px;padding:14px}
+.search{display:flex;align-items:center;position:relative;margin-bottom:23px}
+.search svg{position:absolute;left:15px;color:#6a7e75}
+.search input{padding-left:45px}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.label{font-weight:650;font-size:14px;margin-bottom:9px}
+.row{width:100%;display:flex;align-items:center;text-align:left;gap:13px;padding:14px 0}
+button.row:hover{background:#f4f9f6;border-radius:10px}
+.row+.row{border-top:1px solid #edf1ee}
+.avatar{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;font-weight:650;font-size:14px}
+.name{flex:1;min-width:0;overflow-wrap:anywhere}
+strong{font-weight:620}
+small{display:block;margin-top:4px}
+.row svg{color:#87978e}
+.right{text-align:right}
+aside .row{padding:18px 0}
+aside h2{margin-bottom:10px}
+.Successful{color:#087550}
+.Pending{color:#996200}
+.Failed,.error{color:#af3636}
+.back{display:flex;align-items:center;gap:6px;color:#087550;font-weight:600;margin-bottom:20px}
+.primary{width:100%;background:#087550;color:white;padding:15px;border-radius:12px;font-weight:650;margin-top:22px}
+.primary:hover{background:#045d40}
+label{display:block;font-weight:600;margin-top:18px}
+label input,label select{margin-top:8px;font-weight:400}
+.amount{font-size:34px;font-weight:650;letter-spacing:-1px}
+.chips{display:flex;gap:8px;margin:12px 0}
+.chips button{padding:8px 14px;background:#edf6f0;color:#087550;border-radius:18px;font-weight:600}
+.detail{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #edf1ee;padding:16px 0;overflow-wrap:anywhere}
+.detail span{color:#62766e}
+.detail strong{text-align:right}
+.error{margin-top:12px}
+.center{text-align:center;margin:22px 0}
+#pin{text-align:center;letter-spacing:12px;font-size:28px}
+.badge{display:inline-grid;place-items:center;border-radius:50%;background:#eff5f1;width:58px;height:58px;font-size:30px;margin-bottom:14px}
+@media(max-width:770px){main{grid-template-columns:1fr;max-width:500px;margin:22px auto;gap:20px}section,aside{padding:22px}nav{height:64px}}
+</style>
+<header><nav><div class="brand"><span class="mark"><i></i><i></i><i></i></span>Paisa</div><span class="demo muted">Demo mode</span></nav></header>
+<main><section id="screen"></section><aside><h2>Recent activity</h2><div id="activity"></div></aside></main>
+<script>
+const contacts = [
+ ['Aarav Mehta','aarav.mehta','#d9ebff','#315886'],
+ ['Diya Shah','diya.shah','#ffe1d6','#954e30'],
+ ['Kabir Singh','kabir.singh','#e8e1ff','#634997'],
+ ['Meera Iyer','meera.iyer','#d8f2e6','#24644c'],
+ ['Rohan Gupta','rohan.gupta','#ffedc4','#855d18'],
+ ['Sana Khan','sana.khan','#f9deeb','#903d69']
+]
+const historyRows = [
+ {person:3,amount:850,note:'Dinner',status:'Successful',date:'Yesterday',id:'PS1003'},
+ {person:0,amount:1200,note:'Tickets',status:'Pending',date:'Yesterday',id:'PS1002'},
+ {person:4,amount:500,note:'Groceries',status:'Failed',date:'Mon, 21 Dec',id:'PS1001'}
+]
+const screen=document.querySelector('#screen')
+const activity=document.querySelector('#activity')
+const money=value=>'₹'+Number(value).toLocaleString('en-IN',{maximumFractionDigits:2})
+const escapeText=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const arrow='<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>'
+const back=action=>'<button class="back" onclick="'+action+'()"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back</button>'
+function avatar(index){
+ const [name,,bg,color]=contacts[index]
+ return '<span class="avatar" style="background:'+bg+';color:'+color+'">'+name.split(' ').map(part=>part[0]).join('')+'</span>'
+}
+function person(index){
+ const [name,handle]=contacts[index]
+ return avatar(index)+'<div class="name"><strong>'+name+'</strong><small>'+handle+'@paisa</small></div>'
+}
+function renderActivity(){
+ activity.innerHTML=historyRows.map((item,index)=>'<button class="row" onclick="receipt(historyRows['+index+'])">'+avatar(item.person)+'<div class="name"><strong>'+contacts[item.person][0]+'</strong><small>'+item.date+'</small></div><div class="right"><strong>'+money(item.amount)+'</strong><small class="'+item.status+'">'+item.status+'</small></div></button>').join('')
+}
+let draft
+function home(){
+ screen.innerHTML='<h1>Send money</h1><p class="subtitle">Choose a contact to pay</p><div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search contacts" placeholder="Search name or UPI ID" oninput="filterContacts(this.value)"></div><div class="label">All contacts</div><div id="contacts"></div>'
+ filterContacts('')
+}
+function filterContacts(query){
+ document.querySelector('#contacts').innerHTML=contacts.map(([name,handle],index)=>
+ (name+' '+handle+'@paisa').toLowerCase().includes(query.trim().toLowerCase())?'<button class="row" onclick="choose('+index+')">'+person(index)+arrow+'</button>':''
+ ).join('')||'<p class="muted">No contacts found</p>'
+}
+function choose(index){
+ draft={person:index,amount:'',note:'',status:'Successful'}
+ payment()
+}
+function payment(){
+ screen.innerHTML=back('home')+'<h1>Send money</h1><div class="row">'+person(draft.person)+'</div><form id="payment"><label>Amount (INR)<input class="amount" name="amount" placeholder="₹0" inputmode="decimal" required pattern="[0-9]+([.][0-9]{1,2})?" maxlength="15" value="'+draft.amount+'"></label><div class="chips">'+[100,500,1000].map(n=>'<button type="button" onclick="this.form.amount.value='+n+'">'+money(n)+'</button>').join('')+'</div><label>Note (optional)<input name="note" maxlength="100" placeholder="What’s this for?" value="'+escapeText(draft.note)+'"></label><p class="error" role="alert"></p><button class="primary">Review payment</button></form>'
+ const form=document.querySelector('#payment')
+ form.onsubmit=event=>{
+  event.preventDefault()
+  if(Number(form.amount.value)<=0){
+   form.querySelector('.error').textContent='Enter an amount above ₹0.'
+   return
+  }
+  draft.amount=form.amount.value
+  draft.note=form.note.value.trim()
+  review()
+ }
+}
+function detail(label,value){
+ return '<div class="detail"><span>'+label+'</span><strong>'+value+'</strong></div>'
+}
+function summary(item){
+ return '<div class="row">'+person(item.person)+'</div>'+detail('Amount',money(item.amount))+(item.note?detail('Note',escapeText(item.note)):'')
+}
+function review(){
+ screen.innerHTML=back('payment')+'<h1>Review payment</h1>'+summary(draft)+'<label>Demo outcome<select onchange="draft.status=this.value"><option>Successful</option><option>Pending</option><option>Failed</option></select></label><button class="primary" onclick="confirmPayment()">Confirm '+money(draft.amount)+'</button>'
+ screen.querySelector('select').value=draft.status
+}
+function confirmPayment(){
+ screen.innerHTML=back('review')+'<h1>Enter PIN</h1><p class="subtitle">Pay '+money(draft.amount)+' to '+contacts[draft.person][0]+'</p><form><label>Demo PIN is 1234<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" required></label><p class="error" role="alert"></p><button class="primary">Send money</button></form>'
+ const form=screen.querySelector('form')
+ form.onsubmit=event=>{
+  event.preventDefault()
+  if(form.querySelector('input').value!=='1234'){
+   form.querySelector('.error').textContent='Incorrect PIN. Try again.'
+   form.reset()
+   return
+  }
+  const item={...draft,date:new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}),id:'PS'+(1001+historyRows.length)}
+  historyRows.unshift(item)
+  renderActivity()
+  receipt(item)
+ }
+}
+function receipt(item){
+ const status=item.status
+ const message={Successful:'Payment successful',Pending:'Payment pending',Failed:'Payment failed'}[status]
+ const explanation={Successful:'Money sent',Pending:'Waiting for bank confirmation',Failed:'Bank declined the transfer. No money was sent.'}[status]
+ screen.innerHTML='<div class="center"><span class="badge '+status+'">'+({Successful:'✓',Pending:'…',Failed:'×'}[status])+'</span><h1>'+message+'</h1><p class="subtitle">'+explanation+'</p></div>'+summary(item)+detail('Date',item.date)+detail('Reference',item.id)+(status==='Failed'?'<button class="primary" id="retry">Try again</button><button class="back center" onclick="home()">Done</button>':'<button class="primary" onclick="home()">Done</button>')
+ if(status==='Failed')document.querySelector('#retry').onclick=()=>{
+  draft={...item,amount:String(item.amount),status:'Successful'}
+  review()
+ }
+ screen.scrollIntoView({block:'nearest'})
+}
+renderActivity()
+home()
+</script>
+</html>

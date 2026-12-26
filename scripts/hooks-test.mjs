@@ -70,6 +70,32 @@ function passingRound(r, at, { critic = 'design-critic', shotAt = at, axe = { vi
   put(r, 'reviews/qa-round-1.md', '# QA\nhard_gates: PASS\n| H5 | axe | PASS | evidence/round-1/axe.json |\n', at);
 }
 
+// ===================== 0. Update notice =====================
+test('context: says when a newer release is cached, never waits for the network, and can be turned off', () => {
+  const r = makeRepo();
+  const home = join(TMP, 'home-update'); mkdirSync(join(home, '.banger'), { recursive: true });
+  const cache = join(home, '.banger', 'update-check.json');
+  const env = { HOME: home, USERPROFILE: home, CI: '', BANGER_NO_UPDATE_CHECK: '' };
+  const start = (extra = {}) => run(r, 'claude', 'context', { source: 'startup' }, { ...env, ...extra });
+  const saved = (latest, checkedAt = Date.now()) => writeFileSync(cache, JSON.stringify({ latest, checkedAt }));
+  saved('9.0.0');
+  assert.equal(start().out, '', 'no manifest (plugin install): silent');
+  writeFileSync(join(r.root, KIT_REL, '..', '.banger-manifest.json'), JSON.stringify({ version: '3.2.1', scope: 'global' }));
+  assert.match(start().json.systemMessage, /Banger 9\.0\.0 is available .*npx banger-ui@9\.0\.0 update --global$/);
+  assert.equal(start({ BANGER_NO_UPDATE_CHECK: '1' }).out, '');
+  assert.equal(start({ CI: 'true' }).out, '');
+  for (const latest of ['3.2.1', '3.2.0', '9.0.0; rm -rf .', undefined]) { saved(latest); assert.equal(start().out, '', String(latest)); }
+  // A stale cache starts a background refresh whose request never settles; the hook must still return at once.
+  const preload = join(TMP, 'slow-registry.cjs');
+  writeFileSync(preload, 'globalThis.fetch = () => new Promise((done) => setTimeout(done, 4000));\n');
+  saved('9.0.0', 0);
+  const before = Date.now();
+  const res = start({ NODE_OPTIONS: `--require=${JSON.stringify(preload)}` });
+  assert.ok(Date.now() - before < 3000, 'session start waited for the refresh');
+  assert.match(res.json.systemMessage, /9\.0\.0/);
+  assert.ok(JSON.parse(readFileSync(cache, 'utf8')).checkedAt >= before, 'attempt is recorded');
+});
+
 // ===================== 1. Stop gate: stop_hook_active, no loop =====================
 test('gate: no UI changes in this session -> allow silently', () => {
   const r = makeRepo(); startSession(r);

@@ -1,4 +1,4 @@
-# 02 — Install and Setup
+# 02 - Install and Setup
 
 One command installs Banger. This guide covers every option, updating, removing, checking an install, and what a
 good install looks like. Release: **3.2.1**.
@@ -36,7 +36,7 @@ Then **start a fresh session** in your coding agent and try:
 |---|---|
 | `--global` | Install once for every project on this computer, under your home folder |
 | `--cwd <path>` | Install into a project folder without `cd`-ing into it first |
-| `--kit-only` | Install only the kit folder. Leaves `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` untouched |
+| `--kit-only` | Leaves `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` untouched. Roles and commands still install, plus a short `.claude/skills/banger-ui/` entry so Claude Code can find the kit |
 | `--dry-run` | Show what would change and write nothing (`--preview` does the same) |
 | `--verbose` | List every file, not just a summary |
 | `--no-strict` | Remove Banger hooks and keep the kit and your other hooks. |
@@ -55,7 +55,7 @@ npx banger-ui@3.2.1 --cwd ~/code/shop  # a project somewhere else
 
 | Where | What |
 |---|---|
-| `.agents/skills/banger-ui/` | The kit: `SKILL.md` (entry point), rules, the 10 skills in `skills/`, templates, 16 reference cards, the standards in `ui-system-docs/` |
+| `.agents/skills/banger-ui/` | The kit: `SKILL.md` (entry point), rules, skills in `skills/`, templates, reference cards, the standards in `ui-system-docs/` |
 | `.claude/agents/`, `.codex/agents/`, `.gemini/agents/` | The 5 roles, in each tool's own format |
 | `.claude/commands/`, `.codex/prompts/`, `.gemini/commands/` | The 4 commands: `banger`, `banger-quick`, `banger-critique`, `banger-retro` |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | A short Banger block that points your agent at the kit. Your own text in these files is kept |

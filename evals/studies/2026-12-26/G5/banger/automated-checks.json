@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "browser": "159.0.8154.6",
+  "url": "http://127.0.0.1:64616/",
+  "capturedAt": "2026-12-26T17:47:14.103Z",
+  "briefId": "G5",
+  "viewportChecks": [
+    {
+      "width": 320,
+      "horizontalOverflow": false,
+      "pageWidth": 320
+    },
+    {
+      "width": 375,
+      "horizontalOverflow": false,
+      "pageWidth": 375
+    },
+    {
+      "width": 768,
+      "horizontalOverflow": false,
+      "pageWidth": 768
+    },
+    {
+      "width": 1280,
+      "horizontalOverflow": false,
+      "pageWidth": 1280
+    },
+    {
+      "width": 1440,
+      "horizontalOverflow": false,
+      "pageWidth": 1440
+    },
+    {
+      "width": 1920,
+      "horizontalOverflow": false,
+      "pageWidth": 1920
+    }
+  ],
+  "browserErrors": [],
+  "accessibility": {
+    "viewport": 375,
+    "violationCount": 1,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "affectedNodes": 3
+      }
+    ]
+  },
+  "note": "Automated evidence only. Visual quality, flows, and task completion require manual review."
+}

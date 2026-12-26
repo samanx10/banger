@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "briefId": "G4",
+  "archetype": "Consumer mobile-first",
+  "promptSha256": "c30b4f909f019080f5becc37dbca60a3094f1ef8ecbb8c1abfd627d0459d0e14",
+  "model": "GPT-6",
+  "configSource": "config.snapshot",
+  "configSha256": "16eb66e57029770382d7183916d91cd754f546bedf4d5f64c77ff198ab5a2202",
+  "preparedAt": "2026-12-26T17:39:46.072Z",
+  "repository": {
+    "commit": "5a46b5aba039cd293ca4ff0532fabe62c5672a37",
+    "dirty": false
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "darwin",
+    "release": "25.6.0",
+    "arch": "arm64",
+    "playwright": "1.66.0",
+    "axePlaywright": "4.14.1"
+  }
+}

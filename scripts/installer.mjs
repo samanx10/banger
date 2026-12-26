@@ -31,6 +31,7 @@ const OTHER_TOOLS = {
   opencode: { name: "OpenCode", binary: "opencode", project: [".opencode", "opencode.json", "opencode.jsonc"], global: [".config/opencode"] },
 };
 const NEW = ".banger-new";
+const CLAUDE_SKILL = ".claude/skills/banger-ui/SKILL.md";
 
 const lf = (text) => text.replaceAll("\r\n", "\n");
 const sha = (text) => createHash("sha256").update(lf(text)).digest("hex");
@@ -333,6 +334,11 @@ function codexHome() {
     ? resolve(process.env.CODEX_HOME)
     : join(realpathSync(homedir()), ".codex");
 }
+// Deepest first, keyed by the name stored in the manifest.
+const codexFolders = () => [
+  [".codex/prompts", join(codexHome(), "prompts")],
+  [".codex", codexHome()],
+];
 function locate(root, rel, global = false) {
   return (global && rel.startsWith(".codex/")) || rel.startsWith(".codex/prompts/")
     ? safePath(codexHome(), rel.slice(".codex/".length))
@@ -420,6 +426,23 @@ function knownHashes(B, manifest, rel) {
   return hashes;
 }
 
+// Claude Code does not read .agents/skills. Without the CLAUDE.md pointer it needs a skill entry of its own,
+// unless something else (for example a symlink from another installer) already provides one.
+function needsClaudeSkill({ root, global, manifest }) {
+  if (manifest?.files[CLAUDE_SKILL]) return true;
+  const base = global && process.env.CLAUDE_CONFIG_DIR ? resolve(process.env.CLAUDE_CONFIG_DIR) : join(root, ".claude");
+  const skills = join(base, "skills");
+  return !lstatSync(skills, { throwIfNoEntry: false })?.isSymbolicLink() && !existsSync(join(skills, "banger-ui"));
+}
+
+function claudeSkill(kitSkill) {
+  return (
+    kitSkill.match(/^---\n[\s\S]*?\n---\n/)[0] +
+    "\nRead `" + KIT + "SKILL.md` in this project, or `~/" + KIT + "SKILL.md` for a global install, " +
+    "and follow it. Resolve its paths from that folder.\n"
+  );
+}
+
 // Works out every change an install or update would make, without writing.
 function plan(B, ctx) {
   const { root, global, home, tools, kitOnly, strict, manifest } = ctx;
@@ -430,6 +453,8 @@ function plan(B, ctx) {
     targets.set(rel, data);
   }
   if (strict) for (const [rel, data] of Object.entries(B.strict)) targets.set(rel, data);
+  if (kitOnly && tools.includes("claude") && needsClaudeSkill(ctx))
+    targets.set(CLAUDE_SKILL, claudeSkill(B.files[KIT + "SKILL.md"]));
 
   const actions = [];
   const files = {};
@@ -533,6 +558,13 @@ function plan(B, ctx) {
     }
   }
 
+  // Folders outside the install folder (the Codex prompts folder) that this
+  // install creates, so uninstall can remove them again once they are empty.
+  const createdDirs = new Set(manifest?.createdDirs ?? []);
+  if (actions.some((a) => a.type === "add" && a.rel.startsWith(".codex/prompts/") && !a.path.startsWith(root + sep)))
+    for (const [rel, dir] of codexFolders())
+      if (!existsSync(dir)) createdDirs.add(rel);
+
   const next = {
     name: "banger-ui",
     version: B.version,
@@ -545,6 +577,7 @@ function plan(B, ctx) {
     pointers,
     settings: strict ? [...new Set([...(manifest?.settings ?? []), ...settings])] : [],
     createdSettings: strict ? createdSettings : [],
+    ...(createdDirs.size && { createdDirs: [...createdDirs] }),
     pending,
   };
   return { actions, manifest: next };
@@ -580,6 +613,7 @@ function summarise(actions, verbose) {
     const roles = list.filter((a) => /\/agents\//.test(a.rel) && !a.rel.startsWith(KIT)).length;
     const commands = list.filter((a) => /^\.[a-z]+\/(commands|prompts)\//.test(a.rel)).length;
     return [
+      list.some((a) => a.rel === CLAUDE_SKILL) && "the Claude Code skill entry",
       kit && plural(kit, "kit file"),
       roles && plural(roles, "role file"),
       commands && plural(commands, "command file"),
@@ -639,26 +673,19 @@ const newer = (a, b) => {
 async function latestVersion() {
   if (process.env.BANGER_NO_UPDATE_CHECK) return null;
   try {
-    const response = await fetch("https://api.github.com/repos/" + REPO + "/tags?per_page=100", {
-      headers: { Accept: "application/vnd.github+json" },
+    const response = await fetch("https://registry.npmjs.org/banger-ui/latest", {
       signal: AbortSignal.timeout(2000),
     });
     if (!response.ok) return null;
-    const versions = (await response.json())
-      .map(({ name }) => /^cli-v(\d+\.\d+\.\d+)$/.exec(name)?.[1])
-      .filter(Boolean);
-    return versions.reduce((latest, version) => !latest || newer(version, latest) ? version : latest, null);
+    const { version } = await response.json();
+    return /^\d+\.\d+\.\d+$/.test(version) ? version : null;
   } catch {
     return null;
   }
 }
 
 function installCommand(version, sub = "") {
-  const [major, minor, patch] = version.split(".");
-  const tag = Number(major) > 3 || (Number(major) === 3 && (Number(minor) > 1 || (Number(minor) === 1 && Number(patch) >= 1)))
-    ? version
-    : major + (minor !== "0" ? "." + minor : "");
-  return "npx github:" + REPO + "#cli-v" + tag + (sub ? " " + sub : "");
+  return "npx banger-ui@" + version + (sub ? " " + sub : "");
 }
 
 async function doctor(B, options, cli) {
@@ -886,6 +913,12 @@ async function uninstall(B, target, options, cli) {
     rmSync(item.path, { force: true });
     prune(root, item.path);
   }
+  for (const [rel, dir] of sharedPrompts ? [] : codexFolders()) {
+    if (!manifest?.createdDirs?.includes(rel)) continue;
+    try {
+      rmdirSync(dir); // fails, and keeps the folder, unless it is empty
+    } catch {}
+  }
   console.log(
     kept.length
       ? "Banger removed. The files listed above were kept."
@@ -894,6 +927,10 @@ async function uninstall(B, target, options, cli) {
 }
 
 async function main(B, cli = false) {
+  if (process.argv[2] === "score") return scoreCommand(B, process.argv.slice(3));
+  if (process.argv[2] === "report") return scoreHistory(B, process.argv.slice(3));
+  if (process.argv[2] === "card") return scoreCard(B, process.argv.slice(3));
+  if (process.argv[2] === "check") return checkUrl(process.argv.slice(3));
   const flag = { type: "boolean" };
   const { values: options, positionals } = parseArgs({
     allowPositionals: true,
@@ -927,10 +964,14 @@ async function main(B, cli = false) {
         "  update             Update an existing install; keeps files you edited",
         "  uninstall          Remove Banger files you have not edited and the pointer blocks",
         "  doctor             Show installs, versions, tool status and old files",
+        "  score <url|dir>    Prepare a review, then score it (see score --help)",
+        "  report [dir]       Show scores and the trend per page under evidence/ or a chosen folder",
+        "  card <dir>         Make a shareable SVG from a scored review (see card --help)",
+        "  check <url>        Capture screenshots and run browser checks (see check --help)",
         "",
         "  --global           All projects for this user on this device",
         "  --cwd <folder>     Choose an existing project from anywhere",
-        "  --kit-only         Leave AGENTS.md, CLAUDE.md and GEMINI.md alone (roles and commands still install)",
+        "  --kit-only         Leave AGENTS.md, CLAUDE.md and GEMINI.md alone (roles, commands and skill entries still install)",
         "  --strict           Also install the optional quality hooks (merged into tool settings)",
         "  --no-strict        Remove installed quality hooks on update",
         "  --dry-run          Show changes without writing (also --preview)",
@@ -1025,12 +1066,12 @@ async function main(B, cli = false) {
   if (changed.length)
     console.log("Start a fresh session and try “Use Banger to improve the home page.”");
   if (kitOnly)
-    console.log("Kit only: no pointer blocks were added. Point your tool to the entry point above.");
+    console.log("Kit only: no pointer blocks were added. If your tool does not find the skill, point it to the entry point above.");
 }
 
 function reportError(error) {
   console.error("Banger:", error.message);
   if (error.code?.startsWith("ERR_PARSE_ARGS"))
     console.error("Run with --help to see supported options.");
-  process.exitCode = 1;
+  process.exitCode = ["check", "score", "report", "card"].includes(process.argv[2]) ? 2 : 1;
 }

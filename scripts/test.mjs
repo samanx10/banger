@@ -129,6 +129,31 @@ test("small entry files route to a complete on-demand catalog", () => {
   assert.ok(bundle.files[KIT + "rules/VERIFIED.md"]);
 });
 
+test("every skill is routed from the index and every kit link resolves", () => {
+  const bundle = buildBundle();
+  const skills = Object.keys(bundle.files)
+    .filter((path) => path.startsWith(KIT + "skills/"))
+    .map((path) => path.slice(KIT.length));
+  for (const skill of skills) {
+    assert.ok(bundle.files[KIT + "INDEX.md"].includes("`" + skill + "`"), "Not routed in INDEX.md: " + skill);
+    assert.ok(read("scripts/assets.mjs").includes('"' + skill.slice(7, -3) + '": ['), "No library entry: " + skill);
+    assert.ok(read("docs/04_SKILLS_CHEAT_SHEET.md").includes("`" + skill.slice(7, -3) + "`"), "Not in the cheat sheet: " + skill);
+  }
+  // Backticked kit paths must point at a shipped file.
+  const sources = ["INDEX.md", ...skills];
+  for (const source of sources)
+    for (const [, path] of bundle.files[KIT + source].matchAll(/`((?:skills|rules|templates|ui-system-docs)\/[\w.-]+\.md)`/g))
+      assert.ok(bundle.files[KIT + path], source + " points at missing " + path);
+});
+
+test("shipped kit text has no em dashes", () => {
+  const bundle = buildBundle();
+  const found = Object.entries({ ...bundle.files, ...bundle.strict })
+    .filter(([, content]) => content.includes("\u2014"))
+    .map(([path]) => path);
+  assert.deepEqual(found, []);
+});
+
 test("zip downloads", () => {
   const docs = files("docs").length;
   for (const mode of ["standard", "strict", "claude", "codex", "gemini", "grok"]) {
@@ -138,7 +163,7 @@ test("zip downloads", () => {
     assert.equal(names.filter((k) => k.startsWith(KIT + "ui-system-docs/")).length, docs);
     assert.equal(names.filter((k) => k.endsWith("SKILL.md")).length, 1);
     assert.ok(pack[KIT + "SKILL.md"]);
-    assert.equal(names.filter((k) => k.startsWith(KIT + "skills/")).length, 10);
+    assert.equal(names.filter((k) => k.startsWith(KIT + "skills/")).length, 17);
     assert.ok(!names.some((k) => k.startsWith(KIT + ".claude/") || k.startsWith(KIT + ".codex/") || k.startsWith(KIT + ".gemini/")), mode + " nests roles in the kit");
     const families = { standard: ["claude", "codex", "gemini"], strict: ["claude", "codex", "gemini"], grok: [] };
     for (const tool of ["claude", "codex", "gemini"]) {
@@ -222,13 +247,10 @@ test("other providers are detected without provider-specific files", () => {
 
 test("doctor checks published CLI tags instead of the main branch version", () => {
   const project = folder("released-version");
-  const preload = join(scratch, "mock-tags.cjs");
+  const preload = join(scratch, "mock-registry.cjs");
   writeFileSync(preload, `globalThis.fetch = async (url) => {
-    if (url !== "https://api.github.com/repos/samanx10/banger/tags?per_page=100") throw Error("Unexpected URL: " + url);
-    return { ok: true, json: async () => [
-      { name: "cli-v3.1.1" }, { name: "cli-v3.2.2" },
-      { name: "cli-v3.2.2-beta.1" }, { name: "unreleased-v9.0.0" }
-    ] };
+    if (url !== "https://registry.npmjs.org/banger-ui/latest") throw Error("Unexpected URL: " + url);
+    return { ok: true, json: async () => ({ version: "3.2.2" }) };
   };\n`);
   const run = runner(fixture, project, folder("release-home"), {
     BANGER_NO_UPDATE_CHECK: "",
@@ -237,7 +259,7 @@ test("doctor checks published CLI tags instead of the main branch version", () =
   run();
   const output = run("doctor");
   assert.match(output, /Banger 3\.2\.2 is available/);
-  assert.match(output, /#cli-v3\.2\.2 update/);
+  assert.match(output, /npx banger-ui@3\.2\.2 update/);
 });
 
 test("update keeps edited files and replaces unchanged ones", () => {
@@ -442,6 +464,27 @@ test("--strict --global points every tool's hooks at the absolute kit script", (
   assert.deepEqual(JSON.parse(read(home, ".gemini/settings.json")), { theme: "Dracula" });
 });
 
+test("uninstall removes only the Codex folders it created", () => {
+  const fresh = runner(fixture, folder("codex-dirs-new"));
+  fresh();
+  fresh("update");
+  fresh("uninstall");
+  assert.ok(!existsSync(join(fresh.home, ".codex")), "created folders are removed");
+
+  const home = folder("codex-dirs-home");
+  mkdirSync(join(home, ".codex/prompts"), { recursive: true });
+  const existing = runner(fixture, folder("codex-dirs-existing"), home);
+  existing();
+  existing("uninstall");
+  assert.ok(existsSync(join(home, ".codex/prompts")), "folders that were already there stay");
+
+  const mine = runner(fixture, folder("codex-dirs-mine"));
+  mine();
+  writeFileSync(join(mine.home, ".codex/prompts/mine.md"), "mine\n");
+  mine("uninstall");
+  assert.deepEqual(files(join(mine.home, ".codex")), ["prompts/mine.md"], "folders with other files stay");
+});
+
 test("CRLF checkouts are not conflicts", () => {
   const project = folder("crlf");
   const run = runner(fixture, project);
@@ -485,6 +528,43 @@ test("global install into a fake home", () => {
   assert.ok(!existsSync(join(custom.home, ".codex")));
   for (const path of [".codex/agents/ui-director.toml", ".codex/prompts/banger-fixture.md", ".gemini/agents/ui-director.md", ".gemini/commands/banger-fixture.toml", ".codex/AGENTS.md", ".gemini/GEMINI.md"])
     assert.ok(existsSync(join(empty, path)), path);
+});
+
+test("kit-only installs usable provider commands and keeps project rules intact", () => {
+  const project = folder("kit-only");
+  const run = runner(cli, project);
+  for (const file of ["AGENTS.md", "CLAUDE.md", "GEMINI.md"])
+    writeFileSync(join(project, file), "Existing project instructions.\n");
+  run("--kit-only", "--strict");
+  for (const file of ["AGENTS.md", "CLAUDE.md", "GEMINI.md"])
+    assert.equal(read(project, file), "Existing project instructions.\n");
+  for (const name of ["banger", "banger-quick", "banger-critique", "banger-retro"]) {
+    for (const path of [
+      join(project, ".claude/commands", name + ".md"),
+      join(project, ".gemini/commands", name + ".toml"),
+      join(run.home, ".codex/prompts", name + ".md"),
+    ]) {
+      const command = readFileSync(path, "utf8");
+      assert.ok(command.includes(KIT), path);
+      const entry = name === "banger-retro" ? "skills/ui-retro.md" : "SKILL.md";
+      assert.ok(command.includes(entry) && existsSync(join(project, KIT, entry)), path);
+    }
+  }
+  const entry = ".claude/skills/banger-ui/SKILL.md";
+  assert.match(read(project, entry), /^---\nname: banger-ui\ndescription: .+\n---\n/);
+  assert.ok(read(project, entry).includes(KIT + "SKILL.md"));
+  run(); // back to pointers: Claude finds the kit through CLAUDE.md again
+  assert.ok(!existsSync(join(project, entry)));
+});
+
+test("kit-only leaves a skill entry that another installer provides", () => {
+  const project = folder("kit-only-existing");
+  const entry = ".claude/skills/banger-ui/SKILL.md";
+  mkdirSync(join(project, ".claude/skills/banger-ui"), { recursive: true });
+  writeFileSync(join(project, entry), "mine\n");
+  runner(cli, project)("--kit-only");
+  assert.equal(read(project, entry), "mine\n");
+  assert.ok(!existsSync(join(project, entry + ".banger-new")));
 });
 
 test("CLI flags and errors", () => {

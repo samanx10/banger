@@ -16,12 +16,12 @@ Randomise left/right order (avoid position bias).
 1. Name 3 apps or websites you enjoy using. What do you like about each?
 2. What makes a product feel cheap or untrustworthy to you?
 3. Any colours, styles or vibes you dislike?
-4. Who are your users, in your words — and are you one of them?
+4. Who are your users, in your words, and are you one of them?
 5. If your product were a physical place, what would it be? (e.g. a quiet library, a busy market stall, a premium bank)
 
 ## 3. Write the profile
 Summarise as tendencies with strength (strong / mild / none) per dimension, the owner's own words, dislikes, and "places" metaphor. Add: **"Owner is / is not a typical target user"**.
 
 ## How it's used
-- `ui-director` reads it at stage 4 (creative direction) as a **soft input**. If the brief's users differ from the owner, the users win — and the direction doc must say where and why it departs from owner taste.
+- `ui-director` reads it at stage 4 (creative direction) as a **soft input**. If the brief's users differ from the owner, the users win, and the direction doc must say where and why it departs from owner taste.
 - Never treat it as a style to copy; never ask the owner design questions beyond this interview.

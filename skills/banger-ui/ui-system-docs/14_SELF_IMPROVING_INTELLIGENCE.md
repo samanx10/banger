@@ -1,8 +1,8 @@
-# 14 — Self-Improving UI Intelligence
+# 14 - Self-Improving UI Intelligence
 
-After every project, the team captures what worked and feeds it into the next one — so the organisation compounds instead of starting from zero.
+After every project, the team captures what worked and feeds it into the next one, so the organisation compounds instead of starting from zero.
 
-**Analogy:** a sports team watches the replay after every match. They note which plays scored, which mistakes keep happening, and which drills actually helped. Then they change practice. They don't add a new rule for every single mistake — they look for patterns, and they drop drills that don't help.
+**Analogy:** a sports team watches the replay after every match. They note which plays scored, which mistakes keep happening, and which drills actually helped. Then they change practice. They don't add a new rule for every single mistake: they look for patterns, and they drop drills that don't help.
 
 ---
 
@@ -15,10 +15,10 @@ After every project, the team captures what worked and feeds it into the next on
 | Successful visual patterns | `patterns.md` | Pattern card (problem → solution → when to use) |
 | Reusable components | `component-catalogue.md` | Name · what it does · where the code lives · quality score |
 | Agent instructions that produced better outcomes | `instruction-changelog.md` | Change · before/after metrics · keep/revert |
-| Tools that were genuinely useful | `tool-scorecard.md` | Tool · used for · helped? (y/n/partial) · cost · verdict — **including which model/tool played each role** (Claude, Grok, Gemini, GPT) |
+| Tools that were genuinely useful | `tool-scorecard.md` | Tool · used for · helped? (y/n/partial) · cost · verdict: **including which model/tool played each role** (Claude, Grok, Gemini, GPT) |
 | What the critic repeatedly identified | `critic-recurring-issues.md` | Issue type · count · projects · prevention rule (if promoted) |
 
-Plus `metrics.md` — one row per project (the scoreboard).
+Plus `metrics.md`: one row per project (the scoreboard).
 
 ---
 
@@ -87,7 +87,7 @@ instruction-changelog.md
 | IC-007 | 2026-12-20 | ui-builder pre-flight | "Run greyscale test before review" | Fewer hierarchy issues in R1 | ACTIVE | 3 | 72 | 79 | 3.3 | 2.3 | KEEP |
 ```
 
-- Judge after **3 projects** (small samples are noisy — say so in the verdict).
+- Judge after **3 projects** (small samples are noisy: say so in the verdict).
 - If no improvement after 5 projects → **REVERT**.
 - Approval: instruction changes are applied by the director only after you approve them (they change how every future agent behaves). A one-line summary is enough for you to say yes/no.
 
@@ -96,10 +96,10 @@ instruction-changelog.md
 ## 7. Feeding learnings forward (how the next project uses them)
 
 At **Stage 1** of every new project, `ui-director` reads the user-level file `~/.banger/learnings.md` (lessons from every earlier project on this computer; update and uninstall never touch it), then the project's own files:
-- `metrics.md` (last 5 rows) — what's been going wrong lately
-- `critic-recurring-issues.md` (WATCH + PROMOTED) — what to prevent
+- `metrics.md` (last 5 rows): what's been going wrong lately
+- `critic-recurring-issues.md` (WATCH + PROMOTED): what to prevent
 - `patterns.md` filtered by the new product's archetype
-- `component-catalogue.md` — what can be reused
+- `component-catalogue.md`: what can be reused
 
 And the **critic** reads `critic-recurring-issues.md` so it checks the known weak spots first.
 

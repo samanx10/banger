@@ -1,6 +1,6 @@
 ---
 id: seed-012
-title: Airbnb — listings & booking
+title: Airbnb - listings & booking
 source: seed (principle-level summary; re-capture current screens before relying on visual details)
 url: https://www.airbnb.com
 primary: marketing-pages
@@ -19,7 +19,26 @@ Photography-led listings with trust signals woven into layout.
 4. Cross-platform design-system discipline.
 
 ## Measurable traits (approximate)
-Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
+Measured 2026-12-26 from https://www.airbnb.com/s/Goa--India/homes (search results; redirected to the India site, prices in INR). Headless Chromium, `en-US`, light colour preference, 1440x900 and 390x844. Values are computed CSS at load and will drift when the page changes.
+
+- Type: Airbnb Cereal. Listing title 15/19px weight 500.
+- Grid: two 307x230px photos per row beside a map, 24px between columns (mobile one 326x245px photo). Both are close to 4:3.
+- Spacing: 40px between result rows (mobile 24px).
+- Radius / borders: photo radius 20px (mobile 28px).
+- Price: a total for the stay, with the page stating that all fees are included.
+- Colour and motion: not measured on this page.
+- Not measured: the listing detail, host information and checkout.
+
+Layout as observed (schematic, not to scale):
+
+```text
+[logo]        [ where | when | who (search) ]      [menu]
+[ filter chips ..................................... ]
+result count        price note  | 
+[photo]   [photo]               |          map
+title, rating                   |
+dates, total price              |
+```
 
 ## Transferable principles (what we borrow)
 - Large, consistent photography leads the hierarchy.

@@ -20,7 +20,10 @@ if (!existsSync("out/index.html") || !existsSync("out/kits")) {
 
 const suites = [
   "scripts/test.mjs",
+  "scripts/motion-test.mjs",
   "scripts/search-test.mjs",
+  "scripts/action-test.mjs",
+  "scripts/cards-test.mjs",
   // Added by the hooks work; skipped until that file exists.
   "scripts/hooks-test.mjs",
   "scripts/plugins.mjs",

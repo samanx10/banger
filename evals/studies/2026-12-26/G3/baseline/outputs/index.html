@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fieldnote | Private website analytics</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#14382d;--green:#176348;--line:#dce3da;--muted:#586960;--paper:#fafbf6}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Arial,sans-serif}
+.wrap{width:min(1160px,90%);margin:auto}
+header,footer{border-bottom:1px solid var(--line)}
+nav,footer .wrap,.row,.actions,.brand,.button,.tabs,.check{display:flex;align-items:center}
+nav,footer .wrap,.row{justify-content:space-between}
+nav{height:82px}
+.brand{font-weight:bold;font-size:24px;letter-spacing:-1px;gap:10px}
+.mark{display:flex;align-items:end;gap:3px;height:28px;transform:skew(-12deg)}
+.mark i{width:7px;background:var(--green);height:42%;border-radius:2px}
+.mark i:nth-child(2){height:72%}.mark i:last-child{height:100%}
+a{color:inherit;text-decoration:none}
+nav .links,.actions{display:flex;align-items:center;gap:30px}
+.links a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+.button{display:inline-flex;justify-content:center;background:var(--ink);color:white;border:1px solid var(--ink);border-radius:9px;padding:13px 22px;font-size:15px;font-weight:600;gap:12px}
+.button:hover{background:var(--green)}
+.secondary{background:transparent;color:var(--ink);border-color:#bccac0}
+.secondary:hover{background:#e8efe7}
+nav .button{padding:10px 18px}
+.hero{display:grid;grid-template-columns: .86fr 1.14fr;gap:6%;align-items:center;padding:clamp(54px,6vw,92px) 0}
+h1,h2{font:normal clamp(48px,5.3vw,76px)/1.03 Georgia,serif;letter-spacing:-.05em;margin:0}
+h1 em{color:var(--green)}
+p{color:var(--muted);margin:22px 0 28px;font-size:18px;line-height:1.6}
+.copy p{max-width:440px}
+.actions{gap:12px;flex-wrap:wrap}
+.check{margin-top:19px;font-size:14px;color:var(--muted);gap:9px}
+.check:before,li:before{content:'✓';font-weight:bold;color:var(--green)}
+.dashboard{background:white;border:1px solid #d4dfd5;border-radius:18px;box-shadow:0 18px 48px #1736290c,0 3px 8px #17362906;overflow:hidden;font-size:14px}
+.top{padding:17px 24px;border-bottom:1px solid var(--line);gap:6px}
+.site{display:flex;align-items:center;font-weight:bold;gap:9px;overflow-wrap:anywhere}
+.dot{width:9px;height:9px;background:#299568;border-radius:100%;box-shadow:0 0 0 4px #e2f5e9;flex:none}
+select{border:1px solid var(--line);background:white;border-radius:7px;padding:6px;font-size:13px}
+.inside{padding:21px 24px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric{text-align:left;border:none;background:none;padding:0 0 10px;color:var(--muted);font-size:13px}
+.metric strong{display:block;color:var(--ink);font-size:clamp(21px,2.2vw,31px);letter-spacing:-1px}
+.metric span{color:#19734e;font-size:12px}
+.metric[aria-pressed=true]{color:var(--green);font-weight:bold}
+.metric[aria-pressed=true] strong{color:var(--green)}
+.metric[aria-pressed=true]:after{content:'';display:block;width:28px;height:3px;background:var(--green);border-radius:3px;margin-top:6px}
+canvas{width:100%;height:173px;display:block}
+.sources{border-top:1px solid var(--line);padding-top:16px;margin-top:12px}
+.sources .row{margin:7px 0;font-size:13px}
+.sources .row:first-child{margin:0 0 12px;color:var(--muted);font-size:12px}
+.source{background:linear-gradient(to right,#e1f3e9 var(--size),transparent 0);border-radius:4px;flex:1;padding:3px 8px}
+section{padding:68px 0;border-top:1px solid var(--line)}
+#pricing{background:#eff4ec}
+h2{font-size:clamp(40px,4vw,56px)}
+.center{text-align:center}
+.center p{font-size:17px;margin:12px 0 20px}
+.tabs{width:fit-content;margin:0 auto 28px;border:1px solid #d2ded2;border-radius:12px;background:#e3ece2;padding:4px}
+.tabs button{border:0;background:transparent;padding:8px 16px;font-size:14px;border-radius:8px}
+.tabs [aria-pressed=true]{background:white;box-shadow:0 1px 4px #1a402515}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:890px;margin:auto}
+article{background:white;border:1px solid #d8e1d7;padding:32px;border-radius:17px}
+h3{margin:0;font-size:22px}
+.price{font-size:44px;font-weight:bold;letter-spacing:-2px;margin-top:8px}
+.price small{font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0}
+article p{font-size:15px;margin:3px 0 22px}
+ul{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--line)}
+li{margin-top:14px;font-size:15px}li:before{margin-right:10px}
+article .button{width:100%}
+#privacy .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8%}
+#privacy p{font-size:16px;margin-bottom:0}
+details{border-bottom:1px solid var(--line);padding:15px 0}
+summary{cursor:pointer;font-weight:bold}
+details p{margin-top:10px}
+footer .wrap{padding:32px 0}
+dialog{border:1px solid var(--line);border-radius:16px;padding:30px;color:var(--ink);width:min(90%,480px)}
+dialog::backdrop{background:#0a211a66}
+.close{background:none;border:0;font-size:25px}
+dialog p{font-size:16px}
+input{width:100%;margin:8px 0 20px;border:1px solid #bccac0;border-radius:8px;padding:12px}
+@media(max-width:930px){.hero{grid-template-columns:1fr;gap:40px}.copy,.dashboard{width:min(100%,620px);margin:auto}.copy p{max-width:540px}.metric strong{font-size:26px}}
+@media(max-width:660px){nav{height:68px}.brand{font-size:20px}.links a:first-child{display:none}nav .links{gap:15px;font-size:14px}nav .button{padding:9px 12px;font-size:13px}.cards,#privacy .wrap{grid-template-columns:1fr;gap:20px}.inside,.top{padding:15px}.metric strong{font-size:21px}.metric{font-size:12px}.actions .button{padding:12px 15px}section{padding:46px 0}article{padding:24px}.site{font-size:12px}}
+</style>
+<header><nav class="wrap"><a class="brand" href="#"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Fieldnote</a><div class="links"><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><button class="button" data-plan="Free">Start free ↗</button></div></nav></header>
+<main>
+<div class="hero wrap">
+<div class="copy">
+<h1>Website analytics<br>with <em>privacy</em><br>built in.</h1>
+<p>See how people find your business and which pages they visit. Fieldnote counts visits without cookies or personal profiles.</p>
+<div class="actions"><button class="button" data-plan="Free">Start free <span aria-hidden="true">→</span></button><a class="button secondary" href="#pricing">View pricing</a></div>
+<div class="check">No credit card required</div>
+</div>
+<div class="dashboard" aria-label="Sample analytics dashboard">
+<div class="row top"><div class="site"><span class="dot"></span><span id="domain">mapleandmoss.com</span></div><select id="period" aria-label="Report period"><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="90">Last 90 days</option></select></div>
+<div class="inside">
+<div class="metrics"><button class="metric" aria-pressed="true">Visitors<strong></strong><span></span></button><button class="metric" aria-pressed="false">Pageviews<strong></strong><span></span></button><button class="metric" aria-pressed="false">Bounce rate<strong></strong><span></span></button></div>
+<canvas id="chart" role="img"></canvas>
+<div class="sources"><div class="row"><b>Top sources</b><span>Visitors</span></div><div id="traffic"></div></div>
+</div><div style="text-align:right;color:var(--muted);font-size:12px;margin-top:12px">Sample data</div></div>
+</div>
+<section id="pricing"><div class="wrap">
+<div class="center"><h2>Simple pricing for small teams</h2><p>Both plans include cookie-free analytics and unlimited team members.</p></div>
+<div class="tabs" aria-label="Billing interval"><button aria-pressed="true">Monthly</button><button aria-pressed="false">Yearly</button></div>
+<div class="cards">
+<article><h3>Free</h3><div class="price">$0 <small>/ month</small></div><p>Free for as long as you need it.</p><button class="button secondary" data-plan="Free">Start free</button><ul><li>1 website</li><li>5,000 pageviews per month</li><li>30 days of history</li><li>Traffic sources and top pages</li></ul></article>
+<article><h3>Business</h3><div class="price"><span id="cost">$12</span> <small>/ month</small></div><p id="billing">Billed monthly. Cancel anytime.</p><button class="button" data-plan="Business">Choose Business</button><ul><li>5 websites</li><li>100,000 pageviews per month</li><li>12 months of history</li><li>Traffic sources, top pages and goals</li></ul></article>
+</div></div></section>
+<section id="privacy"><div class="wrap"><div><h2>Visitor privacy</h2><p>Fieldnote reports totals for your website. You can see which pages attract visitors without following anyone across the web.</p></div>
+<div><details open><summary>What data does Fieldnote collect?</summary><p>Page paths, referring domains and visit times. We strip query strings and discard IP addresses after counting visits.</p></details><details><summary>Does Fieldnote use cookies?</summary><p>No. Fieldnote stores no identifiers in your visitors’ browsers.</p></details><details><summary>What happens if I reach my plan limit?</summary><p>Counting pauses until your next monthly reset. You can upgrade sooner to keep collecting data.</p></details></div></div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#">Fieldnote</a><a href="#">Back to top ↑</a></div></footer>
+<dialog id="setup"><div class="row"><h3 id="title"></h3><button class="close" aria-label="Close">×</button></div><form id="preview"><p>Preview this plan with your website name and sample traffic. This demo creates no account or charge.</p><label>Website address<input required placeholder="example.com" pattern="([a-zA-Z0-9\-]+\.)+[a-zA-Z]{2,}" title="Enter a domain such as example.com"></label><button class="button">Preview dashboard →</button></form></dialog>
+<script>
+const get=id=>document.getElementById(id)
+const metrics=[...document.querySelectorAll('.metric')]
+const tabs=[...document.querySelectorAll('.tabs button')]
+const chart=get('chart'),ctx=chart.getContext('2d')
+const reports={
+  7:[[2980,7240,36],[8,12,-2],[310,460,385,560,475,360,430]],
+  30:[[12846,32419,38],[18,24,-4],[220,280,260,370,340,290,410,510,450,380,330,430,460,390,500,620,530,480,380,440,540,490,580,310,460,385,560,475,360,430]],
+  90:[[36742,89926,40],[15,19,-3],[300,260,480,370,300,420,360,540,460,310,440,380,520,440,600,510,470,560,410,500,580,530,660,580,460,570,620,490,680,590]]
+}
+let active=0
+function draw(){
+  const days=Number(get('period').value)
+  const [totals,changes,points]=reports[days]
+  metrics.forEach((button,i)=>{
+    button.setAttribute('aria-pressed',i===active)
+    button.querySelector('strong').textContent=totals[i].toLocaleString('en-US')+(i===2?'%':'')
+    button.querySelector('span').textContent=(changes[i]>0?'↗ ':'↘ ')+Math.abs(changes[i])+'%'
+    button.title='Change from previous '+days+' days'
+  })
+  const values=points.map((n,i)=>active===0?n:active===1?n*2.5+120*Math.sin(i):totals[2]+6*Math.cos(i*1.7))
+  const w=chart.clientWidth,h=chart.clientHeight,d=devicePixelRatio
+  chart.width=w*d
+  chart.height=h*d
+  ctx.scale(d,d)
+  ctx.font='11px Arial'
+  ctx.fillStyle='#607267'
+  const max=[800,2000,60][active],left=36,right=w-9,bottom=h-26
+  for(let i=0;i<=4;i++){
+    const y=9+(bottom-9)*i/4
+    ctx.fillText(max*(4-i)/4+(active===2?'%':''),0,y+4)
+    ctx.strokeStyle='#e5ebe6'
+    ctx.beginPath()
+    ctx.moveTo(left,y)
+    ctx.lineTo(right,y)
+    ctx.stroke()
+  }
+  const steps=days===7?3:4
+  for(let i=0;i<=steps;i++){
+    const date=new Date()
+    date.setDate(date.getDate()-Math.round((days-1)*(1-i/steps)))
+    const label=date.toLocaleDateString('en-US',{month:'short',day:'numeric'})
+    ctx.fillText(label,Math.min(w-ctx.measureText(label).width,left+(right-left)*i/steps-17),h-5)
+  }
+  const xy=values.map((v,i)=>[left+i*(right-left)/(values.length-1),bottom-v/max*(bottom-9)])
+  ctx.beginPath()
+  ctx.moveTo(...xy[0])
+  xy.slice(1).forEach(([x,y],i)=>{
+    const [px,py]=xy[i]
+    ctx.bezierCurveTo((px+x)/2,py,(px+x)/2,y,x,y)
+  })
+  ctx.lineWidth=2.5
+  ctx.strokeStyle='#19845c'
+  ctx.stroke()
+  ctx.lineTo(right,bottom)
+  ctx.lineTo(left,bottom)
+  const gradient=ctx.createLinearGradient(0,0,0,bottom)
+  gradient.addColorStop(0,'#94dcbcaa')
+  gradient.addColorStop(1,'#e8f8ef44')
+  ctx.fillStyle=gradient
+  ctx.fill()
+  chart.setAttribute('aria-label',metrics[active].firstChild.textContent+' over '+days+' days')
+  get('traffic').innerHTML=['Google','Direct','Instagram'].map((name,i)=>{
+    const share=[.42,.28,.16][i]
+    return '<div class="row"><span class="source" style="--size:'+share*170+'%">'+name+'</span>'+Math.round(totals[0]*share).toLocaleString('en-US')+'</div>'
+  }).join('')
+}
+metrics.forEach((button,i)=>button.onclick=()=>{active=i;draw()})
+get('period').onchange=draw
+window.onresize=draw
+draw()
+tabs.forEach((button,i)=>button.onclick=()=>{
+  tabs.forEach(tab=>tab.setAttribute('aria-pressed',tab===button))
+  get('cost').textContent=i?'$10':'$12'
+  get('billing').textContent=i?'$120 billed yearly. Save $24 per year.':'Billed monthly. Cancel anytime.'
+})
+const dialog=get('setup')
+document.querySelectorAll('[data-plan]').forEach(button=>button.onclick=()=>{
+  get('title').textContent=button.dataset.plan+' plan preview'
+  dialog.showModal()
+})
+document.querySelector('.close').onclick=()=>dialog.close()
+get('preview').onsubmit=e=>{
+  e.preventDefault()
+  get('domain').textContent=e.target.querySelector('input').value
+  dialog.close()
+  document.querySelector('.dashboard').scrollIntoView({block:'center'})
+}
+</script>
+</html>

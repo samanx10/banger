@@ -75,7 +75,7 @@ Per-tool steps: [docs/03](docs/03_TOOL_QUICKSTARTS.md).
 
 ## What your agent does
 
-Banger’s [10 skills and 5 roles](docs/04_SKILLS_CHEAT_SHEET.md) guide three parts of the job.
+Banger’s [17 skills and 5 roles](docs/04_SKILLS_CHEAT_SHEET.md) guide three parts of the job.
 
 1. **Plan the screen.** Identify the main task, decide what deserves attention first and check the conventions
    already in your project.
@@ -87,10 +87,58 @@ It sizes the process to the request: **Quick** for small fixes (self-check only)
 feature (build, critic, fix) and **Full** for a new product (everything, plus a usability test). Type `/banger`,
 `/banger-quick`, `/banger-critique` or `/banger-retro`, or just say “Use Banger to …”.
 
-The kit also ships 16 reference cards, templates and the standards the agent reads. No account, MCP server or
+The kit also ships 23 reference cards, templates and the standards the agent reads. No account, MCP server or
 runtime dependency is required.
 
-**Strict mode is optional.** Add `--strict` to install quality hooks. In Verified mode, the finish gate requires a passing review. In Lean mode, it records an unverified exit without claiming a visual pass. [More about strict mode](docs/17_STRICT_MODE_AND_ADVANCED_CHECKS.md).
+**Strict mode is optional.** Add `--strict` to install quality hooks. In Verified mode, the finish gate requires a passing review. In Lean mode, it records an unverified exit without claiming a visual pass. Strict installs also say at session start when a newer release is out (`BANGER_NO_UPDATE_CHECK=1` turns that off). [More about strict mode](docs/17_STRICT_MODE_AND_ADVANCED_CHECKS.md).
+
+## Check a running page
+
+From a trusted project, install the optional browser tools once. Start your app, then run the check against a page you control.
+
+```sh
+pnpm add -D playwright @axe-core/playwright
+pnpm exec playwright install chromium
+npx banger-ui check "$APP_URL"  # the address of your running app
+```
+
+Each run creates a fresh directory under `evidence/`. Use `--out evidence/round-1/home` to choose a new path. The command visits the page in a fresh Chromium context at six widths from 320 to 1920 pixels, waits for the network to settle and saves viewport and full-page PNG screenshots alongside two reports. Browser errors, failed requests and overflow findings go in `checks.json` and accessibility violations in `axe.json`. Pass `--color-scheme dark` to check the dark theme. If the page redirects, the command says so and checks the final page. It does not click or type, and it cannot sign in. Review the files before sharing them because screenshots, console output and DOM snippets can contain private data.
+
+Exit code 0 means the automated checks found no blockers. Code 1 means overflow, browser errors or serious or critical axe violations. Code 2 means the run failed. Use the evidence for a separate visual and usability review.
+
+### Score a review
+
+Run `npx banger-ui score "$APP_URL"` to capture browser evidence and create a blank `review.json`. Give the reviewer the screenshots, brief and [rubric](docs/07_VISUAL_QA_AND_SCORING.md). The reviewer lists each task tried, whether it completed and what happened. For each category, they enter an integer from 0 to 10, a screenshot filename such as `page__375.png`, and a reason. Then run `npx banger-ui score evidence/check-XXXXXX` with the actual directory. This writes a single `score.json` and returns exit code 1 for browser blockers, an unfinished task, a total below 85 or a category below 6. Use a fresh run for each revision.
+
+The review is tied to its capture, and edited or swapped evidence files are rejected. These are local files with no signature, so anyone determined can still fabricate them. Treat a score as a reviewer's judgement, not as proof.
+
+### Track and share scores
+
+Run `npx banger-ui report` to see the scores under `evidence/`, grouped by page address and colour scheme, with the change from one run to the next. A different port or path counts as a different page. Pass a folder to limit the report to the runs in it.
+
+Run `npx banger-ui card evidence/check-XXXXXX` to make `card.svg` from a scored run. It states that the score is a reviewer's judgement. The title is the page address, so replace it with `--title "My app"` if the address is private.
+
+## Check pull requests on GitHub
+
+The composite action in [.github/actions/check](.github/actions/check/action.yml) runs `check` against a URL that the runner can reach, such as a preview deployment. It uploads the screenshots and reports as an artifact and writes a job summary. The job fails on automated blockers (exit 1) or a failed run (exit 2). Use a Linux runner.
+
+`version` has to be a release that includes `check`. The published 3.2.1 does not.
+
+```yaml
+name: UI check
+on: pull_request
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: samanx10/banger/.github/actions/check@main # pin a commit SHA
+        with:
+          url: https://preview.example.com/
+          version: "X.Y.Z" # an exact release with check
+```
+
+Use the `pull_request` event, not `pull_request_target`. Anyone who can download the run's artifacts can see the screenshots, so do not point it at pages with private data. The check does not sign in and does not score the page.
 
 ## Update
 
@@ -131,7 +179,8 @@ More: [docs/10 Troubleshooting](docs/10_TROUBLESHOOTING.md).
 
 - **Do I need to know design?** No. You say who it’s for and what they need to do; the agent decides the how.
 - **What does it cost?** Nothing. It’s MIT-licensed. You pay only for your coding agent.
-- **Does it send data anywhere?** No. The kit is plain files on your computer.
+- **Does it send data anywhere?** No project data. The kit is plain files on your computer. `doctor` and strict mode's
+  update notice ask a public server for the latest release number; `BANGER_NO_UPDATE_CHECK=1` turns that off.
 - **Does it work with my existing app?** Yes. It keeps your framework and design system.
 - **Are hooks required?** No. They’re the optional strict mode.
 

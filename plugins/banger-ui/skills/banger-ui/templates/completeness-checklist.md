@@ -1,6 +1,6 @@
-# Completeness checklist — {{project}}
+# Completeness checklist - {{project}}
 
-Mark each: **IN** (in scope) · **LATER** · **N/A** — with a one-line reason. Full guidance: `ui-system-docs/15_PRODUCT_COMPLETENESS_CATALOGUE.md`, when present. Full track: fill every section. Standard: only the rows the task touches.
+Mark each: **IN** (in scope) · **LATER** · **N/A**, with a one-line reason. Full guidance: `ui-system-docs/15_PRODUCT_COMPLETENESS_CATALOGUE.md`, when present. Full track: fill every section. Standard: only the rows the task touches.
 Owner-confirmation needed (legal entity, addresses, real policies, paid tools, personal email/photo) → mark `ASK`.
 
 ## Core
@@ -29,7 +29,7 @@ Owner-confirmation needed (legal entity, addresses, real policies, paid tools, p
 | Help / docs link + `?` shortcut sheet | | | | |
 | Feedback button | | | | |
 
-## Trust — public, legal, system, machine
+## Trust - public, legal, system, machine
 | Item | Scope | Reason / notes | Built | QA |
 |---|---|---|---|---|
 | Landing | | | | |
@@ -85,7 +85,7 @@ Owner-confirmation needed (legal entity, addresses, real policies, paid tools, p
 | Newsletter signup | | | | |
 | "Built with" badge / embed | | | | |
 
-## Delighters — choose 3–5 that fit the personality
+## Delighters - choose 3–5 that fit the personality
 | Item | Chosen? | Why it fits | Built | QA |
 |---|---|---|---|---|
 | Copy with inline "Copied ✓" | | | | |

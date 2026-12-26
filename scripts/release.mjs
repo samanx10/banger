@@ -97,6 +97,11 @@ const { version } = JSON.parse(readFileSync("package.json", "utf8"));
 if (!/^\d+\.\d+\.\d+$/.test(version ?? ""))
   throw Error('Set "version" in package.json first.');
 const tag = "cli-v" + version;
+const notes = lf(readFileSync("CHANGELOG.md", "utf8"))
+  .split(/^## /m)
+  .find(section => section.startsWith("[" + version + "]"))
+  ?.split("\n").slice(1).join("\n").trim();
+if (!notes) throw Error("Add release notes for " + version + " to CHANGELOG.md.");
 if (options.publish && options["skip-tests"])
   throw Error("Publishing requires tests.");
 if (options.publish) {
@@ -192,7 +197,7 @@ if (release.status === 0) {
     rmSync(downloaded, { recursive: true, force: true });
   }
 } else if (release.stderr.includes("release not found")) {
-  gh("release", "create", tag, ...assets, "--title", `Banger CLI ${version}`, "--notes", `Install with npx -y github:samanx10/banger#${tag}`);
+  gh("release", "create", tag, ...assets, "--title", `Banger CLI ${version}`, "--notes", `Install with ` + "`npx banger-ui@" + version + "`\n\n" + notes);
   console.log(`Published ${tag}.`);
 } else {
   throw Error(`Could not inspect GitHub Release for ${tag}: ${release.stderr}`);

@@ -16,9 +16,9 @@
 
 import { readFileSync, existsSync, statSync, readdirSync, mkdirSync, writeFileSync, appendFileSync, writeSync, realpathSync } from 'node:fs';
 import { join, dirname, extname, basename, relative, isAbsolute, resolve, sep } from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { tmpdir } from 'node:os';
+import { tmpdir, homedir } from 'node:os';
 import { createHash } from 'node:crypto';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -635,13 +635,50 @@ function lint(input, cfg) {
   emitAfterToolFeedback(`Banger UI tripwire found ${findings.length} issue(s) in the lines you just wrote. Fix them now or justify in writing:\n- ${shown.join('\n- ')}${findings.length > 10 ? `\n- …and ${findings.length - 10} more` : ''}`);
 }
 
+// ---------- update notice (SessionStart) ----------
+// Session start never waits for the network: it reads the last answer and, at most once a day, refreshes it
+// in a detached process. Opt out with BANGER_NO_UPDATE_CHECK=1 or "updateCheck": false.
+const REFRESH = `fetch('https://registry.npmjs.org/banger-ui/latest', { signal: AbortSignal.timeout(5000) })
+  .then((r) => r.json())
+  .then(({ version }) => require('node:fs').writeFileSync(process.argv[1], JSON.stringify({ checkedAt: Date.now(), latest: version })))
+  .catch(() => {});`;
+const release = (v) => /^\d+\.\d+\.\d+$/.test(v || '') && v.split('.').map(Number);
+function newerRelease(a, b) {
+  const x = release(a), y = release(b);
+  if (!x || !y) return false;
+  const i = x.findIndex((n, at) => n !== y[at]);
+  return i >= 0 && x[i] > y[i];
+}
+function updateNotice(cfg) {
+  if (cfg.updateCheck === false || process.env.BANGER_NO_UPDATE_CHECK || process.env.CI) return;
+  // Written by the installer. Plugin installs have none; their plugin manager handles updates.
+  const installed = readJson(join(HERE, '..', '.banger-manifest.json'));
+  if (!installed.version) return;
+  const dir = join(homedir(), '.banger');
+  const cache = join(dir, 'update-check.json');
+  const seen = readJson(cache);
+  if (!(Date.now() - seen.checkedAt < 864e5)) {
+    try {
+      mkdirSync(dir, { recursive: true });
+      // Stamp first, so being offline does not mean a new attempt every session.
+      writeFileSync(cache, JSON.stringify({ ...seen, checkedAt: Date.now() }));
+      spawn(process.execPath, ['-e', REFRESH, cache], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
+    } catch {}
+  }
+  if (!newerRelease(seen.latest, installed.version)) return;
+  return `Banger ${seen.latest} is available (installed: ${installed.version}). Update with: npx banger-ui@${seen.latest} update${installed.scope === 'global' ? ' --global' : ''}`;
+}
+
 // ---------- context (SessionStart) ----------
-function context(input) {
+function context(input, cfg) {
   const root = projectRoot(input);
   // Remember when this session started, so the gate only judges UI work done in this session.
   const sf = sessionFile(root, input);
   const st = readJson(sf);
   if (!st.start || input.source === 'startup' || input.source === 'clear') writeJson(sf, { start: Date.now(), touched: {} });
+  // systemMessage is shown to the person and costs the agent no context.
+  const notice = updateNotice(cfg);
+  if (notice) out({ systemMessage: notice });
   silentAllow();
 }
 
@@ -654,7 +691,7 @@ try {
     case 'pre': pre(input, cfg); break;
     case 'gate': gate(input, cfg); break;
     case 'lint': lint(input, cfg); break;
-    case 'context': context(input); break;
+    case 'context': context(input, cfg); break;
     default: silentAllow();
   }
 } catch (e) {

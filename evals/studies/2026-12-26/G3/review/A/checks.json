@@ -1,0 +1,11 @@
+{
+  "overflowWidths": [],
+  "browserErrors": 0,
+  "violations": [
+    {
+      "id": "heading-order",
+      "impact": "moderate",
+      "affectedNodes": 1
+    }
+  ]
+}

@@ -17,7 +17,7 @@ const purpose = (path, content) => {
   const description = content.match(/^description:\s*(.+)$/m)?.[1];
   const heading = content.match(/^#\s+(.+)$/m)?.[1];
   const title = (description || heading || path.split("/").pop() || path)
-    .replaceAll("|", "/").replaceAll("—", "-").trim();
+    .replaceAll("|", "/").replaceAll("\u2014", "-").trim();
   if (path.startsWith("skills/")) return "Skill: " + title;
   if (path.startsWith("templates/")) return "Copy only when creating: " + title;
   if (path.startsWith("design-intel/references/cards/")) return "Reference card: " + title;

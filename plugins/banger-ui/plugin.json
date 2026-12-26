@@ -6,7 +6,7 @@
   "author": {
     "name": "Banger"
   },
-  "homepage": "https://github.com/samanx10/banger",
+  "homepage": "https://lab.samanp.xyz/",
   "repository": "https://github.com/samanx10/banger",
   "license": "MIT",
   "keywords": [
@@ -19,8 +19,14 @@
     "com.openai": {
       "interface": {
         "displayName": "Banger UI",
-        "shortDescription": "Design, build, and review interfaces",
-        "developerName": "Banger"
+        "shortDescription": "Design and review interfaces",
+        "longDescription": "Banger helps your agent design, build, review and verify user interfaces. It covers new screens, redesigns, forms, dashboards, landing pages, motion, mobile layouts, accessibility and design reviews, and loads only the guide each task needs.",
+        "developerName": "Banger",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://lab.samanp.xyz/",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
       }
     }
   }

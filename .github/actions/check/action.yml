@@ -1,0 +1,44 @@
+name: Banger check
+description: Run banger check against a URL, upload the evidence and write a job summary.
+
+inputs:
+  url:
+    description: HTTP or HTTPS address of the running page. It must be reachable from the runner.
+    required: true
+  version:
+    description: Exact banger-ui release from npm. It must include the check command, which 3.2.1 does not.
+    required: true
+  color-scheme:
+    description: light or dark. Empty uses the browser default.
+    required: false
+    default: ""
+  artifact-name:
+    description: Name of the evidence artifact. Change it when one workflow checks several pages.
+    required: false
+    default: banger-evidence
+  retention-days:
+    description: Days to keep the evidence artifact.
+    required: false
+    default: "7"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    # Inputs reach the script through the environment, never through shell text.
+    - id: check
+      shell: bash
+      env:
+        BANGER_URL: ${{ inputs.url }}
+        BANGER_VERSION: ${{ inputs.version }}
+        BANGER_COLOR_SCHEME: ${{ inputs.color-scheme }}
+      run: node "$GITHUB_ACTION_PATH/run.mjs"
+    - if: always() && steps.check.outputs.evidence != ''
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.check.outputs.evidence }}
+        retention-days: ${{ inputs.retention-days }}
+        if-no-files-found: ignore

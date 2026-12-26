@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning Crumb | Bakery sales</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#37271f;--paper:#fbf8f1;--line:#dfd7ca;--muted:#74675c;--green:#236447;--red:#a03924}
+body{margin:auto;max-width:1020px;padding:0 clamp(16px,4vw,44px) 48px;background:var(--paper);color:var(--ink);font:15px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.flex,.controls,.tabs,.row,.plan{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:72px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font:bold 23px Georgia;letter-spacing:-1px}
+small{font-size:13px;color:var(--muted)}
+button,select{cursor:pointer;font:inherit;color:inherit;border:0;background:transparent;min-height:44px}
+button:focus-visible,select:focus-visible{outline:3px solid #a34e13;outline-offset:2px}
+h1,h2{font-family:Georgia;font-weight:normal;letter-spacing:-1px;margin:0}
+h1{font-size:clamp(34px,6vw,48px);margin:26px 0 18px}
+h2{font-size:29px}
+.controls{margin-bottom:20px}
+select{border:1px solid #cabfaf;border-radius:10px;background:#fffdf9;padding:0 9px;font-size:14px;font-weight:600;min-width:0;flex:1}
+.hero{background:#f9d8a8;padding:22px;border-radius:18px;position:relative;overflow:hidden}
+.hero h2{font-size:32px;margin:4px 0 18px}
+.label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.3px;color:#78421d}
+#pastry{position:absolute;right:5px;top:0;width:33%;max-width:160px;transform:rotate(-12deg)}
+.plan{border-top:1px solid #d6ac76;padding:11px 0;font-weight:550}
+.plan b{font-size:18px}
+.plan span{font-size:13px;color:#73431c;margin-left:6px}
+#explain{font-weight:600;text-decoration:underline;text-underline-offset:4px;font-size:14px;padding:0}
+.sales{margin-top:30px}
+.tabs{justify-content:start;border-bottom:1px solid var(--line);margin-top:14px;gap:24px}
+.tabs button{padding:0 0 8px;color:var(--muted);font-weight:600;border-bottom:3px solid transparent}
+.tabs [aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.row{width:100%;padding:15px 0;border-bottom:1px solid var(--line);text-align:left}
+.row:hover{background:#f4eee4}
+.name{flex:1;font-weight:600}
+.track{display:block;height:5px;border-radius:5px;background:#ebe4da;margin-top:9px;overflow:hidden}
+.track i{display:block;height:100%;background:#ca762d;border-radius:5px}
+.count{text-align:right;font-weight:600;font-size:17px;min-width:66px}
+.count small{display:block;font-weight:500;margin-top:3px}
+.down{color:var(--red)}.up{color:var(--green)}
+.arrow{color:var(--muted);font-size:22px}
+dialog{background:var(--paper);color:inherit;border:0;border-radius:18px;width:min(92%,460px);padding:22px}
+dialog::backdrop{background:#30241988}
+dialog button{font-size:24px;width:44px}
+.chart{display:flex;height:180px;align-items:end;gap:6px;margin-top:22px}
+.day{flex:1;text-align:center;font-size:12px}
+.day i{display:block;background:#cc772f;border-radius:5px 5px 0 0;margin:6px auto;width:70%}
+p{line-height:1.5}
+@media(min-width:760px){
+.controls{max-width:390px;margin:20px 0}
+.heading{display:flex;justify-content:space-between;align-items:center}
+main{display:grid;grid-template-columns: 0.9fr 1.1fr;gap:42px;align-items:start}
+.sales{margin:0}
+.hero{padding:30px}
+}
+@media(max-width:360px){.hero{padding:16px}.hero h2{font-size:27px}.plan{font-size:13px}.plan b{font-size:16px}.brand{font-size:20px}}
+</style>
+<header><div class="brand"><canvas width="88" height="88" style="width:33px" aria-hidden="true"></canvas>Morning Crumb</div><small>Demo data</small></header>
+<div class="heading">
+<h1>Bakery sales</h1>
+<div class="controls">
+<select id="branch" aria-label="Branch"><option>All branches</option><option>Riverside</option><option>Old Town</option><option>Market Square</option></select>
+<select id="week" aria-label="Sales week"></select>
+</div>
+</div>
+<main>
+<section class="hero">
+<div class="label">Tomorrow’s bake</div>
+<h2 id="tomorrow"></h2>
+<canvas id="pastry" width="400" height="280" aria-hidden="true"></canvas>
+<div id="bakes"></div>
+<button id="explain">How quantities are set</button>
+</section>
+<section class="sales">
+<div class="flex"><h2>Product sales</h2><small id="total"></small></div>
+<div class="tabs"><button id="best" aria-pressed="true">Best sellers</button><button id="fall" aria-pressed="false">Trending down</button></div>
+<div id="products"></div>
+</section>
+</main>
+<dialog aria-labelledby="detail"><div class="flex"><h2 id="detail"></h2><button aria-label="Close" onclick="this.closest('dialog').close()">×</button></div><div id="body"></div></dialog>
+<script>
+const $ = id => document.getElementById(id)
+const names = ['Butter croissant','Cinnamon roll','Pain au chocolat','Sourdough loaf','Blueberry muffin','Almond croissant','Baguette','Banana bread']
+const bases = [[68,41,53,25,30,21,35,16],[48,58,31,39,27,34,20,22],[52,34,40,23,61,25,43,19]]
+const changes = [9,6,8,-4,-8,5,-3,-5]
+const dayNames = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+const sum = numbers => numbers.reduce((a,b)=>a+b,0)
+const format = n => n.toLocaleString('en-US')
+const date = (delta,weekday=false) => new Date(2026,11,20+delta).toLocaleDateString('en-US',{day:'numeric',month:'short',weekday:weekday?'short':undefined})
+for(let w=0;w<4;w++) $('week').add(new Option(date(-6-w*7)+' – '+date(-w*7)))
+function daily(product,week){
+ return dayNames.map((_,day)=>sum(bases.map((branch,index)=>{
+   if($('branch').selectedIndex && $('branch').selectedIndex!==index+1)return 0
+   const base=branch[product]-week*changes[product]+Math.sin(week*2+index+product)*4
+   return Math.max(1,Math.round(base*[.8,.83,.91,.96,1.1,1.29,1.23][day]+Math.sin(day*3+product)*3))
+ })))
+}
+function stats(product,week){
+ const days=daily(product,week)
+ const sold=sum(days)
+ const previous=sum(daily(product,week+1))
+ const trend=Math.round(100*(sold-previous)/previous)
+ return {product,days,sold,previous,trend}
+}
+function show(title,content){
+ $('detail').textContent=title
+ $('body').innerHTML=content
+ document.querySelector('dialog').showModal()
+}
+function render(){
+ const week=$('week').selectedIndex
+ const data=names.map((_,i)=>stats(i,week)).sort((a,b)=>b.sold-a.sold)
+ $('total').textContent=format(sum(data.map(item=>item.sold)))+' sold'
+ const down=$('fall').getAttribute('aria-pressed')==='true'
+ const list=down?data.filter(item=>item.trend<0).sort((a,b)=>a.trend-b.trend):data
+ $('products').replaceChildren()
+ for(const item of list){
+   const button=document.createElement('button')
+   button.className='row'
+   const change=(item.trend>0?'↑ ':item.trend<0?'↓ ':'')+Math.abs(item.trend)+'%'
+   button.innerHTML='<span class="name">'+names[item.product]+'<span class="track"><i style="width:'+100*item.sold/data[0].sold+'%"></i></span></span><span class="count">'+format(item.sold)+'<small class="'+(item.trend<0?'down':'up')+'">'+change+'</small></span><span class="arrow" aria-hidden="true">›</span>'
+   button.onclick=()=>show(names[item.product],'<small>'+$('branch').value+' · '+$('week').value+'</small><div class="chart">'+item.days.map((n,i)=>'<div class="day">'+n+'<i style="height:'+140*n/Math.max(...item.days)+'px"></i>'+dayNames[i]+'</div>').join('')+'</div><p>'+format(item.sold)+' sold this week<br>'+format(item.previous)+' sold last week</p>')
+   $('products').append(button)
+ }
+ if(!list.length)$('products').textContent='No products declined this week.'
+ const plan=names.map((name,i)=>{
+   const baseline=daily(i,1)[1]
+   const quantity=daily(i,0)[1]
+   return {name,quantity,extra:quantity-baseline}
+ }).filter(item=>item.extra>0).sort((a,b)=>b.extra-a.extra).slice(0,3)
+ $('tomorrow').textContent=date(2,true)
+ $('bakes').innerHTML=plan.map(item=>'<div class="plan">'+item.name+'<div><b>'+item.quantity+'</b><span>+'+item.extra+' more</span></div></div>').join('')||'No increases suggested.'
+}
+$('explain').onclick=()=>show('Tomorrow’s bake','<p>Each target matches sales last Tuesday ('+date(-5)+'). The increase compares that target with Tuesday sales a week earlier ('+date(-12)+').</p><p>We show the three largest increases for '+$('branch').value+'. The plan always uses the latest two Tuesdays, even when you review older weeks.</p>')
+$('branch').onchange=$('week').onchange=render
+for(const tab of [$('best'),$('fall')])tab.onclick=()=>{
+ $('best').setAttribute('aria-pressed',tab.id==='best')
+ $('fall').setAttribute('aria-pressed',tab.id==='fall')
+ render()
+}
+render()
+const logo=document.querySelector('canvas').getContext('2d')
+logo.fillStyle='#a44e1c'
+logo.beginPath()
+logo.arc(44,47,38,Math.PI,Math.PI*2)
+logo.fill()
+for(let i=0;i<3;i++)logo.fillRect(6,53+i*9,76,5)
+const ctx=$('pastry').getContext('2d')
+ctx.scale(2,2)
+ctx.lineWidth=2
+ctx.strokeStyle='#773a1b'
+function pastry(path,color){
+ const shape=new Path2D(path)
+ ctx.fillStyle=color
+ ctx.fill(shape)
+ ctx.stroke(shape)
+}
+for(const flip of [false,true]){
+ ctx.save()
+ if(flip){ctx.translate(200,0);ctx.scale(-1,1)}
+ pastry('M45 51 Q4 76 17 119 Q21 134 29 119 Q39 94 64 88Z','#df842b')
+ pastry('M61 28 Q37 31 30 60 Q29 78 47 98 Q54 105 72 86Z','#ef9936')
+ pastry('M87 18 Q58 8 51 40 Q45 57 68 87 Q76 96 92 80Z','#f7ad48')
+ ctx.restore()
+}
+pastry('M73 28 Q74 7 100 9 Q126 7 127 28 L121 69 Q120 88 100 88 Q80 88 79 69Z','#ffbf5a')
+ctx.lineCap='round'
+for(const path of ['M84 28 Q94 19 111 23','M58 44 Q61 31 69 28','M137 27 Q144 33 145 44','M37 62 L42 51','M157 50 L163 61']){
+ ctx.strokeStyle='#ffe3a0'
+ ctx.lineWidth=4
+ ctx.stroke(new Path2D(path))
+}
+</script>
+</html>

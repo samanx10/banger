@@ -1,4 +1,4 @@
-# 03 — Tool Quickstarts
+# 03 - Tool Quickstarts
 
 The same install works for every tool. This page says what each tool gets, how to start, and which optional extras
 to add. Install first ([02](02_INSTALL_AND_SETUP.md)): `npx banger-ui@3.2.1`
@@ -37,14 +37,15 @@ thing.
 
 1. Run `gemini` in the project folder.
 2. Type `/banger build a pricing page`, or say "Use Banger to build a pricing page".
-3. Check: `/commands` (or typing `/`) shows the four Banger commands. Roles in `.gemini/agents/` work if your Gemini
-   CLI version supports subagents; if not, the agent plays each role itself and runs the critic as a separate step.
+3. Check: `/commands` (or typing `/`) shows the four Banger commands. Trust the folder when asked. Gemini CLI also asks
+   you to acknowledge new project roles in an interactive session; until you do (and in headless `-p` runs) it does not
+   load `.gemini/agents/`, and the agent has to play each role itself.
 
 Gemini CLI's docs say it was succeeded by the Antigravity CLI in June 2026. These steps are for Gemini CLI;
 whether Antigravity CLI picks up the same files is unverified.
 
 In Gemini CLI the critic's tool list has no write, edit or shell tools, so it returns its report and the director
-saves it to `reviews/`. Strict mode's role lock works only in Claude Code, because Gemini CLI doesn't tell hooks which
+saves it to `reviews/`. Strict mode's role lock does not run here, because Gemini CLI doesn't tell hooks which
 agent is running (see [17 §1](17_STRICT_MODE_AND_ADVANCED_CHECKS.md)).
 
 ## Cursor, GitHub Copilot, Windsurf and OpenCode

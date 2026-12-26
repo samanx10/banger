@@ -57,7 +57,7 @@ Banger works like a small team. You don't have to call them; the director does.
 | `qa-auditor` | Takes the official screenshots and checks that everything works |
 
 Claude Code, Codex and Gemini CLI run these as separate agents. In other tools, ask for a role by name, and run the
-critic in a fresh chat so it hasn't seen the builder's reasoning. The 10 skills behind the roles:
+critic in a fresh chat so it hasn't seen the builder's reasoning. The 17 skills behind the roles:
 [docs/04](docs/04_SKILLS_CHEAT_SHEET.md).
 
 ## While it works

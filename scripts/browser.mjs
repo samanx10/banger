@@ -184,6 +184,107 @@ try {
     await page.evaluate(() => navigator.clipboard.readText()),
     /--global/,
   );
+  await page.getByRole("link", { name: "Feedback", exact: true }).click();
+  await page.getByRole("heading", { name: "Send feedback" }).waitFor();
+  assert.equal(new URL(page.url()).hash, "#feedback");
+  const issue = page.getByRole("link", { name: /Share feedback/ });
+  assert.equal(
+    await issue.getAttribute("href"),
+    "https://github.com/samanx10/banger/issues/new?template=feedback.yml",
+  );
+  await check();
+
+  await page.getByRole("link", { name: "Library", exact: true }).click();
+  const saved = page.getByRole("button", { name: /^Saved/ });
+  await saved.click();
+  await page.getByRole("heading", { name: "No saved pages" }).waitFor();
+  await page.getByRole("button", { name: "Browse the library" }).click();
+  const resource = page.locator('a[href="/library/taste-engine/"]');
+  await resource.click();
+  const bookmark = page.getByRole("button", { name: /^(Save|Saved)$/ });
+  await bookmark.click();
+  await page
+    .getByRole("button", { name: /^(Save|Saved)$/, pressed: true })
+    .waitFor();
+  await check();
+
+  await page.locator('nav[aria-label="Breadcrumb"] a').first().click();
+  await page.getByRole("button", { name: "Saved (1)" }).click();
+  await page.getByRole("heading", { name: "Saved pages" }).waitFor();
+  await page.getByRole("searchbox").fill("zzz-no-saved-page");
+  await page.getByRole("button", { name: "show all saved pages" }).click();
+  await page.getByRole("heading", { name: "Saved pages" }).waitFor();
+  await page.getByRole("searchbox").fill("taste engine");
+  await resource.click();
+  await page.goBack();
+  await page
+    .getByRole("button", { name: "Saved (1)", pressed: true })
+    .waitFor();
+  await resource.click();
+  await page
+    .getByRole("button", { name: /^(Save|Saved)$/, pressed: true })
+    .waitFor();
+  await bookmark.click();
+  await page
+    .getByRole("button", { name: /^(Save|Saved)$/, pressed: false })
+    .waitFor();
+  await page.reload();
+  await page
+    .getByRole("button", { name: /^(Save|Saved)$/, pressed: false })
+    .waitFor();
+  await page.evaluate(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("Storage unavailable");
+    };
+  });
+  await bookmark.click();
+  await page
+    .getByRole("alert")
+    .filter({ hasText: /Could not save changes/ })
+    .waitFor();
+  assert.equal(await bookmark.getAttribute("aria-pressed"), "false");
+
+  const origin = new URL(page.url()).origin;
+  // Assistants are stubbed: the test must not send anything to them.
+  const opened = [];
+  await context.route(/^https:\/\/(claude\.ai|chatgpt\.com)\//, (route) => {
+    opened.push(route.request().url());
+    return route.fulfill({ body: "stub" });
+  });
+  await page.goto(origin + "/library/prompt-product-understanding/");
+  const idea = page.getByRole("textbox", { name: "Your idea" });
+  await idea.fill("A tide table & diary = 100% offline?");
+  await page.getByRole("button", { name: "Copy prompt" }).click();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  assert.ok(copied.includes("Turn A tide table & diary = 100% offline? into"));
+  assert.ok(!copied.includes("{{"));
+  assert.deepEqual(opened, []);
+  for (const [name, start] of [
+    ["Claude", "https://claude.ai/new?q="],
+    ["ChatGPT", "https://chatgpt.com/?q="],
+  ]) {
+    const popup = context.waitForEvent("page");
+    await page.getByRole("button", { name: "Open in " + name }).press("Enter");
+    await (await popup).close();
+    assert.ok(opened.at(-1).startsWith(start));
+    assert.equal(new URL(opened.at(-1)).searchParams.get("q"), copied);
+  }
+  await idea.fill("x".repeat(9000));
+  await page.getByRole("button", { name: "Open in Claude" }).click();
+  await page.getByRole("alert").filter({ hasText: "too long" }).waitFor();
+  assert.equal(opened.length, 2);
+  await idea.fill("");
+  await check();
+
+  await page.goto(origin + "/showcase/");
+  assert.equal(await page.locator("iframe").count(), 0);
+  const shots = page.locator("figure img");
+  assert.equal(await shots.count(), 24);
+  for (const shot of await shots.all()) {
+    await shot.scrollIntoViewIfNeeded();
+    await shot.evaluate((img) => img.decode());
+  }
+  await check();
   assert.deepEqual(errors, []);
   console.log("Browser checks passed");
 } finally {

@@ -1,4 +1,4 @@
-# 16 — Cross-Tool Compatibility (Claude Code · Codex · Gemini CLI · others)
+# 16 - Cross-Tool Compatibility (Claude Code · Codex · Gemini CLI · others)
 
 Banger is **model- and tool-neutral**. It runs in Claude Code, Codex and Gemini CLI with native roles and commands, and in any other agent that reads `AGENTS.md` or Agent Skills (`SKILL.md`). Setup steps per tool are in `03_TOOL_QUICKSTARTS.md`; this document explains how the pieces fit and how to use several models together.
 
@@ -9,7 +9,7 @@ Banger is **model- and tool-neutral**. It runs in Claude Code, Codex and Gemini 
 | Standard | What it carries | Read by |
 |---|---|---|
 | **AGENTS.md / CLAUDE.md / GEMINI.md** | A short Banger block that points the agent at the kit's `SKILL.md` | Codex and most other agents (`AGENTS.md`), Claude Code (`CLAUDE.md`), Gemini CLI (`GEMINI.md`) |
-| **Agent Skills** (`SKILL.md`, agentskills.io open standard) | The kit entry point, `banger-ui`, which routes to the 10 skills in `skills/<name>.md` | Codex and Gemini CLI discover `.agents/skills/`; other tools follow the pointer |
+| **Agent Skills** (`SKILL.md`, agentskills.io open standard) | The kit entry point, `banger-ui`, which routes to the 17 skills in `skills/<name>.md` | Codex and Gemini CLI discover `.agents/skills/`; other tools follow the pointer |
 | **Plain files** | Templates, taste library, learnings, design docs, evidence and reviews | Every tool |
 
 MCP servers (browser, docs, components) are optional extras. Banger works without any.
@@ -83,10 +83,10 @@ Don't assume one model is "the designer". Log which model played which role in `
 
 Rules followed by this kit (and to follow when editing it):
 1. **Lean, specific instructions.** OpenAI's 2026 guidance for its newest model warns that piled-up instructions bloat context and can make agents stop early; the same holds for every frontier model. Budgets: AGENTS.md ≤ ~120 lines, each skill ≤ ~150 lines.
-2. **No vendor-specific tool names inside skills** — say "use the browser tool (playwright-cli)" rather than a vendor's internal tool name. Tool-specific details live only in the adapter files (`.claude/agents`, `.gemini/agents`, `.codex/agents`) and in `03_TOOL_QUICKSTARTS.md`.
-3. **Skill descriptions carry trigger words** — every tool decides whether to load a skill from its name + description.
-4. **Explicit definition of done** — prevents both early stopping and endless loops on any model.
-5. **Files over memory** — never rely on a tool's private memory for project state.
+2. **No vendor-specific tool names inside skills**: say "use the browser tool (playwright-cli)" rather than a vendor's internal tool name. Tool-specific details live only in the adapter files (`.claude/agents`, `.gemini/agents`, `.codex/agents`) and in `03_TOOL_QUICKSTARTS.md`.
+3. **Skill descriptions carry trigger words**: every tool decides whether to load a skill from its name + description.
+4. **Explicit definition of done**: prevents both early stopping and endless loops on any model.
+5. **Files over memory**: never rely on a tool's private memory for project state.
 
 ---
 
@@ -95,7 +95,7 @@ Rules followed by this kit (and to follow when editing it):
 | Missing capability | Fallback |
 |---|---|
 | No subagents | Play roles in sequence; run critic and QA in a **fresh session** or a different tool |
-| Can't enforce read-only | Instruction-level restriction + check `git diff` after critic rounds (should be empty outside `reviews/`); in Claude Code, strict mode's role lock also enforces it (see `17` §1) |
+| Can't enforce read-only | Instruction-level restriction + check `git diff` after critic rounds (should be empty outside `reviews/`); in Claude Code and Codex, strict mode's role lock also enforces it (see `17` §1) |
 | No MCP for a server | Use the CLI equivalent (playwright-cli, `gh`, `npx impeccable`) via shell |
 | Skill not auto-loaded | Say "Use Banger to …", or point to the entry: "Read .agents/skills/banger-ui/SKILL.md and follow it" |
 | Instructions not loaded | Check the Banger block in `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` (`doctor` reports it); or start the prompt with "Read .agents/skills/banger-ui/SKILL.md first" |

@@ -1,7 +1,7 @@
 ---
 id: ref-XXXX       # ref-NNNN for cards you add; kit seed cards use seed-NNN
 title:
-source:            # product — screen (captured YYYY-MM-DD) | Refero id | internal project
+source:            # product - screen (captured YYYY-MM-DD) | Refero id | internal project
 url:
 primary:           # one category from TAXONOMY.md
 tags: []
@@ -12,7 +12,7 @@ captures: []       # paths in captures/
 
 ## What it is
 
-## Why it works (principles)  — at least 3, concrete
+## Why it works (principles)  - at least 3, concrete
 1.
 2.
 3.

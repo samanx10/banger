@@ -1,4 +1,4 @@
-# 17 — Strict Mode and Advanced Checks
+# 17 - Strict Mode and Advanced Checks
 
 The checks that make Banger harder to fool: optional quality hooks (strict mode), blind cross-model critique, mystery-user tests, the owner taste interview, UX writing, the dark-pattern guard, portable tokens, system evals and the post-launch loop. Everything except §1 works on every install. §1 applies only if you installed with `--strict`.
 
@@ -23,9 +23,9 @@ Codex and Gemini CLI. The kit's `.ui-hooks/README.md` is the full reference.
 | Check | When it runs | What it does |
 |---|---|---|
 | **Gate: no evidence, no done** | When the agent tries to finish (Claude Code and Codex `Stop`, Gemini CLI `AfterAgent`) | In Verified mode, Standard and Full tasks need a passing review. In Lean mode, the gate records an unverified exit. |
-| **Pre: role lock and change log** | Before each file write, edit or shell command | Records which UI files the agent touched. In Claude Code it also keeps `design-critic` writing only under `reviews/` and `qa-auditor` only under `evidence/`, `tests/`, `e2e/` and `reviews/`, including writes through shell commands. |
+| **Pre: role lock and change log** | Before each file write, edit or shell command | Records which UI files the agent touched. In Claude Code and Codex it also keeps `design-critic` writing only under `reviews/` and `qa-auditor` only under `evidence/`, `tests/`, `e2e/` and `reviews/`, including writes through shell commands. |
 | **Lint: slop tripwire** | After each file edit | Flags placeholder text, `TODO`, `href="#"`, empty handlers, emoji used as icons, raw colours outside token files, off-scale sizes and filler words, only in the lines that edit added. |
-| **Session marker** | Session start | Records when the session began. It does not preload project learnings into context. |
+| **Session marker** | Session start | Records when the session began. It does not preload project learnings into context. Also tells you when a newer Banger is out, checking npm in the background at most once a day (`BANGER_NO_UPDATE_CHECK=1` turns it off). |
 
 **Modes.** On the first UI task in a session, the agent asks whether you want Lean or Verified mode. It records the answer in `design/BANGER_MODE`. A Lean choice from an earlier session does not bypass Verified review. Lean skips browser and screenshot checks, and the gate writes `LEAN exit` to `design/gate-log.md` with a clear unverified note. A Verified choice follows the review gate below.
 
@@ -41,12 +41,12 @@ that exist, including at least one screenshot newer than the last UI edit. Every
 `axe*.json` file must have no serious or critical violations. A typed score with no evidence does not pass. Full also
 needs `reviews/usability-round-N.md` with `blockers: 0`.
 
-**Who wrote the report (Claude Code only).** Claude Code tells hooks which agent made each change, so there the gate
-rejects a critic report last written by anyone but the `design-critic` agent (the main session, `ui-builder`, a shell
-redirect). That's why the Claude critic writes `reviews/critic-round-N.md` itself. Codex and Gemini CLI don't say which
-agent is running: there the critic returns its text, the director saves it, and the report plus real evidence is
-what's checked. The role lock above is Claude-only for the same reason; in Codex and Gemini the role's instructions and
-tool list keep the critic read-only.
+**Who wrote the report.** When a tool tells hooks which agent made a change, the gate rejects a critic report that a
+different named agent last wrote. Claude Code names every subagent and marks the main session, so there the report must
+come from `design-critic` (not the main session, `ui-builder` or a shell redirect), and the Claude critic writes
+`reviews/critic-round-N.md` itself. Codex names subagents but not the main session, and its critic returns its text for
+the director to save, so the gate checks the report and its evidence, not its author. Gemini CLI names no agent: the
+role lock above does not run there, and the critic stays read-only because its tool list has no write or shell tools.
 
 **Stopping without a pass.** The gate sends the agent back at most twice for the same UI change, and never when the
 tool says it is already continuing because of a stop hook, so it can't loop. If it lets the agent stop unverified, it
@@ -59,7 +59,7 @@ UI edit. An empty file doesn't count. Each escalation is shown to you and logged
 | Tool | What to do after `--strict` |
 |---|---|
 | Claude Code | Nothing. Hooks load from `.claude/settings.json`. Type `/hooks` to see them. |
-| Gemini CLI | Nothing on recent versions. Hooks load from `.gemini/settings.json`. Check with `/hooks panel`. |
+| Gemini CLI | Trust the folder when asked; Gemini CLI disables project hooks, skills and roles in an untrusted one. Check with `/hooks panel`. |
 | Codex | Run `/hooks` once, review the project hooks and trust them. Codex skips untrusted or changed project hooks, so trust them again after an update. |
 
 The commands work in sh, PowerShell and cmd, so Windows needs no Git Bash. A global install (`--global --strict`)
@@ -81,7 +81,7 @@ different tool (§2).
 
 ## 2. Blind, cross-model critique
 
-**Evidence:** LLM judges show **self-preference bias** — rating their own outputs higher — and some also favour their **model family**. Research also finds judges are biased by answer *position* when comparing options, and that **structured, multi-dimensional rubrics reduce self-preference** substantially (our 15-category rubric is exactly that).
+**Evidence:** LLM judges show **self-preference bias** (rating their own outputs higher) and some also favour their **model family**. Research also finds judges are biased by answer *position* when comparing options, and that **structured, multi-dimensional rubrics reduce self-preference** substantially (our 15-category rubric is exactly that).
 
 **What the critic does:**
 - **Cross-family by default** (already in AGENTS.md): critic from a different vendor than the builder.
@@ -93,14 +93,14 @@ different tool (§2).
 
 ## 3. Mystery-user tests (synthetic usability testing)
 
-The critic judges **looks**, QA judges **whether it works**. Nobody yet checks **whether a newcomer can figure it out**. A new `usability-test` skill sends a fresh agent — with **no access to the code or design docs**, only a persona and a task — through the live app in a real browser, thinking aloud.
+The critic judges **looks**, QA judges **whether it works**. Nobody yet checks **whether a newcomer can figure it out**. A new `usability-test` skill sends a fresh agent (with **no access to the code or design docs**, only a persona and a task) through the live app in a real browser, thinking aloud.
 
 - 3 personas from the brief (e.g. first-time user, rushed expert, low-confidence mobile user with large text).
 - Top 3 tasks each. Measured: success/fail, steps taken vs. ideal path, wrong turns, hesitations ("I'm not sure what 'Reconcile' means"), time proxy (number of actions).
 - Output: `reviews/usability-round-N.md` with a **friction list** ranked by severity, fed to the builder alongside the critic's top 5.
 - **Required on the Full track**, optional on Standard, skipped on Quick. Runs once the build works, usually from round 2.
 
-AI personas are **not real users** — they catch obvious confusion cheaply; the post-launch loop (§9) catches the rest.
+AI personas are **not real users**: they catch obvious confusion cheaply; the post-launch loop (§9) catches the rest.
 
 ---
 
@@ -109,7 +109,7 @@ AI personas are **not real users** — they catch obvious confusion cheaply; the
 This optional interview takes about ten minutes. Run it only when requested. Without a profile, the agent uses the product brief and project conventions.
 - **10 A/B picks** from the taste library ("Which feels more like something you'd trust with your money?"). Each pair is chosen to isolate one dimension: density, colour energy, type personality, corner roundness, motion amount, photo vs. illustration, dark vs. light, playful vs. serious, minimal vs. rich, editorial vs. tool.
 - **5 quick questions** in plain English ("Name 3 apps you enjoy using. What do you like about them?", "What would make you feel a product is cheap?").
-- Output: `design-intel/owner-taste.md` — a **soft input** for creative direction. The brief and users still win over your personal taste when they conflict (you may not be the target user), and the director must say so in the direction doc.
+- Output: `design-intel/owner-taste.md`, a **soft input** for creative direction. The brief and users still win over your personal taste when they conflict (you may not be the target user), and the director must say so in the direction doc.
 - You can request a new interview if your preferences change.
 
 ---
@@ -120,7 +120,7 @@ Content quality is 5 points of the rubric and the most common "AI tell" after vi
 
 ---
 
-## 6. Dark-pattern guard — hard fail H12
+## 6. Dark-pattern guard - hard fail H12
 
 Deceptive design is a legal risk, not just bad taste. India's Central Consumer Protection Authority issued **Guidelines for Prevention and Regulation of Dark Patterns, 2023**, listing **13 specified dark patterns** (e.g. false urgency, basket sneaking, drip pricing, disguised advertisement), and the EU and others regulate similar practices. Any of the following fails the round:
 
@@ -132,7 +132,7 @@ Plus: cookie banners without equal-prominence reject, pre-ticked consent boxes, 
 
 ## 7. Portable design tokens (DTCG 2025.10)
 
-The Design Tokens Community Group published its **first stable specification (2025.10)** in October 2025 — a shared JSON format so tokens move between design tools and code (with theming support via a resolver module). The design-system builder writes `design/tokens.json` in DTCG format **alongside** `tokens.css`. Benefits: tokens can be imported into Figma/Tokens Studio, transformed for iOS/Android later, and validated by tools — your design system stops being locked inside one codebase.
+The Design Tokens Community Group published its **first stable specification (2025.10)** in October 2025: a shared JSON format so tokens move between design tools and code (with theming support via a resolver module). The design-system builder writes `design/tokens.json` in DTCG format **alongside** `tokens.css`. Benefits: tokens can be imported into Figma/Tokens Studio, transformed for iOS/Android later, and validated by tools, so your design system stops being locked inside one codebase.
 
 ---
 
@@ -158,7 +158,7 @@ AI critics and mystery users are proxies. After launch, real behaviour is the tr
 | Item | Why | Ring |
 |---|---|---|
 | **WebMCP (`navigator.modelContext`)** | Lets a site expose structured "tools" (search, book, submit) to AI agents instead of agents guessing from pixels. Chrome dev trial behind a flag; origin trial announced for Chrome 149; Google said Gemini in Chrome will support it. W3C Community Group draft, not a standard. | **Trial** for products where AI agents acting for users matters (booking, e-commerce, support). Feature-detect; zero cost when absent. Added to `15` as optional "AI-agent readiness". |
-| **emil-design-eng skill** (Emil Kowalski's design-engineering philosophy: animation decisions, invisible details) | Focused craft knowledge for the motion & interaction pass | **Trial** — load only during the motion pass to avoid overlapping Impeccable |
+| **emil-design-eng skill** (Emil Kowalski's design-engineering philosophy: animation decisions, invisible details) | Focused craft knowledge for the motion & interaction pass | **Trial**: load only during the motion pass to avoid overlapping Impeccable |
 | **"Invisible Details of Interaction Design"** (Rauno Freiberg essay) | Best short read on why interactions feel right; added to taste library as a craft reference | Adopt (reference) |
 
 ---

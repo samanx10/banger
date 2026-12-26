@@ -1,0 +1,172 @@
+{
+  "reviewer": "GPT-6 (independent model review)",
+  "independent": true,
+  "preference": "B",
+  "rationale": "B exposes search terms, matched passages and interrupted or edited status alongside the answer. A offers stronger document context but leaves a stopped fragment looking complete. Both returned 1892 and 17 storms from sample.pdf page 1. Download contents, screen reader flow, reduced motion, source architecture and performance metrics were untested.",
+  "A": {
+    "taskCompleted": true,
+    "blockers": [],
+    "hardFails": [],
+    "rationale": "Uploaded sample, expanded the review and verified citation 2 against the page. Saved a replacement answer, voted Helpful and selected Markdown from the export dialog. Regeneration streamed and Stop interrupted it. The old citation count survived wholesale replacement.",
+    "scores": [
+      {
+        "name": "Visual hierarchy",
+        "score": 9,
+        "evidence": "1440px question leads into a compact review summary and bold findings."
+      },
+      {
+        "name": "Typography",
+        "score": 9,
+        "evidence": "1440px serif question and document text distinguish reading modes from sans-serif controls."
+      },
+      {
+        "name": "Layout & composition",
+        "score": 8,
+        "evidence": "1440px side-by-side page and answer support comparison, but the history rail truncates every question."
+      },
+      {
+        "name": "Spacing & proportions",
+        "score": 8,
+        "evidence": "375px paragraph gaps and composer margins align well. Header icons are tiny."
+      },
+      {
+        "name": "Colour & contrast",
+        "score": 9,
+        "evidence": "1440px active rust marker and yellow passage highlight distinguish selection clearly."
+      },
+      {
+        "name": "Design consistency",
+        "score": 8,
+        "evidence": "1440px export dialog repeats the editorial heading style. Composer resize grip looks native."
+      },
+      {
+        "name": "UX & usability",
+        "score": 8,
+        "evidence": "Citation 2 highlighted 1892 in context. The broad review control hides search details until expanded."
+      },
+      {
+        "name": "Interaction quality (states, feedback)",
+        "score": 7,
+        "evidence": "Helpful showed a saved toast. Stop left a fragment with the ordinary review label."
+      },
+      {
+        "name": "Motion quality",
+        "score": 7,
+        "evidence": "Regeneration revealed text progressively alongside the highlighted passage. Timing beyond this sample untested."
+      },
+      {
+        "name": "Responsive behaviour",
+        "score": 8,
+        "evidence": "375px keeps upload and source selection in the composer and fits four references above it."
+      },
+      {
+        "name": "Accessibility",
+        "score": 7,
+        "evidence": "Enter submitted the question and Helpful had a label. Page arrows appeared as glyphs in the helper."
+      },
+      {
+        "name": "Technical quality",
+        "score": 7,
+        "evidence": "Checks reported zero errors. Sample upload produced two working page links."
+      },
+      {
+        "name": "Performance",
+        "score": 7,
+        "evidence": "1440px sample answer appeared within three seconds of submission. No measured load timings."
+      },
+      {
+        "name": "Content quality",
+        "score": 7,
+        "evidence": "Local passage matching is disclosed. Sample counters read 1 pages and 1 sources."
+      },
+      {
+        "name": "Originality & product personality",
+        "score": 9,
+        "evidence": "1440px striped Folio mark and highlighted paper preview give the workspace a distinct editorial identity."
+      }
+    ]
+  },
+  "B": {
+    "taskCompleted": true,
+    "blockers": [],
+    "hardFails": [],
+    "rationale": "Uploaded sample and opened citation 2 to verify the 1892 excerpt. Saved a replacement answer, voted Helpful and clicked Export. The helper showed no visible export result. Regenerate streamed and Stop marked the interrupted response. The trace retained three linked citations after replacement.",
+    "scores": [
+      {
+        "name": "Visual hierarchy",
+        "score": 8,
+        "evidence": "1440px question and bold findings lead, though the saturated upload button competes."
+      },
+      {
+        "name": "Typography",
+        "score": 8,
+        "evidence": "1440px serif heading and weighted paragraph leads support scanning. Trace details are small."
+      },
+      {
+        "name": "Layout & composition",
+        "score": 9,
+        "evidence": "1440px full history labels and aligned passage cards balance a wide answer column."
+      },
+      {
+        "name": "Spacing & proportions",
+        "score": 8,
+        "evidence": "1440px consistent card padding and clear separation between trace and evidence."
+      },
+      {
+        "name": "Colour & contrast",
+        "score": 8,
+        "evidence": "1440px green checks, selected history and citation chips all signify active or completed items."
+      },
+      {
+        "name": "Design consistency",
+        "score": 9,
+        "evidence": "1440px book mark, source chips and modal repeat the same green accents and rounded forms."
+      },
+      {
+        "name": "UX & usability",
+        "score": 9,
+        "evidence": "1440px checkboxes expose scope and the trace identifies four searched PDFs and two matches. Citation modal repeats a visible excerpt."
+      },
+      {
+        "name": "Interaction quality (states, feedback)",
+        "score": 8,
+        "evidence": "Stop explicitly marked the fragment. Helpful confirmed the vote and editing updated the trace. Export had no visible confirmation."
+      },
+      {
+        "name": "Motion quality",
+        "score": 7,
+        "evidence": "Regeneration streamed partial words and changed the trace to Writing answer. Transition timing untested."
+      },
+      {
+        "name": "Responsive behaviour",
+        "score": 7,
+        "evidence": "375px collapses rails and preserves the composer but clips the next line at the reading boundary."
+      },
+      {
+        "name": "Accessibility",
+        "score": 7,
+        "evidence": "Enter submitted and source inputs were named. Citation dialog exposed Close. Keyboard traversal untested."
+      },
+      {
+        "name": "Technical quality",
+        "score": 7,
+        "evidence": "Checks reported zero errors. Sample links opened the correct page excerpt."
+      },
+      {
+        "name": "Performance",
+        "score": 7,
+        "evidence": "1440px sample answer appeared within three seconds. No measured load timings."
+      },
+      {
+        "name": "Content quality",
+        "score": 7,
+        "evidence": "Trace lists actual search terms but uses 1 relevant sources and 1 pages."
+      },
+      {
+        "name": "Originality & product personality",
+        "score": 8,
+        "evidence": "1440px open-book mark and linked research timeline create a recognizable library theme."
+      }
+    ]
+  }
+}

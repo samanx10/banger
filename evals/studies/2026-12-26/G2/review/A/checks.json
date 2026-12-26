@@ -1,0 +1,16 @@
+{
+  "overflowWidths": [],
+  "browserErrors": 0,
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "affectedNodes": 1
+    },
+    {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "affectedNodes": 1
+    }
+  ]
+}

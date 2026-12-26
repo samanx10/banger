@@ -5,7 +5,7 @@ const guides: Record<number, string> = {
   1: "Your first Banger project: how it works, what to ask your coding agent and what you get back.",
   2: "Install, update, remove and check Banger with one command, and see what a good install looks like.",
   3: "What Claude Code, Codex, Gemini CLI and other tools get from Banger, how to start and which extras to add.",
-  4: "A cheat sheet of Banger’s 10 skills, 5 roles and 4 slash commands, and when to ask for each one.",
+  4: "A cheat sheet of Banger’s 17 skills, 5 roles and 4 slash commands, and when to ask for each one.",
   5: "The repeatable UI workflow behind Banger: three tracks, from a quick fix to a full product, and every stage.",
   6: "Review layouts, typography, interaction states and content for common problems in generated interfaces.",
   7: "Test an interface across screen sizes and score screenshots, accessibility and interactions.",
@@ -23,6 +23,12 @@ const guides: Record<number, string> = {
   19: "Prompts for reviewing and releasing UI: critique, QA, usability and launch checks (P14–P20).",
   20: "Trust surfaces every product needs: legal pages, privacy, security, accessibility and support.",
   21: "Growth, delight and inclusion: the small touches that make products stand out and work for everyone.",
+  23: "Implement transitions and gestures with CSS, AffectUI, Motion, Anime.js and TweenJS.",
+  24: "Play a Lottie asset, animate a Two.js drawing, edit a Konva canvas or build a LUME scene.",
+  25: "Render walkthroughs, diagrams and GIFs with Remotion, Motion Canvas, Manim and gifenc.",
+  26: "Connect AffectUI feedback to real chat and agent states in React.",
+  27: "Choose a Two.js renderer, animate the scene graph and release drawing resources.",
+  28: "Time Remotion animations in frames using interpolation, springs and keyframes.",
   22: "Extra surfaces for each kind of app, from e-commerce to SaaS, plus supporting tool picks.",
 };
 export type Entry = {
@@ -54,7 +60,16 @@ export const entries: Entry[] = data.map((entry) => {
         : group === "Docs"
           ? "guide"
           : "skill";
-  const title = kind === "template" ? name + " template" : entry.title;
+  // Asides such as "(builder self-check)" are prompt notes, not part of the name,
+  // and reference titles use a hyphen where the source had a dash.
+  const title =
+    kind === "template"
+      ? name + " template"
+      : kind === "prompt"
+        ? name
+        : kind === "reference"
+          ? entry.title.replace(" - ", ": ")
+          : entry.title;
   const slug =
     kind === "skill"
       ? id
@@ -79,3 +94,38 @@ export const entries: Entry[] = data.map((entry) => {
             .replace("{{idea}}", "your idea");
   return { ...entry, title, slug, description };
 });
+
+// Words from the title and description, plus the tags on reference cards.
+function words({ id, title, description }: Entry) {
+  const tags = readFileSync("public/content/" + id + ".md", "utf8").match(
+    /^tags: \[(.*)\]$/m,
+  )?.[1];
+  return new Set([
+    ...((title + " " + description).toLowerCase().match(/[a-z]{4,}/g) ?? []),
+    ...(tags?.match(/[\w-]+:[\w-]+/g) ?? []),
+  ]);
+}
+const terms = new Map(entries.map((entry) => [entry, words(entry)]));
+const uses = new Map<string, number>();
+for (const set of terms.values())
+  for (const word of set) uses.set(word, (uses.get(word) ?? 0) + 1);
+
+// Shared words and tags, rare ones counting for more, same section first.
+export function related(entry: Entry, exclude: Entry[] = [], limit = 3) {
+  const own = terms.get(entry)!;
+  return entries
+    .filter((other) => other !== entry && !exclude.includes(other))
+    .map((other) => ({
+      other,
+      score:
+        (other.group === entry.group ? 2 : 1) *
+        [...terms.get(other)!].reduce(
+          (sum, word) => sum + (own.has(word) ? 1 / uses.get(word)! ** 2 : 0),
+          0,
+        ),
+    }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map(({ other }) => other);
+}

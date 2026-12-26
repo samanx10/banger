@@ -18,7 +18,7 @@ Ramps: neutral (tinted toward …) · accent · success · warning · danger · 
 |---|---|---|---|---|
 
 ## 3. Spacing
-Scale (4px base): 0 · 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64 · 80 · 96 · 128 — usage rules:
+Scale (4px base): 0 · 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 64 · 80 · 96 · 128; usage rules:
 
 ## 4. Layout
 Breakpoints · columns · gutters · max widths · container-query components

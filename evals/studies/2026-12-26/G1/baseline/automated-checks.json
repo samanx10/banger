@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "browser": "159.0.8154.6",
+  "url": "http://127.0.0.1:64200/",
+  "capturedAt": "2026-12-26T17:44:34.882Z",
+  "briefId": "G1",
+  "viewportChecks": [
+    {
+      "width": 320,
+      "horizontalOverflow": true,
+      "pageWidth": 980
+    },
+    {
+      "width": 375,
+      "horizontalOverflow": true,
+      "pageWidth": 980
+    },
+    {
+      "width": 768,
+      "horizontalOverflow": true,
+      "pageWidth": 980
+    },
+    {
+      "width": 1280,
+      "horizontalOverflow": false,
+      "pageWidth": 1280
+    },
+    {
+      "width": 1440,
+      "horizontalOverflow": false,
+      "pageWidth": 1440
+    },
+    {
+      "width": 1920,
+      "horizontalOverflow": false,
+      "pageWidth": 1920
+    }
+  ],
+  "browserErrors": [],
+  "accessibility": {
+    "viewport": 375,
+    "violationCount": 3,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "affectedNodes": 829
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "affectedNodes": 2
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "affectedNodes": 1
+      }
+    ]
+  },
+  "note": "Automated evidence only. Visual quality, flows, and task completion require manual review."
+}

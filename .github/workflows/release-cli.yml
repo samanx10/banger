@@ -44,3 +44,6 @@ jobs:
           if-no-files-found: error
       - name: Publish npm package
         run: npm publish ./dist/banger-ui-*.tgz --access public
+      # The website is deployed separately; run the script without flags after that.
+      - name: Verify the published package
+        run: node scripts/verify-release.mjs --package-only --retries 10

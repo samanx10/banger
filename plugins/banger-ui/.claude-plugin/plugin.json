@@ -4,5 +4,9 @@
   "description": "Design, build, review, and verify user interfaces with Banger.",
   "author": {
     "name": "Banger"
-  }
+  },
+  "homepage": "https://lab.samanp.xyz/",
+  "repository": "https://github.com/samanx10/banger",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png"
 }

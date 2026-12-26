@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay | Support inbox</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#202926;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--line:#e4e7e3;--muted:#69736f;--green:#12644e;--mint:#e2f1ea}
+body,aside,section,main{display:flex;height:100dvh;min-width:0}
+aside,section,main{flex-direction:column}
+aside{background:#f6f7f4;width:224px;padding:0 14px;border-right:1px solid var(--line);overflow:auto}
+section{width:clamp(320px,28vw,410px);border-right:1px solid var(--line)}
+main{flex:1}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:white;border:1px solid #dce0dc;border-radius:8px;padding:8px 12px;font-weight:550}
+button:hover{background:#f0f3f0}
+button:disabled{opacity:.5;cursor:default}
+svg{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.brand,header,.row,.tools,.tags,.profile{display:flex;align-items:center;gap:10px}
+.brand,header{min-height:72px}
+.brand{padding:0 10px;font-size:23px;font-weight:750;letter-spacing:-1px}
+.brand svg{background:var(--green);color:white;width:32px;height:32px;padding:5px;border-radius:10px}
+nav button{width:100%;justify-content:flex-start;background:none;border:none;height:39px;padding:0 11px;margin-bottom:3px}
+nav button.active{background:var(--mint);color:var(--green)}
+nav small,.end{margin-left:auto}
+small,time,.muted{color:var(--muted);font-size:12px;font-weight:400}
+h3{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin:26px 11px 10px}
+.avatar{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;font-size:12px;font-weight:650;background:#ecefe9}
+nav .avatar,.owner .avatar{width:23px;height:23px;font-size:10px}
+.profile{margin-top:auto;padding:18px 9px;border-top:1px solid var(--line)}
+.profile small{display:block}
+header{padding:0 20px}
+h1,h2{margin:0;font-size:21px;letter-spacing:-.6px;line-height:1.3}
+header small{background:#f1f3f0;border-radius:6px;padding:2px 7px}
+.search,.filters{margin:0 18px 14px;display:flex;align-items:center;gap:8px}
+.search{border:1px solid #dce1dc;padding:9px 11px;border-radius:8px;color:var(--muted)}
+input,textarea,select{border:0;background:none;min-width:0;outline:none}
+input,textarea{width:100%}
+.search:focus-within,.composer:focus-within{border-color:var(--green)}
+.filters{justify-content:space-between}
+.filters select{font-size:13px;font-weight:550}
+.scroll{overflow:auto;flex:1;min-height:0;border-top:1px solid var(--line)}
+.card{display:block;text-align:left;width:100%;padding:17px 19px;border:0;border-bottom:1px solid var(--line);border-radius:0;font-weight:400}
+.card.selected{background:#edf7f1;box-shadow:inset 3px 0 var(--green)}
+.card .row{gap:8px}
+.card b{font-size:14px}
+.card time{margin-left:auto;white-space:nowrap}
+.cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subject{margin:5px 0 2px;font-weight:550}
+.preview{color:var(--muted);font-size:13px}
+.dot{background:#139669;width:7px;height:7px;border-radius:50%;flex:none}
+.tags{gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{padding:2px 8px;border-radius:5px;font-size:11px;font-weight:550}
+.owner{margin-left:auto;font-size:12px;display:flex;align-items:center;gap:6px;color:var(--muted)}
+main header{border-bottom:1px solid var(--line);padding:0 28px}
+main header .row{margin-left:auto}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{background:#0e503f}
+.content{padding:26px 32px}
+h2{font-size:24px}
+.icon{padding:7px;border:0;color:var(--muted)}
+.message{display:flex;gap:13px;padding:25px 0;border-top:1px solid var(--line)}
+.message:first-child{margin-top:26px}
+.message .avatar{width:36px;height:36px}
+.message div{min-width:0;flex:1}
+.message p{font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0}
+.composer{margin:12px 30px 24px;border:1px solid #cfd8d2;border-radius:12px;padding:14px 16px;box-shadow:0 3px 12px #17322808}
+textarea{resize:vertical;min-height:65px;max-height:28vh;padding:10px 0;display:block}
+.tools{justify-content:space-between}
+.empty{margin:auto;text-align:center;color:var(--muted);padding:40px}
+dialog{border:1px solid var(--line);box-shadow:0 12px 48px #18272130;border-radius:14px;width:330px;padding:22px;color:inherit}
+dialog::backdrop{background:#14262130}
+dialog label{display:flex;align-items:center;gap:12px;padding:9px 0;cursor:pointer}
+dialog input{width:auto;accent-color:var(--green)}
+dialog h2{font-size:19px;margin-bottom:14px}
+#back,#menu{display:none}
+@media(max-width:1100px){aside{width:184px;padding:0 8px}main header,.content{padding-left:18px;padding-right:18px}.composer{margin:12px 18px}main header small{display:none}}
+@media(max-width:940px){aside{display:none;position:fixed;z-index:1;width:220px;box-shadow:0 0 0 100vw #12252155}aside.show{display:flex}#menu{display:flex}}
+@media(max-width:750px){section{width:100%}main,body.read section{display:none}body.read main,#back{display:flex}main header{padding:0 10px;gap:4px}main header button{padding:7px;font-size:12px}.composer{margin:8px 12px}.content{padding:18px}}
+</style>
+<aside><div class="brand"><svg viewBox="0 0 24 24"><path d="m3 7 9 5 9-5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>Relay</div><nav></nav><div class="profile"></div></aside>
+<section>
+<header><button id="menu" aria-label="Show folders">☰</button><h1></h1><small id="count"></small></header>
+<label class="search"><span id="glass"></span><input id="query" type="search" placeholder="Search conversations" aria-label="Search conversations"></label>
+<div class="filters"><select id="status" aria-label="Filter by status"><option>Open</option><option>Unread</option><option>Resolved</option><option>All statuses</option></select><select id="sort" aria-label="Sort conversations"><option>Newest first</option><option>Oldest first</option></select></div>
+<div class="scroll" id="list"></div>
+</section>
+<main></main>
+<dialog></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const paths={
+ inbox:'M3 13h5l2 3h4l2-3h5M3 13l3-9h12l3 9v7H3z',
+ user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',
+ team:'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21a8 7 0 0 1 16 0M17 5q7 3 0 7m2 3q3 2 3 6',
+ check:'M4 12l5 5L20 6',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+ tag:'M3 3h9l10 10-9 9L3 12zM8 8h.1',down:'M6 9l6 6 6-6',send:'M3 3l19 9-19 9 3-9zM6 12h16',
+ back:'M20 12H4m7-7-7 7 7 7',mail:'M3 5h18v14H3zM3 6l9 7 9-7'
+}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const team=['Maya Chen','Leo Martin','Priya Shah','Sam Rivera','Nina Park']
+const colors=['#cce7dc','#d8e2fb','#f6dcca','#eadbf7','#f9e8ad']
+const labels={Billing:['#fff0d6','#90560d'],Technical:['#e5edff','#355da5'],Shipping:['#e5f3e9','#29673c'],Feedback:['#f0e6fb','#8143a7'],Urgent:['#fce4de','#a53c2a'],Account:['#e7ecee','#4b616e']}
+const avatar=(name,n)=>'<span class="avatar" style="background:'+colors[n%5]+'">'+name.split(' ').map(x=>x[0]).join('')+'</span>'
+const tag=t=>'<span class="tag" style="background:'+labels[t][0]+';color:'+labels[t][1]+'">'+t+'</span>'
+const cases=[
+ ['Refund for duplicate charge','Billing','I noticed two charges on my card for the same order. Could you check this for me?'],
+ ['Unable to log in','Technical','The reset link takes me back to the login screen. Can you help?'],
+ ['Order still in transit','Shipping','My package was due on Monday and tracking hasn’t updated.'],
+ ['Dark mode for the dashboard','Feedback','Could you add a dark mode for late night shifts?'],
+ ['Change account email','Account','I’m moving to a new company and need to update my email.'],
+ ['Invoice for last month','Billing','Can you send me a copy of my March invoice?'],
+ ['Export keeps failing','Technical','The CSV export stops halfway through.']
+]
+const first=['Olivia','James','Sofia','Ethan','Amelia','Lucas','Avery','Priya','Noah','Elena','Sam']
+const last=['Bennett','Wilson','Garcia','Brooks','Patel','Reed','Kim','Singh','Parker','Ross','Davis','Morgan','Tran']
+const now=Date.now()
+function seed(){
+ return Array.from({length:624},(_,i)=>{
+ const [subject,t,body]=cases[i%7]
+ const name=first[i%11]+' '+last[i%13]
+ const at=now-(i*17+4)*60000
+ const id=4821-i
+ const messages=[{name,at,text:body+(i?' Reference #'+id+'.':'')}]
+ if(!i)messages.push({name:team[0],at:at+60000,text:'Hi Olivia,\n\nI’m happy to look into this. Could you share your order number and the dates of the two charges?'},{name,at:at+120000,text:'Thanks, Maya. The order number is #10482. Both charges were made yesterday for $89 each.\n\nCould you refund the second charge to my original payment method?'})
+ return {id,name,subject,tags:i%11===0?[t,'Urgent']:[t],owner:i%6===1?-1:i%5,closed:i>6&&i%4===0,unread:i%3===1,at:messages.at(-1).at,messages,draft:''}
+ })
+}
+let data
+try{data=JSON.parse(localStorage.relayInbox)||seed()}catch{data=seed()}
+function save(){try{localStorage.relayInbox=JSON.stringify(data)}catch{$('.profile small').textContent='Session only'}}
+let folder='Inbox',current=data[0],results=[]
+const date=at=>new Date(at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})
+function stamp(at){
+ const mins=Math.floor((Date.now()-at)/60000)
+ return mins<60?Math.max(0,mins)+'m':mins<1440?Math.floor(mins/60)+'h':new Date(at).toLocaleDateString([], {month:'short',day:'numeric'})
+}
+$('#glass').innerHTML=icon('search')
+$('.profile').innerHTML=avatar(team[0],0)+'<div><b>Maya Chen</b><small>Support team</small></div>'
+function renderList(){
+ const status=$('#status').value
+ const q=$('#query').value.trim().toLowerCase()
+ const matches=(c,f)=>f==='Inbox'||f==='Unassigned'&&c.owner<0||f==='Resolved'&&c.closed||f==='Mine'&&c.owner===0||team[c.owner]===f||c.tags.includes(f)
+ const open=data.filter(c=>!c.closed)
+ const nav=(f,label,mark)=>'<button class="'+(folder===f?'active':'')+'" data-folder="'+f+'">'+mark+label+'<small>'+(f==='Resolved'?data.length-open.length:open.filter(c=>matches(c,f)).length)+'</small></button>'
+ $('nav').innerHTML=nav('Inbox','Inbox',icon('inbox'))+nav('Mine','Assigned to me',icon('user'))+nav('Unassigned','Unassigned',icon('team'))+nav('Resolved','Resolved',icon('check'))+'<h3>Team</h3>'+team.map((n,i)=>nav(n,n,avatar(n,i))).join('')+'<h3>Tags</h3>'+Object.keys(labels).map(t=>nav(t,t,'<span style="background:'+labels[t][1]+';width:9px;height:9px;margin:0 6px;border-radius:3px"></span>')).join('')
+ results=data.filter(c=>matches(c,folder)&&(status==='All statuses'||(status==='Resolved'?c.closed:!c.closed&&(status!=='Unread'||c.unread)))&&(!q||[c.name,c.subject,c.id,...c.tags,...c.messages.map(m=>m.text)].join(' ').toLowerCase().includes(q))).sort((a,b)=>($('#sort').selectedIndex?1:-1)*(a.at-b.at))
+ $('h1').textContent=folder==='Mine'?'Assigned to me':folder
+ $('#count').textContent=results.length
+ $('#list').innerHTML=results.map(c=>'<button class="card '+(c===current?'selected':'')+'" data-id="'+c.id+'"><span class="row">'+(c.unread?'<span class="dot" aria-label="Unread"></span>':'')+'<b class="cut">'+c.name+'</b><time>'+stamp(c.at)+'</time></span><div class="subject cut">'+c.subject+'</div><div class="preview cut">'+(c.draft?'Draft: '+esc(c.draft):esc(c.messages.at(-1).text))+'</div><div class="tags">'+c.tags.map(tag).join('')+'<span class="owner">'+(c.owner<0?'Unassigned':avatar(team[c.owner],c.owner)+team[c.owner].split(' ')[0])+'</span></div></button>').join('')||'<div class="empty">No matching conversations</div>'
+}
+function show(){
+ const c=current
+ if(!c){$('main').innerHTML='<div class="empty">Select a conversation</div>';return}
+ $('main').innerHTML=`<header><button id="back" class="icon" aria-label="Back to inbox">${icon('back')}</button><small>#${c.id}</small><button class="icon" id="unread" title="Mark unread" aria-label="Mark unread">${icon('mail')}</button><div class="row"><button id="assign">${c.owner<0?icon('user')+'Unassigned':avatar(team[c.owner],c.owner)+team[c.owner]}${icon('down')}</button><button id="resolve" class="primary">${icon('check')}${c.closed?'Reopen':'Resolve'}</button></div></header>
+ <div class="scroll content"><h2>${c.subject}</h2><div class="tags">${c.tags.map(tag).join('')}<button id="tags" class="icon">${icon('tag')}Edit tags</button></div><div>${c.messages.map(m=>`<article class="message">${avatar(m.name,team.includes(m.name)?team.indexOf(m.name):c.id)}<div><div class="row"><b>${m.name}</b><time class="end">${new Date(m.at).toLocaleDateString([], {month:'short',day:'numeric'})} · ${date(m.at)}</time></div><p>${esc(m.text)}</p></div></article>`).join('')}</div></div>
+ <form class="composer"><b>Reply to ${c.name.split(' ')[0]}</b><textarea aria-label="Reply" placeholder="Write a reply…" rows="4">${esc(c.draft)}</textarea><div class="tools"><small>⌘ / Ctrl + Enter to send</small><button class="primary" ${c.draft.trim()?'':'disabled'}>${icon('send')}Send reply</button></div></form>`
+ const input=$('textarea')
+ input.oninput=()=>{c.draft=input.value;$('form button').disabled=!c.draft.trim();save()}
+ input.onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('form').requestSubmit()}}
+ $('form').onsubmit=e=>{
+ e.preventDefault()
+ if(!c.draft.trim())return
+ c.at=Date.now()
+ c.messages.push({name:team[0],at:c.at,text:c.draft.trim()})
+ c.draft=''
+ c.closed=false
+ if(c.owner<0)c.owner=0
+ update()
+ $('.content').scrollTop=$('.content').scrollHeight
+ }
+ $('#back').onclick=()=>{document.body.classList.remove('read');renderList()}
+ $('#resolve').onclick=()=>{c.closed=!c.closed;update()}
+ $('#unread').onclick=()=>{c.unread=true;current=null;$('#status').value='Unread';folder='Inbox';$('#query').value='';document.body.classList.remove('read');update()}
+ $('#assign').onclick=()=>edit(true)
+ $('#tags').onclick=()=>edit(false)
+}
+function update(){save();renderList();show()}
+function edit(assign){
+ const dialog=$('dialog')
+ const options=assign?[...team,'Unassigned']:Object.keys(labels)
+ dialog.innerHTML='<form><h2>'+(assign?'Assign conversation':'Edit tags')+'</h2>'+options.map((n,i)=>'<label><input type="'+(assign?'radio':'checkbox')+'" name="option" value="'+n+'" '+((assign?current.owner===(i===5?-1:i):current.tags.includes(n))?'checked':'')+'>'+(assign&&i<5?avatar(n,i):'')+n+'</label>').join('')+'<div class="tools"><button type="button">Cancel</button><button class="primary">Save</button></div></form>'
+ dialog.querySelector('button').onclick=()=>dialog.close()
+ dialog.querySelector('form').onsubmit=e=>{
+ e.preventDefault()
+ const chosen=new FormData(e.target).getAll('option')
+ if(assign)current.owner=team.indexOf(chosen[0])
+ else current.tags=chosen
+ dialog.close()
+ update()
+ }
+ dialog.showModal()
+}
+function filter(){
+ renderList()
+ $('#list').scrollTop=0
+ if(!results.includes(current)){current=results[0];show()}
+}
+$('nav').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ folder=b.dataset.folder
+ $('#status').value=folder==='Resolved'?'Resolved':'Open'
+ $('#query').value=''
+ $('aside').classList.remove('show')
+ filter()
+}
+$('#menu').onclick=()=>$('aside').classList.add('show')
+document.addEventListener('click',e=>{if(!e.target.closest('aside,#menu'))$('aside').classList.remove('show')})
+$('#query').oninput=filter
+$('#status').onchange=()=>{if(folder==='Resolved')folder='Inbox';filter()}
+$('#sort').onchange=filter
+$('#list').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ current=data.find(c=>c.id===Number(b.dataset.id))
+ current.unread=false
+ document.body.classList.add('read')
+ update()
+}
+renderList()
+show()
+</script>
+</html>

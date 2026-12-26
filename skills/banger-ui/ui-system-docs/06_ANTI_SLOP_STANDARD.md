@@ -1,4 +1,4 @@
-# 06 — Anti-Slop Standard
+# 06 - Anti-Slop Standard
 
 ## The core rule
 
@@ -10,7 +10,7 @@ This is *not* a minimalism rule. A loud, colourful, maximal interface can be exc
 
 ---
 
-## 1. Automatic rejections (hard fails — no justification accepted)
+## 1. Automatic rejections (hard fails - no justification accepted)
 
 Any one of these fails the round regardless of score.
 
@@ -26,7 +26,7 @@ Any one of these fails the round regardless of score.
 | H8 | Console errors on load or during key flows | Chrome DevTools MCP / console capture |
 | H9 | Missing states: no empty, loading, or error state for a data view | Spec vs evidence |
 | H10 | Copies a reference's distinctive identity (logo-like marks, signature layout + palette + type combination) | Critic originality check |
-| H11 | An in-scope supporting surface is missing, broken or fake (e.g. default framework 404, lorem privacy policy, "Coming soon" contact link, share button that does nothing) — see `15_PRODUCT_COMPLETENESS_CATALOGUE.md` | QA completeness check against `design/completeness-checklist.md` |
+| H11 | An in-scope supporting surface is missing, broken or fake (e.g. default framework 404, lorem privacy policy, "Coming soon" contact link, share button that does nothing): see `15_PRODUCT_COMPLETENESS_CATALOGUE.md` | QA completeness check against `design/completeness-checklist.md` |
 | H12 | Any dark pattern: false urgency/scarcity, basket sneaking, confirm-shaming, forced action, subscription trap, interface interference, bait and switch, drip pricing, disguised ads, nagging, trick questions, SaaS billing tricks, scareware; unequal cookie choices; pre-ticked consent; cancel harder than sign-up (India CCPA Dark Patterns Guidelines 2023 list 13 such patterns; EU rules similar) | Critic + QA walk of signup, checkout, cancel, consent flows |
 
 ---
@@ -52,7 +52,7 @@ If the critic finds one of these without a matching written reason, it's an auto
 | More than 2 type families (excluding mono for code/data) | Incoherence | Editorial direction with a clear role for each |
 | Giant hero headline with no purpose | Shouting | Brand moment with one idea and enough space |
 | Inconsistent sizes off the scale | No system | Never |
-| Headings with orphaned single words; ragged centred paragraphs | Lack of care | Never — use `text-wrap: balance` / `pretty` |
+| Headings with orphaned single words; ragged centred paragraphs | Lack of care | Never: use `text-wrap: balance` / `pretty` |
 | Numbers in tables not tabular / not right-aligned | Hard to compare | Never for numeric columns |
 
 ### Colour & surface
@@ -89,13 +89,13 @@ If the critic finds one of these without a matching written reason, it's an auto
 | Marketing filler ("Unlock the power of…", "Seamless", "Revolutionary", "Elevate") | Says nothing | Never |
 | Title Case Everywhere On Buttons | Shouty, dated | Brand style guide says so |
 | Vague CTAs ("Learn more", "Get started" ×5) | No information | One primary "Get started" is fine |
-| Error messages that blame or say only "Something went wrong" | Unhelpful | Never — say what happened and what to do |
+| Error messages that blame or say only "Something went wrong" | Unhelpful | Never: say what happened and what to do |
 
 ### Spacing & density
 | Pattern | Why | Acceptable when |
 |---|---|---|
 | Excessive whitespace that pushes key content below the fold in apps | Wastes the user's time | Marketing/editorial pacing |
-| Cramped dense layouts without grouping | Overwhelming | Never — density needs structure (alignment, rules, grouping) |
+| Cramped dense layouts without grouping | Overwhelming | Never: density needs structure (alignment, rules, grouping) |
 | Off-scale spacing values (13px, 22px, 37px) | No system | Optical correction, documented |
 
 ---

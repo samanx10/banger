@@ -1,4 +1,4 @@
-# 11 — FAQ
+# 11 - FAQ
 
 ## What is Banger?
 A kit of instructions for coding agents. It gives your agent a design process to follow every time you ask for UI:
@@ -18,8 +18,10 @@ No. Optional extras such as a browser tool or a docs server make the agent bette
 ([03](03_TOOL_QUICKSTARTS.md#optional-extras-for-every-tool)), but none are required.
 
 ## Does Banger collect data?
-The kit and the installer send nothing anywhere. They are plain files in your project. (The Banger website uses
-cookieless analytics; that's separate from the kit.)
+No project data is sent anywhere. The kit is plain files in your project. Two things ask a public server which
+release is current: `doctor` asks GitHub, and strict mode asks the npm registry at most once a day so it can tell you
+about updates. Set `BANGER_NO_UPDATE_CHECK=1` to turn both off. (The Banger website uses cookieless analytics; that's
+separate from the kit.)
 
 ## Which tools does it work with?
 Claude Code, Codex and Gemini CLI get native roles and commands. Cursor, GitHub Copilot, Windsurf, OpenCode, Amp,

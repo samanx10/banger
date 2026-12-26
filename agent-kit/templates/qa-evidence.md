@@ -1,4 +1,4 @@
-# QA report — round {{N}} — {{project}}
+# QA report - round {{N}} - {{project}}
 
 ## Gate summary (keep this exact key: the director checks it, and strict-mode hooks read it if installed)
 hard_gates: {{PASS|FAIL}}

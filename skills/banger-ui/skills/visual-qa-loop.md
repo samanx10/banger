@@ -1,6 +1,6 @@
 ---
 name: visual-qa-loop
-description: Mandatory real-browser screenshot iteration and evidence capture for any UI work — render, capture a viewport and state matrix, inspect with specific visual tests, fix the biggest flaws, repeat — plus functional, accessibility, overflow, console and performance checks. Use before claiming any UI is done and in every QA round.
+description: Mandatory real-browser screenshot iteration and evidence capture for any UI work (render, capture a viewport and state matrix, inspect with specific visual tests, fix the biggest flaws, repeat) plus functional, accessibility, overflow, console and performance checks. Use before claiming any UI is done and in every QA round.
 ---
 
 # Visual QA Loop
@@ -12,13 +12,14 @@ No UI is done because the build passed. You must look at it in a real browser. W
 - **Official round** (qa-auditor, Standard and Full): the matrix below, saves to `evidence/round-N/`, writes `reviews/qa-round-N.md` from `templates/qa-evidence.md`. Standard covers the affected screens at 320 (overflow), 375, 768 and 1440; Full covers every key screen at all six widths.
 
 ## 1. Capture
+If `npx banger-ui --help` lists `check`, start there: `npx banger-ui check <url> --out evidence/round-N/<screen>` (run it again with `--color-scheme dark` and a new folder when the app follows the system theme). It needs `playwright` and `@axe-core/playwright` in the project. It saves viewport and full-page screenshots at all six widths, `axe.json` and `checks.json` (overflow, console errors, failed requests), and exits 1 on blockers. It loads one URL without clicking anything, so states, keyboard and flows below are still yours to do.
 Use `playwright-cli` if available, else Playwright MCP or any browser tool you have, else a short Playwright script if the project already depends on Playwright. With no browser tool at all, ask the owner for screenshots at 375 and 1440, mark the round "not visually verified", and don't pass it.
 Viewports: 320×640 (overflow only), 375×812, 768×1024, 1280×800, 1440×900, 1920×1080.
 Per key screen: full page + above-the-fold at 375 and 1440; full page at the others.
 States where they exist: default, hover + focus-visible on primary actions, empty, loading, error, long-content, dark mode, open overlays (menu/dialog/popover/toast), reduced-motion.
 Name files `<screen>__<state>__<width>.png`. Wait for fonts/network idle before capture.
 
-## 2. Inspect — run these tests, don't just "look"
+## 2. Inspect - run these tests, don't just "look"
 - **3-second:** what's read 1st/2nd/3rd? Matches `05-screen-specs.md`?
 - **Squint/blur** (or view at ~25%): competing focal points? clear grouping?
 - **Greyscale:** hierarchy survives without colour?
@@ -27,10 +28,10 @@ Name files `<screen>__<state>__<width>.png`. Wait for fonts/network idle before 
 - **Zoom 200–400%** on buttons, inputs, icons, table cells: baselines, focus rings, 1–2px errors.
 - **Logo-removal:** could this be any product?
 - **Direction match:** side-by-side with `04-creative-direction.md` and its references.
-- **Breakpoint flip:** 375 → 768 → 1440 — re-designed or just stacked?
+- **Breakpoint flip:** 375 → 768 → 1440. Re-designed or just stacked?
 - **Before/after** vs previous round: progress and regressions.
 
-## 3. Fix (builder) — the five biggest by impact, not the easiest. Re-capture. Compare.
+## 3. Fix (builder) - the five biggest by impact, not the easiest. Re-capture. Compare.
 
 ## 4. Functional & technical checks (official rounds)
 - Click every interactive element; run each key flow end-to-end incl. error paths → `functional.md` (steps, expected, actual, pass/fail).
@@ -47,7 +48,7 @@ Name files `<screen>__<state>__<width>.png`. Wait for fonts/network idle before 
 Dead/fake controls · placeholder content · emoji icons · serious/critical axe issues or invisible focus · AA contrast failures · 320px overflow · console errors · missing empty/loading/error states · missing or fake in-scope supporting surface (H11).
 
 ## 6. Report
-`reviews/qa-round-N.md`: Gate summary line `hard_gates: PASS` or `hard_gates: FAIL` (the director checks it; strict-mode hooks read it if installed), a list of checks that couldn't run and what replaced them, hard-gate table (pass/fail + evidence path), defects with repro steps, screenshot index. Facts only — visual taste scoring belongs to the critic.
+`reviews/qa-round-N.md`: Gate summary line `hard_gates: PASS` or `hard_gates: FAIL` (the director checks it; strict-mode hooks read it if installed), a list of checks that couldn't run and what replaced them, hard-gate table (pass/fail + evidence path), defects with repro steps, screenshot index. Facts only: visual taste scoring belongs to the critic.
 **Evidence paths are mandatory:** cite every screenshot, axe file and log as a project-relative path written exactly as it exists, for example `evidence/round-N/home__default__375.png`, `evidence/round-N/axe.json` (or `axe-<screen>.json`), `evidence/round-N/console.txt`. Cite the axe JSON files whenever axe ran. Strict-mode hooks, if installed, reject a round whose reports cite files that don't exist, and any cited `axe*.json` with serious or critical violations.
 Who saves it: the Claude Code and Codex `qa-auditor` writes `reviews/qa-round-N.md` itself; the Gemini CLI one has no write tools, so it returns the text and the director saves it unchanged.
 

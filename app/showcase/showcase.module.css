@@ -1,0 +1,52 @@
+:global(.reader .sheet).page {
+  max-width: 1080px;
+}
+.caveats {
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 2px 20px 16px;
+}
+.page .caveats h2 {
+  margin-top: 16px;
+  font-size: 26px;
+}
+.caveats ul {
+  padding-left: 1.2em;
+  margin-bottom: 12px;
+}
+.pair {
+  border-top: 1px solid var(--rule);
+  margin-top: 36px;
+  padding-top: 8px;
+}
+.arms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 24px;
+  margin-top: 16px;
+}
+.arms figure {
+  margin: 0;
+}
+.arms h3 {
+  font-size: 18px;
+}
+.arms figcaption span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.shots {
+  display: grid;
+  grid-template-columns: 1fr 22%;
+  gap: 8px;
+  align-items: start;
+  margin-top: 8px;
+}
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}

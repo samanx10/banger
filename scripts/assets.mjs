@@ -22,7 +22,7 @@ const NATIVE =
 
 // All text is shipped with LF line endings so a Windows checkout builds the same bundle.
 export const lf = (text) => String(text).replaceAll("\r\n", "\n");
-const clean = (text) => text.replaceAll("—", "-");
+const clean = (text) => text.replaceAll("\u2014", "-");
 
 function walk(dir, prefix = "", out = {}) {
   for (const file of readdirSync(dir).sort()) {
@@ -76,10 +76,18 @@ export function renderCli(bundle, { version, legacy = {}, cli = true }) {
   const source = lf(
     readFileSync(fileURLToPath(new URL("installer.mjs", import.meta.url)), "utf8"),
   );
+  const checks = lf(
+    readFileSync(fileURLToPath(new URL("check.mjs", import.meta.url)), "utf8"),
+  );
+  const scoring = lf(readFileSync(fileURLToPath(new URL("score.mjs", import.meta.url)), "utf8"));
   const payload = JSON.stringify({ version, ...bundle, legacy });
   return (
     (cli ? "#!/usr/bin/env node\n" : "") +
     source +
+    "\n" +
+    checks +
+    "\n" +
+    scoring +
     "\nmain(" +
     payload +
     ", " +
@@ -184,9 +192,37 @@ function siteContent(bundle) {
       "Usability Test",
       "Walk through a task as a new user and record where the interface gets in the way.",
     ],
+    "motion-design": [
+      "Motion Design",
+      "Design accessible transitions, animate vector or canvas scenes, and render videos, diagrams and GIFs.",
+    ],
     "ui-retro": [
       "UI Retro",
       "Turn review findings into improvements for your next project.",
+    ],
+    "data-and-forms": [
+      "Data and Forms",
+      "Pick the right chart, design tables that hold real data and build forms people can finish.",
+    ],
+    "redesign-and-handoff": [
+      "Redesign and Handoff",
+      "Redesign an existing app without losing behaviour, or build from a screenshot or Figma file and compare.",
+    ],
+    "landing-page": [
+      "Landing Page",
+      "Structure and write a marketing page that explains the product and asks for one action.",
+    ],
+    "accessibility-audit": [
+      "Accessibility Audit",
+      "Check an interface against WCAG 2.2 AA with automated and manual steps, then report fixes.",
+    ],
+    "mobile-and-rtl": [
+      "Mobile and RTL",
+      "Adapt an interface for touch screens, right-to-left languages and translated content.",
+    ],
+    "design-review": [
+      "Design Review",
+      "Review a pull request by comparing the running base and head, and report visual regressions.",
     ],
   };
   for (const [id, [title, description]] of Object.entries(skills)) {
@@ -196,7 +232,7 @@ function siteContent(bundle) {
   for (const file of readdirSync("docs").sort()) {
     if (!/^\d\d.*\.md$/.test(file) || !statSync("docs/" + file).isFile()) continue;
     const md = read("docs/" + file);
-    const title = md.split("\n")[0].replace(/^#+\s*(\d+\s*[—-]\s*)?/, "").split(" (")[0];
+    const title = md.split("\n")[0].replace(/^#+\s*(\d+\s*[\u2014-]\s*)?/, "").split(" (")[0];
     const headings = md.match(/^## (.+)/gm) ?? [];
     add(
       "Docs",

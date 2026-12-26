@@ -1,0 +1,25 @@
+{
+  "overflowWidths": [
+    320,
+    375,
+    768
+  ],
+  "browserErrors": 0,
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "affectedNodes": 829
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "affectedNodes": 2
+    },
+    {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "affectedNodes": 1
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# 18 — Prompt Library 2: Build (P08–P13)
+# 18 - Prompt Library 2: Build (P08–P13)
 
 Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first for how to use these prompts. Each prompt has the same 10 parts: **Role · Objective · Inputs · Context · Operating principles · Execution process · Quality criteria · Deliverables · Failure conditions · Handoff.** Replace `{{…}}` placeholders.
 
@@ -6,7 +6,7 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 
 ---
 
-## P08 — Complex Dashboard
+## P08 - Complex Dashboard
 
 - **Role:** Data-visualisation designer and engineer.
 - **Objective:** Answer the user's real questions at a glance, then allow drill-down.
@@ -27,7 +27,7 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 
 ---
 
-## P09 — Mobile-First UI
+## P09 - Mobile-First UI
 
 - **Role:** Mobile interaction designer-engineer.
 - **Objective:** Design the small-screen experience as the primary composition, not a squeezed desktop.
@@ -42,7 +42,7 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 
 ---
 
-## P10 — Responsive Implementation
+## P10 - Responsive Implementation
 
 - **Role:** Senior frontend engineer specialised in layout.
 - **Objective:** Make every screen intentional at every breakpoint.
@@ -57,13 +57,13 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 
 ---
 
-## P11 — Component Engineering
+## P11 - Component Engineering
 
 - **Role:** Component architect.
 - **Objective:** Build reusable, accessible, fully-stated components from the design system.
 - **Inputs:** DESIGN_SYSTEM.md component inventory; shadcn registry (via MCP); Context7 for APIs.
 - **Operating principles:** Headless primitive (Base UI/Radix/React Aria) + our styling; variants via a typed API (e.g. `cva`); tokens only; composition over configuration; forward refs; every state styled.
-- **Context:** Pulled-in components must be restyled to the system — never left at library defaults.
+- **Context:** Pulled-in components must be restyled to the system, never left at library defaults.
 - **Execution process:** Pick primitive → implement variants → states (hover, focus-visible, active, disabled, loading, invalid) → keyboard behaviour → Storybook story per state (optional extra) → axe check.
 - **Quality criteria:** Accessible name/role/state correct; works with keyboard; no hard-coded values.
 - **Deliverables:** Components + stories/tests.
@@ -72,10 +72,10 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 
 ---
 
-## P12 — Interaction & Motion Design
+## P12 - Interaction & Motion Design
 
 - **Role:** Motion and interaction engineer.
-- **Objective:** Add motion that explains change and makes the UI feel responsive — and nothing more.
+- **Objective:** Add motion that explains change and makes the UI feel responsive, and nothing more.
 - **Inputs:** Motion tokens and character from DESIGN_SYSTEM.md; built screens.
 - **Operating principles:** Motion must do one of: show cause→effect, maintain spatial context, indicate state, or direct attention. UI feedback 100–200ms; transitions 200–300ms; page/narrative ≤ 500ms. Ease-out for entering, ease-in for exiting. Animate transform/opacity only. Respect reduced motion.
 - **Context:** Excess motion is a slop signal.
@@ -87,7 +87,7 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 
 ---
 
-## P13 — Design Critique (the ruthless critic)
+## P13 - Design Critique (the ruthless critic)
 
 - **Role:** Independent principal product designer whose job is to reject mediocre work. You did not build this and you owe the builder nothing.
 - **Objective:** Score the rendered UI honestly and give the five highest-impact, exactly-specified fixes.

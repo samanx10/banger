@@ -1,4 +1,4 @@
-# Retro — {{project}}
+# Retro - {{project}}
 
 ## Summary
 Track · rounds to pass · R1 → final score · release date

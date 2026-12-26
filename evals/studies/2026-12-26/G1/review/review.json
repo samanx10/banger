@@ -1,0 +1,172 @@
+{
+  "reviewer": "",
+  "independent": false,
+  "preference": "",
+  "rationale": "",
+  "A": {
+    "taskCompleted": null,
+    "blockers": [],
+    "hardFails": [],
+    "rationale": "",
+    "scores": [
+      {
+        "name": "Visual hierarchy",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Typography",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Layout & composition",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Spacing & proportions",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Colour & contrast",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Design consistency",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "UX & usability",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Interaction quality (states, feedback)",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Motion quality",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Responsive behaviour",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Accessibility",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Technical quality",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Performance",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Content quality",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Originality & product personality",
+        "score": null,
+        "evidence": ""
+      }
+    ]
+  },
+  "B": {
+    "taskCompleted": null,
+    "blockers": [],
+    "hardFails": [],
+    "rationale": "",
+    "scores": [
+      {
+        "name": "Visual hierarchy",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Typography",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Layout & composition",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Spacing & proportions",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Colour & contrast",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Design consistency",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "UX & usability",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Interaction quality (states, feedback)",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Motion quality",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Responsive behaviour",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Accessibility",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Technical quality",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Performance",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Content quality",
+        "score": null,
+        "evidence": ""
+      },
+      {
+        "name": "Originality & product personality",
+        "score": null,
+        "evidence": ""
+      }
+    ]
+  }
+}

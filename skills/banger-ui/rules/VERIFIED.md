@@ -19,7 +19,7 @@ The installer registers these as native agents: `.claude/agents/<role>.md` (Clau
 **Cross-model critique is preferred:** when more than one tool is available, run `design-critic` on a different model family from the one that built the UI.
 
 ## Skills (read `skills/<name>.md` in the kit)
-`ui-director` (workflow) · `taste-engine` (references) · `design-system-builder` (new or adopted system) · `product-completeness` (supporting surfaces) · `ux-writing` · `visual-qa-loop` · `usability-test` (mystery users) · `ruthless-critic` · `ui-retro` · `owner-taste` (optional owner interview). `SKILL.md` has the routing table.
+`ui-director` (workflow) · `taste-engine` (references) · `design-system-builder` (new or adopted system) · `product-completeness` (supporting surfaces) · `ux-writing` · `visual-qa-loop` · `usability-test` (mystery users) · `ruthless-critic` · `ui-retro` · `owner-taste` (optional owner interview) · `motion-design` · `data-and-forms` · `redesign-and-handoff` · `landing-page` · `accessibility-audit` · `mobile-and-rtl` · `design-review`. `INDEX.md` has the routing table.
 
 ## Tracks (pick one before you start)
 | Track | Use for | Steps | Critic | Usability test |

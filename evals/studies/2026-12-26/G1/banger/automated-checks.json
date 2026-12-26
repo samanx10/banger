@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "browser": "159.0.8154.6",
+  "url": "http://127.0.0.1:63929/",
+  "capturedAt": "2026-12-26T17:42:33.254Z",
+  "briefId": "G1",
+  "viewportChecks": [
+    {
+      "width": 320,
+      "horizontalOverflow": false,
+      "pageWidth": 320
+    },
+    {
+      "width": 375,
+      "horizontalOverflow": false,
+      "pageWidth": 375
+    },
+    {
+      "width": 768,
+      "horizontalOverflow": false,
+      "pageWidth": 768
+    },
+    {
+      "width": 1280,
+      "horizontalOverflow": false,
+      "pageWidth": 1280
+    },
+    {
+      "width": 1440,
+      "horizontalOverflow": false,
+      "pageWidth": 1440
+    },
+    {
+      "width": 1920,
+      "horizontalOverflow": false,
+      "pageWidth": 1920
+    }
+  ],
+  "browserErrors": [],
+  "accessibility": {
+    "viewport": 375,
+    "violationCount": 3,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "affectedNodes": 370
+      },
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "affectedNodes": 1
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "affectedNodes": 4
+      }
+    ]
+  },
+  "note": "Automated evidence only. Visual quality, flows, and task completion require manual review."
+}

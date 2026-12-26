@@ -1,8 +1,8 @@
-# 13 — Visual Taste Engine
+# 13 - Visual Taste Engine
 
-Not just access to inspiration sites — an **internal library of excellent references**, organised and annotated, that agents query at the start of every project.
+Not just access to inspiration sites: an **internal library of excellent references**, organised and annotated, that agents query at the start of every project.
 
-**Analogy:** a great chef doesn't scroll Instagram for dinner ideas each night. They've built up a recipe notebook over years — each recipe with notes on *why* it works ("acid cuts the fat"). When they create a new dish, they combine principles from several recipes into something new. The taste engine is that notebook for UI.
+**Analogy:** a great chef doesn't scroll Instagram for dinner ideas each night. They've built up a recipe notebook over years: each recipe with notes on *why* it works ("acid cuts the fat"). When they create a new dish, they combine principles from several recipes into something new. The taste engine is that notebook for UI.
 
 ---
 
@@ -52,7 +52,7 @@ Secondary tag families (see `TAXONOMY.md`): **archetype** (devtool, b2b-saas, fi
 ---
 id: ref-0042
 title: Dense issue list with calm hierarchy
-source: Linear — issues view (captured 2026-12-xx)
+source: Linear - issues view (captured 2026-12-xx)
 url: https://linear.app/…
 primary: navigation
 tags: [archetype:devtool, tone:calm, density:dense, pattern:data-table, technique:monochrome-accent]
@@ -101,7 +101,7 @@ The **"why it works"** and **"do not copy"** sections are mandatory. A screensho
 | Refero MCP (if installed) | `refero_search_screens` / flows → write a card from the result | Rich descriptions; licensed via your subscription |
 | Public product sites | `playwright-cli` → open → screenshot at 1440 + 375 → write card | **Internal study only.** Don't redistribute captures; respect site terms; never ship anything traced from them |
 | Your own excellent outputs | After a project scores ≥ 93 → `ui-retro` adds a card | The library starts to contain *your* best work |
-| Human input | You see something you love → tell the director "add this to the taste library: [URL] — I like how it feels [your words]" | Your taste becomes part of the engine |
+| Human input | You see something you love → tell the director "add this to the taste library: [URL]. I like how it feels [your words]" | Your taste becomes part of the engine |
 
 **Quality bar for entry:** only add if quality ≥ 7 and you can write at least 3 concrete principles. Retire cards that are never retrieved after ~10 projects or that the critic flags as dated.
 
@@ -133,7 +133,7 @@ Recipe for a distinctive direction: **one structural principle + one typographic
 ### The originality test (critic runs it)
 
 1. Put the screen next to its 3 closest references.
-2. Ask: would a designer say "that's a copy of X"? Check layout + palette + type + signature element **together** — sharing one is fine; sharing three or more is a copy.
+2. Ask: would a designer say "that's a copy of X"? Check layout + palette + type + signature element **together**: sharing one is fine; sharing three or more is a copy.
 3. Logo-removal test: could this be any product? If yes, it's generic (fails the other way).
 4. Record the result in the critic report.
 

@@ -31,6 +31,18 @@ pnpm test         # installer tests, site export tests, hook tests
 `pnpm test` runs `scripts/run-tests.mjs`. The tests read the built kits and pages from `out/`, so build first.
 If `out/` is missing, the runner builds it once for you.
 
+### Provider checks
+
+Run `node scripts/assets.mjs` followed by `node scripts/provider-check.mjs`. It makes a strict, kit-only install in a
+temporary Git repo and home directory, then drives the real `claude`, `codex` and `gemini` binaries on PATH against a
+local stub that plays the model, so it needs no account and spends no tokens. It checks that Claude Code registers the
+skill, commands and roles and that Codex and Gemini CLI find the skill. It also checks that the strict hooks block a
+critic's write (Claude Code and Codex) and an unreviewed finish (Gemini CLI). Exit code 2 means a CLI was missing and
+was not checked. It depends on each CLI's current tool names, so a failure after a CLI upgrade needs a look at both.
+
+The stub cannot show whether a real model picks Banger for a request. Check that by hand: open a fresh session, ask for
+a small UI change without naming Banger, then try `/banger-quick` (Claude Code, Gemini CLI) or `$banger-ui` (Codex).
+
 ### Browser tests
 
 The browser tests (Playwright + axe, several viewport widths) run against the exported site on port 4617:

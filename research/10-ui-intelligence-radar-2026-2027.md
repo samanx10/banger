@@ -1,6 +1,8 @@
 > **Research archive. Not part of Banger and not installed.** A dated watch list (December 2026). It is not kept current.
 
-# 10 — 2026–2027 UI Intelligence Radar
+# 10 - 2026–2027 UI Intelligence Radar
+
+Written December 2026. Last reviewed 2026-12-26.
 
 A watch list. **Adopt** = use now. **Trial** = test on one project. **Assess** = read about it, don't build on it yet. **Hold** = avoid for now.
 
@@ -58,7 +60,7 @@ Re-check this radar every quarter. The `ui-retro` skill adds items when a projec
 |---|---|---|
 | Command palette as primary navigation for power tools | **Adopt** | |
 | AI-native surfaces: streaming output, inline citations, editable AI drafts, "what the AI did" logs, undo for AI actions | **Adopt** | Becoming standard for AI features |
-| Agent/task progress UIs (long-running background work, check-ins) | **Trial** | Patterns still forming — design clear status, interrupt, resume |
+| Agent/task progress UIs (long-running background work, check-ins) | **Trial** | Patterns still forming: design clear status, interrupt, resume |
 | Bento grids | **Hold** unless content is truly modular | |
 | Glassmorphism / aurora gradients | **Hold** | Slop risk |
 | Scroll-jacking | **Hold** | Usability harm |
@@ -70,4 +72,10 @@ Re-check this radar every quarter. The `ui-retro` skill adds items when a projec
 - Design-system knowledge served to agents remotely (Storybook published MCP, Figma libraries) → agents building inside an org's real system.
 - Visual-diff-aware critics (comparing screenshots across rounds automatically).
 - Accessibility automation improving beyond rule engines (screen-reader flow simulation).
-- More "taste" datasets exposed to agents (Refero-style) — compare quality, licensing, cost.
+- More "taste" datasets exposed to agents (Refero-style): compare quality, licensing, cost.
+
+## Review log
+
+| Date | Checked | Result |
+|---|---|---|
+| 2026-12-26 | Latest npm releases: `@base-ui/react` 1.10.0, `tailwindcss` 4.3.5, `motion` 15.0.3, `gsap` 3.15.1, `@react-three/fiber` 9.8.2, `@playwright/cli` 0.1.27, `agent-browser` 0.45.1, `chrome-devtools-mcp` 1.17.0 | All are published. No ring changed. Browser support, licences, paid services and the other claims were not re-checked. |

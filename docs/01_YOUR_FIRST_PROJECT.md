@@ -1,4 +1,4 @@
-# 01 — Your First Project
+# 01 - Your First Project
 
 You're the **owner of a restaurant**. You decide what kind of restaurant it is and who it's for. You don't cook,
 pick spices or plate the food. Banger gives your coding agent a kitchen team for that, and a tough critic who tastes

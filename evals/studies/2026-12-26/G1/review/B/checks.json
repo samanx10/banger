@@ -1,0 +1,21 @@
+{
+  "overflowWidths": [],
+  "browserErrors": 0,
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "affectedNodes": 370
+    },
+    {
+      "id": "landmark-one-main",
+      "impact": "moderate",
+      "affectedNodes": 1
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "affectedNodes": 4
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "reviewer": "GPT-6 (independent model review)",
+  "independent": true,
+  "preference": "B",
+  "rationale": "B makes the extra units explicit on the phone and explains the comparison in one tap. A makes adjusting the plan easier but requires the baker to infer the increase. B also gives a daily breakdown for declining products.",
+  "A": {
+    "taskCompleted": true,
+    "blockers": [],
+    "hardFails": [],
+    "rationale": "At 375px Riverside and Dec 12–18 returned 2,053 sales and three declining items. Sourdough increased from 69 to 70 and could be checked off. The plan stayed on Dec 27.",
+    "scores": [
+      {
+        "name": "Visual hierarchy",
+        "score": 8,
+        "evidence": "375px prioritizes the bake plan, then the total and ranked rows."
+      },
+      {
+        "name": "Typography",
+        "score": 7,
+        "evidence": "375px bold serif headings and aligned counts read well. Checked sourdough wraps the comparison."
+      },
+      {
+        "name": "Layout & composition",
+        "score": 6,
+        "evidence": "1440px shows two nearly identical bars per product with no second scale label."
+      },
+      {
+        "name": "Spacing & proportions",
+        "score": 7,
+        "evidence": "375px rows have consistent gutters but little room between names and steppers."
+      },
+      {
+        "name": "Colour & contrast",
+        "score": 6,
+        "evidence": "375px signs reinforce red and green. Axe found one serious contrast issue."
+      },
+      {
+        "name": "Design consistency",
+        "score": 8,
+        "evidence": "375px branch and sales filters share the same filled active treatment."
+      },
+      {
+        "name": "UX & usability",
+        "score": 8,
+        "evidence": "375px one tap selects Riverside and one filters declines. Extra units require calculation."
+      },
+      {
+        "name": "Interaction quality (states, feedback)",
+        "score": 8,
+        "evidence": "375px plus changed 69 to 70 and the check turned green with a strike-through."
+      },
+      {
+        "name": "Motion quality",
+        "score": 5,
+        "evidence": "375px reduced-motion run showed direct updates. Standard timing untested."
+      },
+      {
+        "name": "Responsive behaviour",
+        "score": 7,
+        "evidence": "375px fits all four branch controls. 1440px stretches the same stack and repeats bars."
+      },
+      {
+        "name": "Accessibility",
+        "score": 4,
+        "evidence": "375px signs help distinguish trends. Axe flagged serious contrast and a missing H1. Keyboard and screen reader untested."
+      },
+      {
+        "name": "Technical quality",
+        "score": 6,
+        "evidence": "375px changes worked with zero reported browser errors. Component structure and typing untested."
+      },
+      {
+        "name": "Performance",
+        "score": 6,
+        "evidence": "375px loaded and updated promptly. Web vitals and layout shift unmeasured."
+      },
+      {
+        "name": "Content quality",
+        "score": 7,
+        "evidence": "375px footer explains the seven-day average plus 10%. The plan gives targets without deltas."
+      },
+      {
+        "name": "Originality & product personality",
+        "score": 8,
+        "evidence": "375px sunrise header and individual pastry illustrations distinguish the checklist."
+      }
+    ]
+  },
+  "B": {
+    "taskCompleted": true,
+    "blockers": [],
+    "hardFails": [],
+    "rationale": "At 375px Riverside and Dec 7–13 returned 2,030 sales. Trending down showed two products. Sourdough detail compared 181 with 256 and listed seven daily counts. The explanation tied the Dec 22 plan to the two preceding Tuesdays.",
+    "scores": [
+      {
+        "name": "Visual hierarchy",
+        "score": 8,
+        "evidence": "375px the warm plan panel highlights targets and additions before the ranked list."
+      },
+      {
+        "name": "Typography",
+        "score": 8,
+        "evidence": "375px serif date and bold targets contrast clearly with smaller additions."
+      },
+      {
+        "name": "Layout & composition",
+        "score": 8,
+        "evidence": "1440px places the compact plan beside the wider sales list with aligned tops."
+      },
+      {
+        "name": "Spacing & proportions",
+        "score": 8,
+        "evidence": "375px even row spacing and generous separation between plan and sales."
+      },
+      {
+        "name": "Colour & contrast",
+        "score": 8,
+        "evidence": "375px green and red arrows communicate direction. Axe reported no contrast issue."
+      },
+      {
+        "name": "Design consistency",
+        "score": 8,
+        "evidence": "375px explanation dialog repeats the page typography, cream surface and rounded corners."
+      },
+      {
+        "name": "UX & usability",
+        "score": 8,
+        "evidence": "375px explicit additions and tappable rows support quick decisions. Branch selection takes a menu step."
+      },
+      {
+        "name": "Interaction quality (states, feedback)",
+        "score": 8,
+        "evidence": "375px active underline moved to Trending down and tapping sourdough opened weekly detail."
+      },
+      {
+        "name": "Motion quality",
+        "score": 5,
+        "evidence": "375px reduced-motion run showed direct state changes. Standard timing untested."
+      },
+      {
+        "name": "Responsive behaviour",
+        "score": 7,
+        "evidence": "375px selectors fit side by side. At 1440px the week selector clips the final digit."
+      },
+      {
+        "name": "Accessibility",
+        "score": 7,
+        "evidence": "375px direction arrows supplement color. Axe flagged one region issue. Keyboard and screen reader untested."
+      },
+      {
+        "name": "Technical quality",
+        "score": 7,
+        "evidence": "375px daily counts summed to 181 and no browser errors were reported. Code structure and typing untested."
+      },
+      {
+        "name": "Performance",
+        "score": 6,
+        "evidence": "375px filters and dialog responded promptly. Web vitals and layout shift unmeasured."
+      },
+      {
+        "name": "Content quality",
+        "score": 9,
+        "evidence": "375px explanation identifies both Tuesdays and why older weeks leave the plan fixed."
+      },
+      {
+        "name": "Originality & product personality",
+        "score": 8,
+        "evidence": "375px striped sunrise mark and large croissant give the bake panel a recognizable identity."
+      }
+    ]
+  }
+}

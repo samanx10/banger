@@ -14,7 +14,11 @@ const events = [
   ],
   [
     "Library actions",
-    "Opening, copying or downloading a resource (its name or path), and that a search was started. The words you search for are not sent.",
+    "Opening, copying or downloading a resource (its name or path), and that a search was started. The words you search for are not sent, and they are masked in any page address that contains them.",
+  ],
+  [
+    "Prompt actions",
+    "Copying a prompt, or which assistant you opened it in and from which page. What you type into a prompt field is never sent to analytics.",
   ],
   [
     "Clicks out",
@@ -33,7 +37,7 @@ export default function Privacy() {
         <p>
           Banger is a free, open-source kit. The website counts visits and a few
           actions to learn whether the setup instructions work. It does not set
-          cookies, build profiles or record sessions. Last updated 15 December
+          cookies, build profiles or record sessions. Last updated 26 December
           2026.
         </p>
         <article>
@@ -57,7 +61,7 @@ export default function Privacy() {
             recognised across days. Automatic click capture, session recording
             and surveys are off, and no account or person profile is created.
           </p>
-          <table>
+          <table tabIndex={0}>
             <thead>
               <tr>
                 <th>Event</th>
@@ -80,6 +84,14 @@ export default function Privacy() {
             derives from your IP address. Fields that look like emails, tokens
             or keys are masked before sending.
           </p>
+          <h2>Opening a prompt in an assistant</h2>
+          <p>
+            Prompt pages can open Claude or ChatGPT. Nothing leaves the page
+            until you press one of those buttons. The button then puts the
+            prompt, including what you typed, in the address of the new tab, so
+            Anthropic or OpenAI receives it and it may appear in your browser
+            history. Do not type secrets or personal data there.
+          </p>
           <h2>Where data goes</h2>
           <ul>
             <li>
@@ -99,9 +111,11 @@ export default function Privacy() {
           <p>Nothing is sold or shared with advertisers.</p>
           <h2>Stored on your device</h2>
           <p>
-            Only your light or dark theme choice, saved in your browser’s local
-            storage as <code>banger-theme</code> when you use the theme button.
-            It never leaves your device. Clear site data to remove it.
+            Your theme choice and saved library pages stay in this browser’s
+            local storage under <code>banger-theme</code> and{" "}
+            <code>banger-bookmarks</code>. The site does not send your saved
+            list to a server. Remove a bookmark from its page or clear site
+            data to remove both preferences.
           </p>
           <h2>Questions and requests</h2>
           <p>

@@ -1,4 +1,4 @@
-# 19 — Prompt Library 3: Review and Release (P14–P20)
+# 19 - Prompt Library 3: Review and Release (P14–P20)
 
 Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first for how to use these prompts. Each prompt has the same 10 parts: **Role · Objective · Inputs · Context · Operating principles · Execution process · Quality criteria · Deliverables · Failure conditions · Handoff.** Replace `{{…}}` placeholders.
 
@@ -6,7 +6,7 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 
 ---
 
-## P14 — Screenshot-Based Visual QA (builder self-check)
+## P14 - Screenshot-Based Visual QA (builder self-check)
 
 - **Role:** Builder doing a self-inspection before review.
 - **Objective:** Catch obvious visual flaws yourself so official rounds focus on harder issues.
@@ -24,7 +24,7 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 
 ---
 
-## P15 — Accessibility Audit
+## P15 - Accessibility Audit
 
 - **Role:** Accessibility specialist (WCAG 2.2 AA).
 - **Objective:** Find and document every barrier; verify fixes.
@@ -38,7 +38,7 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 
 ---
 
-## P16 — Frontend Code Quality
+## P16 - Frontend Code Quality
 
 - **Role:** Staff frontend engineer reviewer.
 - **Objective:** Ensure the code is maintainable, typed, token-driven and free of hidden fakes.
@@ -52,7 +52,7 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 
 ---
 
-## P17 — Performance Optimisation
+## P17 - Performance Optimisation
 
 - **Role:** Web performance engineer.
 - **Objective:** Make it feel instant; keep Core Web Vitals in the good range.
@@ -66,7 +66,7 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 
 ---
 
-## P18 — Design Consistency Audit
+## P18 - Design Consistency Audit
 
 - **Role:** Design systems auditor.
 - **Objective:** Find drift between screens and between code and the system.
@@ -80,7 +80,7 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 
 ---
 
-## P19 — Final Release Approval
+## P19 - Final Release Approval
 
 - **Role:** Final creative director with release authority.
 - **Objective:** Decide ship / iterate / escalate based on evidence, not optimism.
@@ -94,7 +94,7 @@ Part of the Banger prompt library. Read [08](08_MASTER_PROMPT_LIBRARY.md) first 
 
 ---
 
-## P20 — Retro (self-improving loop)
+## P20 - Retro (self-improving loop)
 
 - **Role:** Design-ops lead responsible for the team getting better every project.
 - **Objective:** Turn this project's experience into reusable knowledge without bloating the instructions.

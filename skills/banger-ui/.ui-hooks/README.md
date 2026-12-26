@@ -9,7 +9,7 @@ called by Claude Code, Codex and Gemini CLI.
 | **pre** | Before a file write, edit or shell command | Stops read-only roles from writing source, and records which UI files the agent touched and roughly how many lines. |
 | **lint** | After each file edit | Flags placeholder text, TODOs, dead links, empty handlers, emoji icons, raw colours outside token files, off-scale sizes, filler words and possible false urgency, **only in the lines that edit added**. |
 | **gate** | When the agent tries to finish (Claude/Codex `Stop`, Gemini `AfterAgent`) | Verified Standard and Full work needs a passing review. A fresh Lean choice records an unverified exit. |
-| **context** | When a session starts | Records the session start without loading project learnings. |
+| **context** | When a session starts | Records the session start without loading project learnings, and says when a newer Banger is out. |
 
 ## What the gate requires
 
@@ -53,15 +53,22 @@ tools): redirects (`>`, `>>`), `tee`, `sed -i`/`perl -i`, `cp`/`mv`/`rm`/`touch`
 write files are all checked. Targets the hook can't resolve (variables, globs) are refused. Shell parsing is best
 effort, not a sandbox.
 
-Only Claude Code tells hooks which agent is running, so this lock works
-there. Codex and Gemini don't pass the agent name to tool hooks; there the role instructions and tool lists are what
-keep the critic read-only.
+Claude Code and Codex name the subagent to tool hooks, so the lock works there. Gemini CLI does not; there the
+critic's tool list, which has no write or shell tools, is what keeps it read-only.
 
 ## Environment and secret files
 
 Banger never reads or touches your environment or secret files. The hooks don't inspect `.env*` files, written
 content for keys, or what you stage and commit; they are UI quality checks, not a security tool. (Configs from older
 installs that still call a `secrets` check get a no-op.)
+
+## Update notice
+
+On a CLI install, session start tells you when a newer Banger release is on npm. It never waits for the network: it
+reads the last answer from `~/.banger/update-check.json` and, at most once a day, refreshes that file in a separate
+background process with one request to the npm registry. It sends no project data. It only informs; nothing is
+updated for you. Turn it off with `BANGER_NO_UPDATE_CHECK=1` or `"updateCheck": false` in `config.json`. It is also
+off when `CI` is set.
 
 ## Failure policy
 

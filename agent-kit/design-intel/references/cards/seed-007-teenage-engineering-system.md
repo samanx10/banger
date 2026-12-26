@@ -1,6 +1,6 @@
 ---
 id: seed-007
-title: Teenage Engineering — product & web
+title: Teenage Engineering - product & web
 source: seed (principle-level summary; re-capture current screens before relying on visual details)
 url: https://teenage.engineering
 primary: typography
@@ -19,7 +19,22 @@ Industrial products and site with bold colour coding, monospace labels and a rig
 4. Proof that maximal can be disciplined.
 
 ## Measurable traits (approximate)
-Not measured yet. This seed card records principles only; capture the live product (`skills/taste-engine.md` §B) before quoting exact sizes, spacing, colours, radius or motion values.
+Measured 2026-12-26 from https://teenage.engineering (home page). Headless Chromium, `en-US`, light colour preference, 1440x900 and 390x844. Values are computed CSS at load and will drift when the page changes.
+
+- Type: custom face reported as `te-20`, light weights (100 and 300). Desktop navigation labels 16px; text scales down to about 10px on mobile.
+- Spacing: the desktop page does not scroll horizontally at 1440px; the mobile page fits 390px.
+- Colour: black page background.
+- Radius / borders: not a recurring trait on this page.
+- Motion: almost no CSS transitions (one computed 0.2s); any scripted or video motion was not measured.
+- Not measured: colour coding on individual product pages and the grid's column widths.
+
+Layout as observed (schematic, not to scale):
+
+```text
+[brand] [icon+label] [icon+label] [icon+label] [icon+label]
++---------------- full-bleed product image ---------------+
++---------------- full-bleed product image ---------------+
+```
 
 ## Transferable principles (what we borrow)
 - A strict grid and label system make bold colour feel rigorous, not chaotic.

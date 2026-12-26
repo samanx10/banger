@@ -134,6 +134,8 @@ export default function Article({
           h2: heading("h2"),
           h3: heading("h3"),
           h4: heading("h4"),
+          // Wide tables scroll sideways on phones, so keyboards need to reach them.
+          table: ({ children }) => <table tabIndex={0}>{children}</table>,
           a: ({ href = "", children }) => (
             <a href={resolve(href, entry, entries)}>{children}</a>
           ),

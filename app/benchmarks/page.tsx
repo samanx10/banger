@@ -22,7 +22,18 @@ type Run = {
   hardFailsFirstRound: number | null;
   usabilityBlockers: number | null;
   verdict: string | null;
+  preference?: string;
+  checks?: { overflowWidths: number[]; browserErrors: number; violations: unknown[] };
 };
+
+function validChecks(value: unknown) {
+  return !!value && typeof value === "object" &&
+    "overflowWidths" in value && Array.isArray(value.overflowWidths) &&
+    value.overflowWidths.every(width => Number.isInteger(width) && width > 0) &&
+    "browserErrors" in value && typeof value.browserErrors === "number" &&
+    Number.isInteger(value.browserErrors) && value.browserErrors >= 0 &&
+    "violations" in value && Array.isArray(value.violations);
+}
 
 function readResults(): { runs: Run[]; error: boolean } {
   const path = join(process.cwd(), "evals/results.json");
@@ -43,7 +54,9 @@ function readResults(): { runs: Run[]; error: boolean } {
       "rounds" in run && (run.rounds === null || typeof run.rounds === "number") &&
       "hardFailsFirstRound" in run && (run.hardFailsFirstRound === null || typeof run.hardFailsFirstRound === "number") &&
       "usabilityBlockers" in run && (run.usabilityBlockers === null || typeof run.usabilityBlockers === "number") &&
-      "verdict" in run && (run.verdict === null || typeof run.verdict === "string"));
+      "verdict" in run && (run.verdict === null || typeof run.verdict === "string") &&
+      (!("preference" in run) || (typeof run.preference === "string" && ["Tie", "Preferred", "Other"].includes(run.preference))) &&
+      (!("checks" in run) || validChecks(run.checks)));
     return { runs, error: runs.length !== data.runs.length };
   } catch {
     return { runs: [], error: true };
@@ -54,6 +67,8 @@ const display = (value: string | number | null) => value === null ? "Pending" : 
 
 export default function Benchmarks() {
   const { runs, error } = readResults();
+  const paired = runs.some(run => run.checks);
+  const hasFinal = runs.some(run => run.finalScore !== null);
   const reviewed = runs.some((run) => run.firstRoundScore !== null || run.finalScore !== null);
   return (
     <Shell>
@@ -63,7 +78,11 @@ export default function Benchmarks() {
         <p className={styles.lead}>
           We want to know whether Banger improves the interfaces coding agents
           build. This page reports measured comparisons when they exist, along
-          with enough detail to judge what the numbers mean.
+          with enough detail to judge what the numbers mean.{" "}
+          <a className="link" href="/showcase/">
+            See screenshots of the demos
+          </a>
+          .
         </p>
 
         <section className={styles.status} aria-labelledby="results-heading">
@@ -76,7 +95,7 @@ export default function Benchmarks() {
             {error
               ? "The results file could not be read completely. We are withholding comparisons until the data is valid."
               : reviewed
-              ? "Recorded run results appear below. A score describes only the listed run and is not an aggregate comparison."
+              ? "Recorded run results appear below. A score describes only the listed run and is not an aggregate comparison. In the 26 December study, baseline sessions also carried a global instruction to use a Banger skill. Their tool logs show none opened it, but they were not clean controls."
               : runs.length
                 ? "Runs have been recorded, but independent review is still pending. No measured comparison is available yet."
                 : "No measured comparison has been published yet. We will show scores and failures here after the first reproducible run."}
@@ -87,18 +106,43 @@ export default function Benchmarks() {
           <section className={styles.section} aria-labelledby="runs-heading">
             <p className={styles.sectionLabel}>Recorded runs</p>
             <h2 id="runs-heading">Run-level evidence</h2>
-            <p>Each row is one run. Pending values have not been reviewed or recorded.</p>
-            <div className={styles.tableScroll}>
+            <p>Each row is one run. A pending value means that check is missing.</p>
+            <div className={styles.tableScroll} tabIndex={0} role="region" aria-label="Run results">
               <table className={styles.table}>
-                <thead><tr><th>Brief</th><th>Condition</th><th>Builder</th><th>Critic</th><th>First round</th><th>Final</th><th>Rounds</th><th>Hard fails</th><th>Usability blockers</th><th>Verdict</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>Brief</th>
+                    <th>Condition</th>
+                    <th>First round</th>
+                    {paired && <>
+                      <th>Preference</th>
+                      <th>Overflow widths</th>
+                      <th>Browser errors</th>
+                      <th>Axe rules flagged</th>
+                    </>}
+                    {hasFinal && <th>Final</th>}
+                    <th>Builder</th>
+                    <th>Critic</th>
+                    <th>Rounds</th>
+                    <th>Hard fails</th>
+                    <th>Usability blockers</th>
+                    <th>Verdict</th>
+                  </tr>
+                </thead>
                 <tbody>{runs.map((run) => (
                   <tr key={run.id}>
                     <td>{run.briefId}<span className={styles.runId}>{run.id}</span></td>
                     <td>{run.variant === "banger" ? "With Banger" : run.variant === "baseline" ? "Baseline" : run.variant}</td>
+                    <td>{display(run.firstRoundScore)}</td>
+                    {paired && <>
+                      <td>{run.preference ?? "Pending"}</td>
+                      <td>{run.checks ? run.checks.overflowWidths.join(", ") || "None" : "Pending"}</td>
+                      <td>{display(run.checks?.browserErrors ?? null)}</td>
+                      <td>{display(run.checks?.violations.length ?? null)}</td>
+                    </>}
+                    {hasFinal && <td>{display(run.finalScore)}</td>}
                     <td>{run.builderModel}</td>
                     <td>{display(run.criticModel)}</td>
-                    <td>{display(run.firstRoundScore)}</td>
-                    <td>{display(run.finalScore)}</td>
                     <td>{display(run.rounds)}</td>
                     <td>{display(run.hardFailsFirstRound)}</td>
                     <td>{display(run.usabilityBlockers)}</td>

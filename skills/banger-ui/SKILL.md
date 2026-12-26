@@ -1,6 +1,6 @@
 ---
 name: banger-ui
-description: Use when asked to build, improve, redesign, or review UI, or when the user says Banger. Route to only the needed kit files.
+description: Use when asked to build, improve, redesign, animate, or review UI, or when the user says Banger. Route to only the needed kit files.
 ---
 
 # Banger

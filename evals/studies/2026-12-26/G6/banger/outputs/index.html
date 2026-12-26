@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio | Research assistant</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242c37;background:#fffefa;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--red:#bc492e;--line:#e3e2dc;--muted:#6b7076}
+button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:7px;padding:8px 10px}button:hover{background:#e9e8e2}button:disabled{opacity:.45;cursor:default}button:focus-visible,textarea:focus-visible{outline:2px solid var(--red)}i{display:inline-block;width:17px;height:17px;flex:none;background:currentColor;mask:var(--icon) center/contain no-repeat}
+body{display:grid;grid-template-columns:238px minmax(0,1fr) clamp(315px,28vw,450px);height:100dvh}aside,main,section{display:flex;flex-direction:column;min-width:0;min-height:0}aside{background:#f6f5f0;border-right:1px solid var(--line);padding:0 15px}header,.row{display:flex;align-items:center;gap:9px}header{height:72px;flex:none;border-bottom:1px solid var(--line);padding:0 24px;justify-content:space-between}aside header{padding:0 9px;border:0;font:bold 29px Georgia;letter-spacing:-1.3px;justify-content:flex-start}.logo{width:28px;height:28px;background:repeating-linear-gradient(115deg,var(--red) 0 5px,transparent 5px 8px);clip-path:polygon(35% 0,100% 0,65% 100%,0% 100%)}
+.primary{background:#253342;color:white}.primary:hover{background:#425160}.outline{border:1px solid #dcdcd5;background:#fffefa;font-weight:500}.label{font-size:11px;font-weight:650;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase;margin:29px 9px 11px}.list{overflow:auto;min-height:0}.list button{width:100%;justify-content:flex-start;text-align:left;gap:10px;padding:10px 11px;margin-bottom:3px}.list .active{background:#e9e8e1;font-weight:600}.clip{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}.doc{color:var(--red);font:bold 10px Arial;border:1px solid #d9907f;border-radius:3px;padding:4px 2px;background:#fff6f2}.small{font-size:12px;color:var(--muted);display:block;font-weight:400}.bottom{margin-top:auto;padding:17px 9px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.bottom b{color:#3c4650}
+main header{font-weight:600}main header button{font-size:13px}#scroll{overflow:auto;flex:1}article,.compose{max-width:760px;width:100%;margin:auto;padding:0 clamp(24px,4vw,66px)}article{padding-top:40px;padding-bottom:26px}h1{font:normal clamp(28px,2.45vw,39px)/1.16 Georgia;letter-spacing:-1px;margin:0 0 24px}.activity{color:#5e696d;font-size:13px;padding:6px 0;justify-content:flex-start}.activity i:first-child{color:var(--red)}.activity i:last-child{width:13px}.trace{background:#f6f5f0;padding:12px 17px;border-radius:8px;font-size:13px;line-height:1.85}.answer{font-size:16px;line-height:1.73;overflow-wrap:anywhere}.answer p{margin:18px 0}.cite{background:#f7e5da;color:#a63f21;font-size:12px;font-weight:650;padding:0;width:21px;height:21px;vertical-align:2px;border-radius:5px;margin-left:5px}.cite:hover,.cite.current{background:var(--red);color:white}.actions{border-top:1px solid var(--line);padding:11px 0;color:#62696f;gap:3px;flex-wrap:wrap;font-size:13px}.actions button{padding:8px}.push{margin-left:auto}.chosen{color:var(--red);background:#f8e8df}.compose{padding-bottom:22px}.box{border:1px solid #d7d6cf;border-radius:14px;background:white;box-shadow:0 3px 12px #2522170a;padding:14px}.box:focus-within{border-color:#9a9d98}textarea{width:100%;resize:vertical;display:block;border:0;background:transparent;outline:none;font-size:15px;line-height:1.6;min-height:54px;padding:0 4px}textarea:focus-visible{outline:none}.box .row{font-size:13px;color:var(--muted)}.send{background:var(--red);color:white;padding:10px}.send:hover{background:#99381f}.editor{border:1px solid var(--line);padding:12px;border-radius:8px;margin:15px 0}
+section{border-left:1px solid var(--line);background:#f1f0eb}section header{font-weight:600;background:#f8f7f3}#source{display:flex;flex-direction:column;flex:1;min-height:0}.source-title{padding:18px 20px}.source-title strong{font-size:14px}.source-title .doc{font-size:11px;padding:7px 4px}.paperwrap{overflow:auto;flex:1;padding:0 20px 18px}.paper{padding:30px 25px;background:#fff;box-shadow:0 1px 5px #201d1517;min-height:100%;font:14px/1.65 Georgia;color:#343639;overflow-wrap:anywhere}.paper .kicker{font:600 10px Arial;letter-spacing:1.6px;color:#777;padding-bottom:13px;border-bottom:1px solid #ddd}.paper h2{font:normal 23px/1.2 Georgia;letter-spacing:-.4px;margin:23px 0 16px}.paper p{margin:14px 0}mark{background:#ffebae;color:inherit;box-decoration-break:clone;padding:2px 0}.paging{justify-content:center;padding:12px;border-top:1px solid #ddd;font-size:13px}.paging button{background:#fff;border:1px solid #ddd}.mobile{display:none}#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:11px 17px;background:#253342;color:white;border-radius:8px;max-width:90%;z-index:5}#notice:empty{display:none}dialog{border:1px solid var(--line);border-radius:12px;padding:24px;color:inherit;width:min(390px,92vw)}dialog::backdrop{background:#13192366}dialog h2{margin:0 0 16px;font:24px Georgia}dialog button{width:100%;justify-content:flex-start}dialog .row button{width:auto}
+@media(max-width:1100px){body{grid-template-columns:205px minmax(0,1fr)}section{display:none}section.open{display:flex;position:fixed;right:0;top:0;bottom:0;width:min(410px,100%);z-index:3;box-shadow:0 0 0 100vw #10152255}.mobile{display:inline-flex}}
+@media(max-width:740px){body{display:flex}main{width:100%}aside{display:none}aside.open{display:flex;position:fixed;inset:0 auto 0 0;width:260px;z-index:4;box-shadow:0 0 0 100vw #10152255}header{padding:0 12px;height:60px}article,.compose{padding-inline:18px}article{padding-top:24px}.answer{font-size:15px}.actions{gap:0}.actions button{padding:7px}.compose{padding-bottom:12px}main header .outline{padding:7px}.hide{display:none}}
+</style>
+<aside id="rail">
+<header><span class="logo"></span>Folio<button class="mobile push" data-act="close" aria-label="Close sidebar">✕</button></header>
+<button class="primary" data-act="new">＋ New question</button>
+<div class="label">Recent questions</div><div class="list" id="history"></div>
+<div class="label row">Sources<button class="push" data-act="upload" aria-label="Upload PDFs">＋</button></div>
+<div class="list" id="library"></div>
+<button class="outline" data-act="upload" style="margin:10px 0 20px">Upload PDFs</button>
+<div class="bottom"><b>Local research demo</b><br>Files stay in this tab. Answers use local passage matching.</div>
+</aside>
+<main>
+<header><div class="row"><button class="mobile" data-act="menu" aria-label="Open sidebar">☰</button><span>Research workspace</span></div><div class="row"><button class="mobile" data-act="preview" aria-label="View sources">▤</button><button class="outline" data-act="export">Export</button></div></header>
+<div id="scroll"><article id="content"></article></div>
+<form id="form" class="compose"><div class="box"><textarea id="query" rows="2" aria-label="Research question" placeholder="Ask a question about your sources…" required></textarea><div class="row"><button type="button" data-act="upload" aria-label="Upload PDFs">Attach</button><button type="button" data-act="scope" id="scope"></button><button class="send push" id="send" aria-label="Send question"></button></div></div></form>
+</main>
+<section id="panel"><header><span>Source preview</span><button class="mobile" data-act="close" aria-label="Close source preview">✕</button></header><div id="source"></div></section>
+<input id="upload" type="file" accept=".pdf,application/pdf" multiple hidden>
+<dialog id="modal"></dialog><div id="notice" role="status"></div>
+<script>
+const $=id=>document.getElementById(id)
+const paths={chat:'M4 4h16v12H9l-5 4Z',up:'M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6',down:'M12 3v13m-5-5 5 5 5-5M4 15v6h16v-6',arrow:'M12 21V3M4 11l8-8 8 8',chev:'M6 9l6 6 6-6',list:'M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13',edit:'M4 16 17 3l4 4L8 20l-5 1ZM14 6l4 4',copy:'M9 8h12v13H9ZM5 16H3V3h12v2',redo:'M20 10a8 8 0 1 0 0 5M20 4v6h-6',good:'M7 10H3v10h4V10l5-8q4 0 2 7h5q3 0 2 4l-2 6q-1 1-3 1H7',bad:'M7 10H3v10h4V10l5-8q4 0 2 7h5q3 0 2 4l-2 6q-1 1-3 1H7',paper:'M8 12l6-6q4-4 6 0 2 3-1 6L10 21Q3 24 3 16L15 3M7 16q0 3 3 0l7-7',book:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',stop:'M6 6h12v12H6Z'}
+function icon(k){
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke="black" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="'+(k==='stop'?'black':'none')+'" d="'+paths[k]+'"/></svg>'
+ return '<i aria-hidden="true" style="--icon:url(data:image/svg+xml;base64,'+btoa(svg)+');'+(k==='bad'?'transform:rotate(180deg)':'')+'"></i>'
+}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(act,k,label='',title=label,cls='')=>'<button class="'+cls+'" data-act="'+act+'" aria-label="'+title+'" title="'+title+'">'+icon(k)+label+'</button>'
+const docs=[
+ ['Urban Tree Canopy.pdf','Urban Forestry Review','Cooling effects of street trees',[
+ 'Trees influence the thermal environment through two main pathways. The relative contribution of each depends on canopy structure, moisture availability and local weather.',
+ 'On clear summer afternoons, shaded pavement was 12°C cooler on average than adjacent pavement exposed to direct sunlight.',
+ 'This difference in surface temperature was greatest between noon and 3 p.m. Air temperatures varied less across the same sites, suggesting that surface readings alone can overstate the cooling experienced by pedestrians.',
+ 'Trees also release water vapor through their leaves. This process, known as transpiration, consumes heat from the surrounding air.'
+ ],8],
+ ['Heat & Public Health.pdf','Climate and Health','Heat exposure in cities',[
+ 'The risk of heat illness rises with sustained exposure to high temperatures, particularly when nights offer little relief.',
+ 'In neighborhoods with fewer trees, residents experienced longer periods of high heat during afternoon walking trips.',
+ 'Shade near bus stops and pedestrian crossings can reduce direct sun exposure while people wait.'
+ ],4],
+ ['Green Infrastructure.pdf','City Planning Journal','Water and canopy performance',[
+ 'The cooling effect of urban vegetation depends in part on the water available to tree roots.',
+ 'During dry periods, trees reduce transpiration to conserve water, limiting their ability to cool the surrounding air.',
+ 'Maintaining a healthy canopy requires sufficient soil volume and irrigation during prolonged drought.'
+ ],6]
+].map(([name,journal,title,lines,index])=>({name,journal,pages:Array.from({length:index},(_,n)=>n===index-1?{title,lines}:{title:n?'Methods and context':'Introduction',lines:[n?'Field observations included both shaded and exposed locations. Measurements were taken at regular intervals during summer.':title+'. This study examines urban heat exposure and the role of vegetation in reducing it.']})}))
+const contexts=[
+ 'Researchers recorded pavement temperatures in paired locations on the same street.',
+ 'The field team measured the share of pavement covered by tree shade at noon.',
+ 'The study compared summer conditions across residential and commercial streets.',
+ 'Direct sun exposure varied with canopy height and the width of the street.',
+ 'Larger tree crowns provided more continuous shade along pedestrian routes.',
+ 'The strongest differences occurred on sunny days with little cloud cover.'
+]
+docs.forEach((doc,d)=>doc.pages.slice(1,-1).forEach((page,i)=>{
+ page.title='Field observations'
+ page.lines=[contexts[i],d===0?'Temperature measurements were taken at adjacent sites to limit differences in local weather.':d===1?'The survey included walking routes between homes and public transit.':'The study recorded changes in soil moisture during summer.']
+}))
+const ref=(d,line)=>({d,p:docs[d].pages.length-1,line})
+const threads=[{
+ q:'How do urban trees reduce heat in cities?',
+ text:'Urban trees cool cities in two ways. Their canopies block direct sunlight, and their leaves release water vapor that draws heat from the surrounding air.[1]\n\n**Shade has the biggest impact on hot surfaces.** On clear summer afternoons, pavement under street trees averaged 12°C cooler than pavement in direct sun.[2] The difference in air temperature was smaller.\n\n**Transpiration depends on water.** During dry periods, trees conserve water by releasing less vapor, so their cooling effect weakens.[3]\n\nFor pedestrians, the most immediate benefit comes from shade along walking routes and at places where people wait, such as bus stops.[4]',
+ refs:[ref(0,3),ref(0,1),ref(2,1),ref(1,2)],used:[0,1,2]
+},{q:'Who is most exposed to urban heat?',text:'People who spend long periods in high heat face greater risk, especially when nights stay warm.[1] Residents of neighborhoods with fewer trees experienced longer stretches of high heat on afternoon walks.[2]',refs:[ref(1,0),ref(1,1)],used:[1]},{q:'How does drought affect cooling?',text:'During dry periods, trees reduce transpiration to conserve water, limiting their ability to cool the surrounding air.[1] Adequate soil volume and irrigation help sustain the canopy through drought.[2]',refs:[ref(2,1),ref(2,2)],used:[2]}]
+let item=threads[0],selection=[0,1,2],view=item.refs[1],timer,editing=false,details=false,feedbackTimer
+function notice(s){$('notice').textContent=s;clearTimeout(feedbackTimer);feedbackTimer=setTimeout(()=>$('notice').textContent='',3800)}
+function close(){ $('panel').classList.remove('open');$('rail').classList.remove('open');$('modal').close()}
+function preview(v,open=true){
+ view=v
+ const doc=docs[v.d],page=doc.pages[v.p]
+ $('source').innerHTML='<div class="source-title row"><span class="doc">PDF</span><div><strong>'+esc(doc.name)+'</strong><span class="small">Page '+(v.p+1)+' of '+doc.pages.length+'</span></div></div><div class="paperwrap"><div class="paper"><div class="kicker">'+esc(doc.journal.toUpperCase())+'</div><h2>'+esc(page.title)+'</h2>'+page.lines.map((line,n)=>'<p>'+(n===v.line?'<mark>'+esc(line)+'</mark>':esc(line))+'</p>').join('')+'</div></div><div class="row paging"><button data-act="prev" aria-label="Previous page" '+(v.p===0?'disabled':'')+'>‹</button> Page '+(v.p+1)+' / '+doc.pages.length+' <button data-act="next" aria-label="Next page" '+(v.p+1===doc.pages.length?'disabled':'')+'>›</button></div>'
+ if(open){close();$('panel').classList.add('open')}
+ $('source').querySelector('mark')?.scrollIntoView({block:'nearest'})
+ document.querySelectorAll('.cite').forEach(b=>b.classList.toggle('current',item.refs[Number(b.dataset.act.slice(1))]===view))
+}
+function list(){
+ $('history').innerHTML=threads.map((t,n)=>'<button data-act="h'+n+'" class="'+(t===item?'active':'')+'" title="'+esc(t.q)+'">'+icon('chat')+'<span class="clip">'+esc(t.q)+'</span></button>').join('')
+ $('library').innerHTML=docs.map((d,n)=>'<button data-act="d'+n+'"><span class="doc">PDF</span><span class="clip">'+esc(d.name)+'<span class="small">'+d.pages.length+' pages</span></span></button>').join('')
+ $('scope').innerHTML=icon('book')+selection.length+' sources '+icon('chev')
+}
+function format(text){
+ return esc(text).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\[(\d+)\]/g,(s,n)=>{
+ const v=item.refs[n-1]
+ return v?'<button class="cite '+(v===view?'current':'')+'" data-act="c'+(n-1)+'" title="'+esc(docs[v.d].name)+' · p. '+(v.p+1)+'" aria-label="Citation '+n+'">'+n+'</button>':s
+ }).split('\n\n').map(p=>'<p>'+p.replaceAll('\n','<br>')+'</p>').join('')
+}
+function render(){
+ list()
+ $('send').innerHTML=icon(timer?'stop':'arrow')
+ $('send').ariaLabel=timer?'Stop generating':'Send question'
+ $('query').disabled=!!timer||editing
+ $('send').disabled=editing
+ document.querySelector('[data-act=export]').disabled=!item||!!timer||editing
+ if(!item){$('content').innerHTML='<h1>What would you like to know?</h1><p>Ask about your selected PDFs, or upload new sources.</p>';return}
+ const trace=item.used.map(n=>esc(docs[n].name)).join(', ')
+ $('content').innerHTML='<h1>'+esc(item.q)+'</h1><button class="activity" data-act="trace" aria-expanded="'+details+'">'+icon('list')+(timer?'Writing answer…':'Reviewed '+item.used.length+' sources · '+item.refs.length+' citations')+icon('chev')+'</button>'+(details?'<div class="trace">'+(item.demo?'Loaded a sample synthesis from ':'Searched for question terms in ')+trace+'.<br>'+item.refs.map((v,n)=>'<button data-act="c'+n+'">['+(n+1)+'] '+esc(docs[v.d].name)+' · p. '+(v.p+1)+'</button>').join('<br>')+(item.edited?'<br>Edited by you.':'')+'</div>':'')+
+ (editing?'<textarea class="editor" rows="12" id="edit" aria-label="Edit answer">'+esc(item.text)+'</textarea><div class="row"><button class="primary" data-act="save">Save changes</button><button data-act="cancel">Cancel</button></div>':'<div class="answer" id="answer">'+format(item.text)+'</div>'+(timer?'<button class="outline" data-act="stop">Stop generating</button>':'<div class="actions row">'+btn('copy','copy','Copy')+btn('edit','edit','Edit')+btn('regen','redo','Regenerate')+btn('good','good','','Helpful','push '+(item.vote==='good'?'chosen':''))+btn('bad','bad','','Not helpful',item.vote==='bad'?'chosen':'')+'</div>'))
+}
+threads.forEach(t=>t.demo=true)
+function stop(){clearInterval(timer);timer=null;render()}
+function words(s){return s.toLowerCase().match(/[\p{L}\d]{3,}/gu)?.filter(w=>!['the','and','what','how','does','are','from','with','that','this','about','can','for','why','was','have','were','which'].includes(w))||[]}
+function generate(q,round=0){
+ const keys=new Set(words(q)),hits=[]
+ selection.forEach(d=>docs[d].pages.forEach((page,p)=>page.lines.forEach((s,line)=>{
+ const score=words(s).filter(w=>keys.has(w)).length+(p===docs[d].pages.length-1?0.1:0)
+ if(score>=1&&s!=='No readable text on this page.')hits.push({d,p,line,s,score})
+ })))
+ hits.sort((a,b)=>b.score-a.score)
+ const refs=hits.filter((v,i)=>hits.findIndex(h=>h.s===v.s)===i).slice(0,3)
+ if(round%2)refs.reverse()
+ if(round&&refs.length===1){
+ const alternative=hits.find(h=>h.s!==refs[0].s)
+ if(alternative)refs.push(alternative)
+ }
+ const result=refs.length?refs.map((v,n)=>v.s+'['+(n+1)+']').join('\n\n'):'I couldn’t find a matching passage. Try a term that appears in the PDF or select another source.'
+ item={q,refs,text:'',used:[...selection],round}
+ threads.unshift(item)
+ details=false
+ if(refs.length)preview(refs[0],false)
+ let n=0
+ timer=setInterval(()=>{
+ n=Math.min(result.length,n+5)
+ item.text=result.slice(0,n)
+ $('answer').innerHTML=format(item.text)
+ if(n===result.length)stop()
+ },35)
+ render()
+ $('scroll').scrollTop=0
+}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ if(timer)return stop()
+ const q=$('query').value.trim()
+ if(!q||!selection.length)return notice('Enter a question and select a source.')
+ $('query').value=''
+ generate(q)
+}
+$('query').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('form').requestSubmit()}}
+function output(){
+ return item.q+'\n\n'+item.text.replaceAll('**','')+'\n\n'+item.refs.map((v,n)=>'['+(n+1)+'] '+docs[v.d].name+', p. '+(v.p+1)).join('\n')
+}
+function modal(title,html){$('modal').innerHTML='<div class="row"><h2>'+title+'</h2><button class="push" data-act="close" aria-label="Close dialog">✕</button></div>'+html;$('modal').showModal()}
+document.onclick=async e=>{
+ const a=e.target.closest('button')?.dataset.act
+ if(!a)return
+ const n=Number(a.slice(1))
+ if(a==='close')return close()
+ if(a==='menu')return $('rail').classList.add('open')
+ if(a==='preview')return preview(view)
+ if(a==='upload')return $('upload').click()
+ if(a==='prev'||a==='next')return preview({d:view.d,p:view.p+(a==='prev'?-1:1)})
+ if(a[0]==='c'&&Number.isInteger(n))return preview(item.refs[n])
+ if(a[0]==='d'&&Number.isInteger(n))return preview({d:n,p:0})
+ if(a==='scope')return modal('Sources for your next question',docs.map((d,i)=>'<label style="display:block;padding:8px"><input type="checkbox" value="'+i+'" '+(selection.includes(i)?'checked':'')+'> '+esc(d.name)+'</label>').join('')+'<button class="primary" data-act="apply">Apply</button>')
+ if(a==='apply'){
+ const ids=[...$('modal').querySelectorAll('input:checked')].map(x=>+x.value)
+ if(!ids.length)return notice('Choose at least one PDF.')
+ selection=ids;close();return list()
+ }
+ if(a==='export')return modal('Export answer','<button data-act="txt">Plain text (.txt)</button><button data-act="md">Markdown (.md)</button><button data-act="print">Print or save as PDF</button>')
+ if(['txt','md','print'].includes(a)){
+ close()
+ if(a==='print'){
+ const notes=document.createElement('div')
+ notes.textContent=output().slice(output().lastIndexOf('\n\n'))
+ notes.style.whiteSpace='pre-wrap'
+ $('content').append(notes)
+ window.print()
+ notes.remove()
+ return
+ }
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([a==='md'?'# '+item.q+'\n\n'+item.text+output().slice(output().lastIndexOf('\n\n')):output()],{type:'text/plain'}))
+ link.download='research-answer.'+a;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);return
+ }
+ if(a==='copy'){
+ try{await navigator.clipboard.writeText(output());notice('Answer and citations copied.')}catch{modal('Copy answer','<textarea rows="12" readonly>'+esc(output())+'</textarea>');$('modal').querySelector('textarea').select()}
+ return
+ }
+ if(a==='stop')return stop()
+ if(a==='new'||(a[0]==='h'&&Number.isInteger(n))){
+ stop();close();editing=details=false;item=a==='new'?null:threads[n]
+ if(item?.refs.length)preview(item.refs[0],false)
+ render();$('scroll').scrollTop=0;if(!item)$('query').focus();return
+ }
+ if(a==='regen'){
+ selection=item.used
+ return generate(item.q,(item.round||0)+1)
+ }
+ if(a==='edit')editing=true
+ if(a==='cancel')editing=false
+ if(a==='save'){
+ const text=$('edit').value.trim()
+ if(!text||[...text.matchAll(/\[(\d+)\]/g)].some(m=>!item.refs[m[1]-1]))return notice('Enter an answer and use existing citation numbers.')
+ item.text=text;item.edited=true;editing=false
+ }
+ if(a==='trace')details=!details
+ if(a==='good'||a==='bad'){item.vote=item.vote===a?null:a;notice(item.vote?'Feedback saved in this tab.':'Feedback removed.')}
+ render()
+}
+function decodeToken(s){
+ if(s.startsWith('<')){
+ const hex=s.slice(1,-1).replace(/\s/g,'')
+ return new TextDecoder('windows-1252').decode(Uint8Array.from(hex.match(/../g)||[],x=>parseInt(x,16)))
+ }
+ return s.slice(1,-1).replace(/\\([0-7]{1,3}|.)/g,(_,c)=>/^[0-7]/.test(c)?String.fromCharCode(parseInt(c,8)):({n:'\n',r:'\r',t:'\t'}[c]||c))
+}
+function extract(stream){
+ const tokens=stream.match(/\((?:\\[\s\S]|[^\\()])*\)|<[0-9a-fA-F\s]+>|\[|\]|[^\s\[\]()<>]+/g)||[]
+ let parts=[],content='',inside=false
+ for(const t of tokens){
+ if(t==='BT')inside=true
+ if(!inside)continue
+ if(t==='ET'){inside=false;content+='\n'}
+ if(t.startsWith('(')||t.startsWith('<'))parts.push(decodeToken(t))
+ if(t==='Tj'||t==='TJ'||t==="'"||t==='"'){
+ content+=parts.join('')+' '
+ parts=[]
+ }
+ }
+ return content.replace(/\s+/g,' ').trim()
+}
+async function pdf(file){
+ const bytes=new Uint8Array(await file.arrayBuffer())
+ const decoder=new TextDecoder('windows-1252')
+ const raw=decoder.decode(bytes)
+ if(!raw.startsWith('%PDF-')||/\/Encrypt\b/.test(raw))throw Error()
+ const objects=new Map()
+ for(const m of raw.matchAll(/(\d+)\s+\d+\s+obj\b([\s\S]*?)endobj/g)){
+ objects.set(m[1],{body:m[2],at:m.index+m[0].indexOf(m[2])})
+ }
+ const pages=[]
+ for(const {body} of objects.values()){
+ if(!/\/Type\s*\/Page\b/.test(body))continue
+ const content=body.match(/\/Contents\s*(\[[^\]]*\]|\d+\s+\d+\s+R)/)?.[1]||''
+ let text=''
+ for(const ref of content.matchAll(/(\d+)\s+\d+\s+R/g)){
+ const obj=objects.get(ref[1])
+ if(!obj)continue
+ const start=obj.body.match(/stream\r?\n/)
+ if(!start)continue
+ const pos=start.index+start[0].length
+ const end=obj.body.indexOf('endstream',pos)
+ let data=bytes.slice(obj.at+pos,obj.at+end)
+ if(/\/FlateDecode/.test(obj.body.slice(0,pos))){
+ const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate'))
+ data=new Uint8Array(await new Response(stream).arrayBuffer())
+ }
+ text+=extract(decoder.decode(data))+' '
+ }
+ const lines=text.trim().split(/(?<=[.!?])\s+/).filter(Boolean)
+ pages.push({title:'Page '+(pages.length+1),lines:lines.length?lines:['No readable text on this page.']})
+ }
+ if(!pages.some(p=>p.lines.some(s=>s.length>12&&s!=='No readable text on this page.'&&/[a-z]{3}/i.test(s))))throw Error()
+ return {name:file.name,journal:'Uploaded PDF',pages}
+}
+$('upload').onchange=async e=>{
+ const files=[...e.target.files]
+ e.target.value=''
+ const added=[],failed=[]
+ for(const f of files){
+ try{const d=await pdf(f);added.push(docs.push(d)-1)}catch{failed.push(f.name)}
+ }
+ if(added.length){
+ stop();editing=false;item=null;selection=added;close();render();preview({d:added[0],p:0},false);$('query').focus()
+ }
+ notice(failed.length?'Could not read '+failed.join(', ')+'. Try a simple text PDF.':added.length+' PDFs selected.')
+}
+document.querySelector('[data-act=export]').innerHTML=icon('down')+'Export'
+document.querySelector('[data-act=upload].outline').innerHTML=icon('up')+'Upload PDFs'
+document.querySelector('.box [data-act=upload]').innerHTML=icon('paper')
+render();preview(view,false)
+</script>
+<style>
+@media print{body,main,#scroll{display:block;height:auto;overflow:visible}aside,section,header,.compose,.activity,.actions,.trace,#notice{display:none!important}article{padding:0}.cite{border:1px solid #aaa}}
+</style>
+</html>

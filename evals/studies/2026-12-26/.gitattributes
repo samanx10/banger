@@ -1,0 +1,5 @@
+# Preserve captured files byte-for-byte, including the rubric's final blank line.
+*/review/rubric.md -text -whitespace
+protocol.md -text -whitespace
+*.pdf binary
+*.gz binary

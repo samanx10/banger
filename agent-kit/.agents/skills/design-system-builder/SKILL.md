@@ -21,7 +21,7 @@ Adopt mode needs no creative direction file; it unlocks the Standard track.
 ## Create mode inputs (reject the hand-off if missing)
 `design/04-creative-direction.md` (personality, never-word, density, type & colour direction, motion character, signature element) and `design/02-ux-architecture.md`.
 
-## Create mode steps (in order — each decision cites the direction)
+## Create mode steps (in order - each decision cites the direction)
 1. **Typography:** ≤ 2 families + optional mono, each with a role. Inter/Roboto/Arial/system-ui/Space Grotesk only with a written reason. Ratio by density (dense 1.125–1.2, balanced 1.2–1.25, marketing 1.25–1.5). 7–9 named steps with size/line-height/weight/tracking. Weights by role only. Tabular numerals for data; `text-wrap: balance` headings, `pretty` paragraphs; body measure 45–80ch.
 2. **Colour (OKLCH):** tinted neutral ramp (11–12 steps), one accent ramp, semantic ramps (success/warning/danger/info), data-viz palette if charts. Semantic roles: bg, bg-subtle, surface, surface-raised, overlay, text, text-muted, text-subtle, text-inverse, text-on-accent, border, border-strong, focus-ring, accent(+hover/active/subtle), status(+subtle/text). Dark mode = role re-mapping. **Contrast table** for every text/bg pair: ≥ 4.5:1 body, ≥ 3:1 large text & UI boundaries.
 3. **Spacing:** 4px base scale `0,4,8,12,16,20,24,32,40,48,64,80,96,128`. Inside-group < between-group.

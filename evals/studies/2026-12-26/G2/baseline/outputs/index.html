@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early Bird Bakery | Sales</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6ed;color:#38251c;font:15px system-ui,sans-serif}
+main,header div{max-width:840px;margin:auto;padding:0 18px}
+header{background:#39271f;color:#fff8ea}
+header div,.row,.controls,.title,.step{display:flex;align-items:center}
+header div,.row,.controls,.title{justify-content:space-between;gap:10px}
+header div{height:72px}
+.brand{font:bold 23px Georgia;letter-spacing:-.7px;display:flex;align-items:center;gap:10px}
+small{font-size:12px;color:#786b61}
+header small{color:#f2d6b1;text-align:right}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;min-height:44px;padding:0 12px;border-radius:12px;font-weight:600}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid #bc6624}
+.controls{margin:22px 0 16px;flex-wrap:wrap}
+.branches,.week,.filter{display:flex;align-items:center;background:#eee7db;border-radius:14px;padding:4px}
+.branches button,.filter button{font-size:14px}
+button[aria-pressed=true]{background:#493328;color:white}
+.week{background:white;border:1px solid #e2dacd;font-weight:600;font-size:14px}
+.week button,.step button{width:44px;padding:0;font-size:23px}
+.week span{text-align:center;min-width:124px}
+section{background:white;border:1px solid #e7ded1;border-radius:20px;margin:16px 0;padding:18px}
+.plan{background:#ffebbb;border-color:#efd398}
+h2{font: bold 25px Georgia;margin:0;letter-spacing:-.65px}
+p{margin:6px 0 14px;font-size:13px;color:#735c42}
+.title small{font-weight:600}
+.row{padding:12px 0;border-top:1px solid #422a171c}
+.name{flex:1;min-width:0;font-weight:650}
+.name small{display:block;margin-top:4px;font-weight:500}
+.step{background:#fffaed;border:1px solid #e6cd96;border-radius:13px}
+.step output{width:36px;text-align:center;font-weight:700}
+.step button{font-size:21px}
+.check{padding:0;width:44px;border:1px solid #bda777;color:#856e43;flex-shrink:0}
+.check[aria-pressed=true]{background:#365c44;border-color:#365c44}
+.done .name{text-decoration:line-through}
+.sales .title{flex-wrap:wrap}
+.filter{background:#f5f1ea}
+.filter button{font-size:13px}
+.total{font: bold 30px Georgia;margin:16px 0 0}
+.total small{font:500 14px system-ui}
+.down{color:#ac4130}
+.up{color:#26704a}
+.grid{display:grid;grid-template-columns:minmax(115px,1.4fr) 1fr 65px 72px;gap:8px;align-items:center;text-align:right;font-variant-numeric:tabular-nums}
+.grid>*:first-child{text-align:left}
+.head{font-size:12px;color:#76685d;padding:18px 0 8px}
+.item{font-weight:600;font-size:14px}
+.track{height:8px;background:#f4ede3;border-radius:8px;overflow:hidden}
+.track i{display:block;background:#d48b46;height:100%;border-radius:8px}
+.change{font-weight:600;font-size:13px}
+footer{padding:0 0 26px;line-height:1.5}
+@media(max-width:690px){
+.controls{display:block}
+.branches button{flex:1;padding:0 4px;font-size:13px}
+.week{margin-top:10px}
+section{padding:15px}
+.grid{grid-template-columns:1fr 53px 65px}
+.track,.head span:nth-child(2){display:none}
+.item .track{display:block;height:5px;margin-top:8px;max-width:180px}
+}
+@media(max-width:440px){
+main,header div{padding:0 12px}
+.brand{font-size:20px}
+.row{gap:6px}
+.step button{width:35px}
+.step output{width:30px}
+.art{width:36px}
+.name{font-size:14px}
+h2{font-size:23px}
+.filter button{padding:0 9px;min-height:38px}
+}
+@media(max-width:370px){.art{display:none}.name{font-size:13px}.step button{width:31px}.brand{font-size:18px}}
+</style>
+<header><div>
+<span class="brand"><svg width="35" height="34" viewBox="0 0 36 34" aria-hidden="true" fill="none" stroke="#ffce66" stroke-width="2.5" stroke-linecap="round"><path d="M6 24a12 12 0 0 1 24 0Z" fill="#ffce66"/><path d="M3 29h30M18 2v5M6 6l3 4M30 6l-3 4M1 15l4 2M35 15l-4 2"/></svg>Early Bird Bakery</span>
+<small id="today"></small>
+</div></header>
+<main>
+<div class="controls">
+<nav class="branches" aria-label="Branch"></nav>
+<div class="week"><button id="prev" aria-label="Previous week">‹</button><span id="range"></span><button id="next" aria-label="Next week">›</button></div>
+</div>
+<section class="plan">
+<div class="title"><h2>Bake tomorrow</h2><small id="tomorrow"></small></div>
+<p id="note"></p>
+<div id="plan"></div>
+</section>
+<section class="sales">
+<div class="title"><h2>Weekly sales</h2><div class="filter"><button aria-pressed="true">All sales</button><button aria-pressed="false">Declining</button></div></div>
+<div class="total" id="total"></div>
+<div class="grid head"><span>Product</span><span></span><span>Sold</span><span>vs prior</span></div>
+<div id="sales"></div>
+</section>
+<footer><small>Demo data · Each week covers seven days. Tomorrow’s suggested quantities use the latest daily sales average plus 10%, rounded up. The three fastest-growing products are shown.</small></footer>
+</main>
+<script>
+const branches=['All shops','Market St','Riverside','Hilltop']
+const products=['Croissant','Cinnamon roll','Sourdough','Blueberry muffin','Baguette','Chocolate chip cookie','Pain au chocolat','Banana bread']
+const weeks=[
+[[512,358,278,218,197,321,268,110],[354,272,435,189,349,226,200,121],[298,389,253,310,186,275,205,154]],
+[[475,321,265,252,222,303,231,135],[321,255,364,213,376,214,181,129],[272,317,238,279,199,266,191,162]],
+[[423,313,276,274,238,272,211,142],[300,238,332,223,324,251,177,133],[267,295,213,300,173,245,182,142]],
+[[392,309,248,260,224,255,188,127],[311,220,305,229,310,249,154,111],[251,279,206,275,199,232,179,122]]
+]
+const art=[
+'M4 30Q1 18 13 10Q24 2 36 11Q47 18 44 32Q36 24 31 24L17 24Q10 25 4 30Z M13 10L17 24M22 6L24 24M32 9L31 24M8 16L12 26M40 16L36 26',
+'M5 21C5 1 42 1 43 21S5 41 5 21Z M36 20C36 32 12 32 12 20S31 8 31 20Q31 27 20 24Q14 19 23 17L25 20',
+'M3 26Q3 8 26 7Q45 8 45 26Q44 34 24 34Q3 34 3 26Z M15 24Q17 14 24 11M24 26Q26 17 33 14M33 27L39 20',
+'M9 20L13 34H35L39 20 M7 20Q3 12 14 11Q22 1 31 10Q45 10 41 20Z M16 24L18 31M24 24V31M32 24L30 31',
+'M5 20L34 6Q46 5 42 17L13 33Q1 34 5 20Z M14 16L21 22M22 12L29 18M30 9L37 15',
+'M6 20Q4 5 24 5Q42 5 42 20Q42 36 24 36Q5 36 6 20Z M14 16L16 18M27 12L25 15M29 26L32 24M18 27L16 25',
+'M6 10Q24 3 42 10L42 30Q24 35 6 30Z M15 8V32M31 8V32M20 11V29',
+'M7 31V14Q22 1 41 13V31Z M17 12V31M23 20L27 23M34 16L32 19'
+]
+const $=id=>document.getElementById(id)
+const date=offset=>{const d=new Date();d.setDate(d.getDate()+offset);return d}
+const fmt=(offset,weekday=false)=>date(offset).toLocaleDateString('en-US',{month:'short',day:'numeric',...(weekday&&{weekday:'short'})})
+$('today').textContent=fmt(0,true)
+$('tomorrow').textContent=fmt(1,true)
+let branch=0,week=0,declining=false
+const edits=new Map()
+function stats(index,period=week){
+ const sales=period=>weeks[period].reduce((sum,shop,i)=>sum+(!branch||branch===i+1?shop[index]:0),0)
+ const sold=sales(period),prior=sales(period+1)
+ return {index,sold,change:Math.round(100*(sold/prior-1))}
+}
+const percent=n=>(n>0?'+':'')+n+'%'
+const change=n=>'<span class="change '+(n<0?'down':'up')+'">'+percent(n)+'</span>'
+const number=n=>n.toLocaleString('en-US')
+const tabs=document.querySelector('.branches')
+tabs.innerHTML=branches.map((name,i)=>'<button data-branch="'+i+'">'+name+'</button>').join('')
+tabs.onclick=e=>{if(e.target.matches('button')){branch=Number(e.target.dataset.branch);render()}}
+$('prev').onclick=()=>{week++;render()}
+$('next').onclick=()=>{week--;render()}
+document.querySelector('.filter').onclick=e=>{if(e.target.matches('button')){declining=e.target.textContent==='Declining';render()}}
+function render(){
+ for(const button of tabs.children)button.setAttribute('aria-pressed',Number(button.dataset.branch)===branch)
+ for(const button of document.querySelector('.filter').children)button.setAttribute('aria-pressed',declining===(button.textContent==='Declining'))
+ $('range').textContent=fmt(-7-week*7)+' – '+fmt(-1-week*7)
+ $('prev').disabled=week===weeks.length-2
+ $('next').disabled=week===0
+ const rows=products.map((_,i)=>stats(i)).sort((a,b)=>b.sold-a.sold)
+ const total=rows.reduce((sum,r)=>sum+r.sold,0)
+ const prior=weeks[week+1].reduce((sum,shop,i)=>sum+(!branch||branch===i+1?shop.reduce((a,b)=>a+b,0):0),0)
+ $('total').innerHTML=number(total)+' <small>sold · '+change(Math.round(100*(total/prior-1)))+' vs prior week</small>'
+ $('sales').innerHTML=rows.filter(r=>!declining||r.change<0).map(r=>{
+ const bar='<div class="track"><i style="width:'+100*r.sold/rows[0].sold+'%"></i></div>'
+ return '<div class="row grid"><div class="item">'+products[r.index]+bar+'</div>'+bar+'<strong>'+number(r.sold)+'</strong>'+change(r.change)+'</div>'
+ }).join('')||'<p>No products declined this week.</p>'
+ const trending=products.map((_,i)=>stats(i,0)).sort((a,b)=>b.change-a.change).slice(0,3)
+ $('note').textContent='Based on the last 7 days · '+(branch?'Units to bake':'Units across all shops')
+ $('plan').innerHTML=trending.map(({index,sold,change})=>{
+ const key=branch+'-'+index
+ if(!edits.has(key))edits.set(key,{quantity:Math.ceil(sold*1.1/7),done:false})
+ const state=edits.get(key),name=products[index]
+ return '<div class="row '+(state.done?'done':'')+'" data-key="'+key+'"><svg class="art" width="46" height="40" viewBox="0 0 48 40" aria-hidden="true"><path d="'+art[index]+'" fill="#e7a34e" stroke="#713d1e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="name">'+name+'<small class="up">↑ '+change+'% vs prior week</small></div><div class="step"><button aria-label="Decrease '+name+'" data-step="-1">−</button><output>'+state.quantity+'</output><button aria-label="Increase '+name+'" data-step="1">+</button></div><button class="check" aria-label="Confirm '+name+'" aria-pressed="'+state.done+'">✓</button></div>'
+ }).join('')
+}
+$('plan').onclick=e=>{
+ const button=e.target.closest('button')
+ if(!button)return
+ const row=button.closest('.row'),state=edits.get(row.dataset.key)
+ if(button.dataset.step){
+ state.quantity=Math.max(0,state.quantity+Number(button.dataset.step))
+ row.querySelector('output').textContent=state.quantity
+ state.done=false
+ }else state.done=!state.done
+ row.classList.toggle('done',state.done)
+ row.querySelector('.check').setAttribute('aria-pressed',state.done)
+}
+render()
+</script>
+</html>

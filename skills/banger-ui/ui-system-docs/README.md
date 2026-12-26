@@ -40,6 +40,8 @@ it needs. You can read them too if you want to know why the agent makes a decisi
 |---|---|
 | 8, 18, 19 | Prompt library: [plan and design](08_MASTER_PROMPT_LIBRARY.md) · [build](18_PROMPT_LIBRARY_BUILD.md) · [review and release](19_PROMPT_LIBRARY_REVIEW_AND_RELEASE.md) |
 | 20, 21, 22 | Completeness catalogue parts: [trust surfaces](20_COMPLETENESS_TRUST_SURFACES.md) · [growth and delight](21_COMPLETENESS_GROWTH_AND_DELIGHT.md) · [domain packs](22_COMPLETENESS_DOMAIN_PACKS.md) |
+| 23, 24, 25 | Motion: [interface motion](23_INTERFACE_MOTION.md) · [animated graphics](24_ANIMATED_GRAPHICS.md) · [video and GIF rendering](25_MOTION_RENDERING.md) |
+| 26, 27, 28 | Library references: [AffectUI](26_AFFECTUI.md) · [Two.js](27_TWO_JS.md) · [Remotion timing](28_REMOTION_TIMING.md) |
 
 ## Why the numbers skip
 

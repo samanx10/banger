@@ -1,0 +1,172 @@
+{
+  "reviewer": "GPT-6 (independent model review)",
+  "independent": true,
+  "preference": "A",
+  "rationale": "A sets accurate expectations with Preview plan labels and puts privacy evidence before pricing. B has stronger typography and a useful annual comparison, but Start free leads to a sample dashboard rather than registration.",
+  "A": {
+    "taskCompleted": true,
+    "blockers": [],
+    "hardFails": [],
+    "rationale": "Both plans are easy to compare. Business preview showed the $9 terms at 375px. At 1440px Escape closed Free preview and the data FAQ expanded.",
+    "scores": [
+      {
+        "name": "Visual hierarchy",
+        "score": 9,
+        "evidence": "1440px headline, chart and pricing link form a clear reading sequence."
+      },
+      {
+        "name": "Typography",
+        "score": 8,
+        "evidence": "375px headline wraps into two balanced lines. Chart ticks are small."
+      },
+      {
+        "name": "Layout & composition",
+        "score": 8,
+        "evidence": "1440px dashboard balances the headline and three benefits lead into paired cards."
+      },
+      {
+        "name": "Spacing & proportions",
+        "score": 8,
+        "evidence": "1440px plan features and buttons align precisely across columns."
+      },
+      {
+        "name": "Colour & contrast",
+        "score": 8,
+        "evidence": "375px teal marks active metrics and primary actions against pale mint."
+      },
+      {
+        "name": "Design consistency",
+        "score": 8,
+        "evidence": "375px preview repeats the card radius, type and solid button."
+      },
+      {
+        "name": "UX & usability",
+        "score": 8,
+        "evidence": "375px See pricing leads directly to plan previews. Preview repeats the card details."
+      },
+      {
+        "name": "Interaction quality (states, feedback)",
+        "score": 7,
+        "evidence": "1440px Escape dismisses the dialog and the FAQ marker turns down."
+      },
+      {
+        "name": "Motion quality",
+        "score": 5,
+        "evidence": "1440px FAQ visibly expands. Timing and reduced motion untested."
+      },
+      {
+        "name": "Responsive behaviour",
+        "score": 8,
+        "evidence": "375px navigation moves to its own row and both chart lists fit. No reported overflow."
+      },
+      {
+        "name": "Accessibility",
+        "score": 7,
+        "evidence": "1440px Escape worked and checks report no violations. Full keyboard flow and screen reader untested."
+      },
+      {
+        "name": "Technical quality",
+        "score": 6,
+        "evidence": "Both widths rendered without reported browser errors. Component structure, tokens and typing untested."
+      },
+      {
+        "name": "Performance",
+        "score": 5,
+        "evidence": "Both widths loaded and responded to clicks. Web Vitals, layout shift and budgets untested."
+      },
+      {
+        "name": "Content quality",
+        "score": 9,
+        "evidence": "1440px FAQ specifies query stripping and IP disposal. Plan labels clearly promise previews."
+      },
+      {
+        "name": "Originality & product personality",
+        "score": 7,
+        "evidence": "1440px Baker & Co. menu and visit paths make the familiar dashboard specific."
+      }
+    ]
+  },
+  "B": {
+    "taskCompleted": true,
+    "blockers": [],
+    "hardFails": [],
+    "rationale": "Yearly showed $10 per month and $120 billed yearly at 375px. Choose Business opened a preview. At 1440px Start free accepted example.org and updated the sample dashboard.",
+    "scores": [
+      {
+        "name": "Visual hierarchy",
+        "score": 8,
+        "evidence": "1440px italic privacy and large price figures stand out. Three free actions compete."
+      },
+      {
+        "name": "Typography",
+        "score": 9,
+        "evidence": "375px serif headline breaks neatly around italic privacy. Sans figures scan well."
+      },
+      {
+        "name": "Layout & composition",
+        "score": 8,
+        "evidence": "1440px paired cards and split privacy section use the width well."
+      },
+      {
+        "name": "Spacing & proportions",
+        "score": 7,
+        "evidence": "375px card padding is consistent but Sample data touches the rounded edge."
+      },
+      {
+        "name": "Colour & contrast",
+        "score": 8,
+        "evidence": "1440px dark green buttons and pale chart fills distinguish action from data."
+      },
+      {
+        "name": "Design consistency",
+        "score": 8,
+        "evidence": "375px modal repeats the card styling and button treatment."
+      },
+      {
+        "name": "UX & usability",
+        "score": 7,
+        "evidence": "375px billing switch clarifies cost. Start free implies registration before revealing a demo."
+      },
+      {
+        "name": "Interaction quality (states, feedback)",
+        "score": 8,
+        "evidence": "1440px submitted domain replaced the sample name. Annual pricing updated at 375px."
+      },
+      {
+        "name": "Motion quality",
+        "score": 5,
+        "evidence": "375px modal appears over a dimmed page. Timing and reduced motion untested."
+      },
+      {
+        "name": "Responsive behaviour",
+        "score": 7,
+        "evidence": "375px pricing stacks cleanly but Privacy drops from navigation and the sample label crowds the corner. No reported overflow."
+      },
+      {
+        "name": "Accessibility",
+        "score": 6,
+        "evidence": "375px address field has a visible label. Checks flag one heading-order issue. Keyboard and screen reader untested."
+      },
+      {
+        "name": "Technical quality",
+        "score": 6,
+        "evidence": "Both widths rendered without reported browser errors. Component structure, tokens and typing untested."
+      },
+      {
+        "name": "Performance",
+        "score": 5,
+        "evidence": "Both widths loaded and responded to clicks. Web Vitals, layout shift and budgets untested."
+      },
+      {
+        "name": "Content quality",
+        "score": 7,
+        "evidence": "375px annual total and savings are explicit. Start free obscures the preview outcome."
+      },
+      {
+        "name": "Originality & product personality",
+        "score": 8,
+        "evidence": "1440px slanted bar mark and italic serif give Fieldnote a distinctive editorial look."
+      }
+    ]
+  }
+}

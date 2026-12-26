@@ -1,4 +1,4 @@
-# 12 — Glossary
+# 12 - Glossary
 
 Plain-English meanings of the words used in Banger's docs.
 
@@ -36,7 +36,7 @@ Plain-English meanings of the words used in Banger's docs.
 | **Rubric** | The critic's 100-point scorecard across 15 categories. 85+ passes |
 | **Scope** | Where Banger is installed: one project (default) or your whole computer (`--global`) |
 | **Screenshot matrix** | Screenshots of every key screen at phone, tablet, laptop and desktop widths, plus key states |
-| **Skill** | An instruction manual the agent reads when it needs it. Banger has 10, in `skills/` |
+| **Skill** | An instruction manual the agent reads when it needs it. Banger has 17, in `skills/` |
 | **Slash command** | A shortcut you type in chat, such as `/banger`. Codex calls them custom prompts (`/prompts:banger`) |
 | **Slop** | Design that looks generic because nobody made real decisions |
 | **States** | How a screen looks when it's empty, loading, failed, partly filled or done. Every data view needs them |

@@ -1,0 +1,4 @@
+{
+  "agent": "build09",
+  "notes": "About 5 minutes. PDF upload, citations, trace, streaming, stop, regenerate, editing, feedback and export. Uses keyword matching and quoted passages for simple text PDFs. No OCR or live AI. Session-only history. Local JS checks of first four features. No builder layout review."
+}

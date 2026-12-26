@@ -1,4 +1,4 @@
-# Usability test — round {{N}} — {{project}}
+# Usability test - round {{N}} - {{project}}
 
 ## Gate summary (keep this exact key: the director checks it, and strict-mode hooks read it if installed)
 blockers: {{number of Blocker frictions}}

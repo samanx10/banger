@@ -22,7 +22,7 @@ The library lives in `design-intel/references/`: `TAXONOMY.md` (tags), `INDEX.md
 Captures are for internal study only; never ship traced or reused assets.
 
 ## C. Analyse → `design/03-references.md`
-For each selected reference: id, what it shows, the principle we borrow (actionable — values or rules, not adjectives), what we will not copy, which screen/pattern it informs.
+For each selected reference: id, what it shows, the principle we borrow (actionable: values or rules, not adjectives), what we will not copy, which screen/pattern it informs.
 Then synthesise **5–8 principles** for this product, each traced to ≥ 1 reference.
 
 ## D. Translate (feeds creative direction)
@@ -30,8 +30,8 @@ Build the direction from: one structural principle + one typographic principle +
 
 ## E. Originality check (critic and director use this)
 For a rendered screen and its 3 closest references:
-- Shares layout + palette + type + signature element with any one reference (3+ of 4) → **copy — reject**.
-- Logo-removal test: could be any product → **generic — reject**.
+- Shares layout + palette + type + signature element with any one reference (3+ of 4) → **copy, reject**.
+- Logo-removal test: could be any product → **generic, reject**.
 - Record the closest reference and the verdict.
 
 ## Bad vs good

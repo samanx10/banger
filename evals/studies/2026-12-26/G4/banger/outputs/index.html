@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padhai | Study tracker</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#252b24;--green:#215743;--muted:#697169;--line:#e4e5dc}
+body{margin:0;background:#f8f8f2;color:var(--ink);font:15px Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0}
+button:hover{filter:brightness(.92);color:var(--green)}
+button:disabled{opacity:.4;cursor:default}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(1060px,92%);margin:auto}
+header .wrap,.row,.brand,nav,.actions,.goal,.step,.week,.avatar,.tile,.round{display:flex;align-items:center}
+header .wrap{height:78px;gap:60px}
+.brand{font-size:26px;font-weight:800;letter-spacing:-1.3px;gap:10px}
+.brand svg{width:35px;height:35px}
+nav{gap:30px;height:100%}
+nav button{height:100%;color:var(--muted);border-bottom:3px solid transparent;font-size:14px}
+nav button.active{border-color:var(--green);color:var(--green)}
+.actions{margin-left:auto;gap:18px}
+.primary{background:var(--green);color:white;border-radius:11px;padding:12px 17px;font-size:14px}
+.primary:hover{color:white}
+.avatar,.tile,.round{justify-content:center}
+.avatar{background:#f7d8b9;border-radius:50%;height:40px;width:40px;font-weight:bold;color:#774524}
+main{padding:42px 0 60px}
+.row{justify-content:space-between;gap:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.6px;margin:9px 0 0}
+.date{font-size:14px;color:var(--muted);font-weight:500}
+.exam{background:white;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:24px;margin-top:31px;align-items:start}
+.panel,dialog{background:white;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 3px 6px #32352204}
+h2{font-size:21px;letter-spacing:-.65px}
+.add,.link{color:var(--green);font-size:14px}
+.progress{margin:23px 0 12px;color:var(--muted);font-size:14px}
+.progress b{color:var(--green)}
+.track{height:9px;border-radius:8px;background:#eef0e9;margin-top:11px;overflow:hidden}
+.fill{height:100%;border-radius:8px;background:#3b8263;transition:width .2s}
+.goal{gap:15px;padding:21px 0;border-bottom:1px solid var(--line)}
+.goal:last-child{border:0;padding-bottom:2px}
+.tile{width:46px;height:46px;border-radius:13px;flex:none}
+.tile svg{width:23px;height:23px}
+.info{flex:1;min-width:0;overflow-wrap:anywhere}
+.info button{display:block;text-align:left;font-size:16px;letter-spacing:-.25px}
+small{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+.step{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.step button{height:35px;width:34px}
+.step button:hover,.round:hover{background:#f1f5ed}
+.step svg{width:16px}
+.step span{font-size:14px;font-weight:600;text-align:center;min-width:34px}
+.round{width:27px;height:27px;border-radius:50%;border:1.7px solid #cdd2c8;color:transparent}
+.done .round,.done .round:hover{background:var(--green);border-color:var(--green);color:white}
+.done small{color:#357454}
+aside{display:grid;gap:20px}
+.streak{background:#fff1cc;border-color:#f0dfb5;position:relative;overflow:hidden}
+.streak h2{font-size:17px}
+.streak strong{font-size:49px;letter-spacing:-2px;display:block;margin:18px 0 8px}
+.streak strong span{font-size:23px;letter-spacing:-.6px}
+.streak p{font-size:14px;color:#735a32}
+.flame{width:122px;height:122px;position:absolute;right:18px;top:21px;stroke:none}
+.week{justify-content:space-between;margin:25px 0 0;border-top:1px solid #e8d7ad;padding-top:20px}
+.day{display:grid;gap:10px;font-size:12px;color:#806945;text-align:center}
+.day b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f3e3bc;color:#876d45}
+.day .hit{background:#e77b32;color:white}
+.day .rest{background:white;color:#b06a23}
+.day .today{outline:2px solid #c37930;outline-offset:2px}
+.stats{display:grid;gap:22px;margin-top:24px}
+.stats .row{font-size:14px}
+.stats b{font-size:17px}
+.stats span{display:flex;align-items:center;gap:10px;color:#596159}
+.stats svg{color:var(--green)}
+.history{margin-top:30px}
+.history details{border-bottom:1px solid var(--line);padding:17px 0}
+summary{cursor:pointer;font-weight:600}
+details p,.empty,dialog p{line-height:1.6;color:var(--muted);margin-top:14px}
+dialog{width:min(430px,92%);color:inherit}
+dialog::backdrop{background:#15281e66}
+dialog form{display:grid;gap:16px;margin-top:18px}
+label{font-size:14px;font-weight:600}
+input,select,textarea{width:100%;border:1px solid #ccd3c9;border-radius:9px;padding:12px;margin-top:6px;background:white;font:inherit}
+textarea{min-height:155px;resize:vertical;line-height:1.5}
+.delete{color:#ad4030}
+[hidden]{display:none!important}
+@media(max-width:930px){
+.grid{grid-template-columns:1.5fr 1fr;gap:15px}
+.panel{padding:19px}
+.goal{gap:10px}
+.flame{width:100px;right:8px}
+header .wrap{gap:30px}
+}
+@media(max-width:760px){
+.grid{grid-template-columns:1fr;margin-top:22px}
+header .wrap{flex-wrap:wrap;gap:0;height:auto;padding-top:14px}
+nav{order:3;width:100%;height:48px}
+main{padding:25px 0}
+.intro{align-items:start;flex-direction:column}
+.exam{font-size:13px;padding:8px 11px}
+.flame{width:120px;right:22px}
+.actions{gap:10px}
+.brand{font-size:22px}
+.primary{padding:10px 12px}
+}
+@media(max-width:470px){
+.panel{padding:17px}
+.info button{font-size:14px}
+small{font-size:12px}
+.tile{width:35px;height:35px;border-radius:10px}
+.tile svg{width:19px}
+.step button{width:27px}
+.step span{min-width:24px;font-size:12px}
+.goal{gap:8px}
+.round{width:23px;height:23px}
+.round svg{width:16px}
+.avatar{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#215743" stroke="none" d="M2 8Q10 5 17 11V32Q10 26 2 29ZM34 8Q26 5 19 11V32Q26 26 34 29Z"/><path d="M18 2V5M10 2L12 5M26 2L24 5" stroke="#e98032" stroke-width="2.6"/></svg>Padhai</div>
+<nav aria-label="Study tracker"><button id="todayTab" class="active">Today</button><button id="historyTab">History</button></nav>
+<div class="actions"><button class="primary" id="share">Share progress</button><button class="avatar" id="profile" aria-label="Edit profile"></button></div>
+</div></header>
+<main class="wrap">
+<div class="row intro"><div><div class="date" id="date"></div><h1 id="title"></h1></div><button class="exam" id="exam"></button></div>
+<div class="grid" id="dashboard">
+<section class="panel">
+<div class="row"><h2>Daily goals</h2><button class="add" id="add">Add goal</button></div>
+<div class="progress"><div class="row"><span id="count" aria-live="polite"></span><b id="percent"></b></div><div class="track"><div class="fill" id="bar"></div></div></div>
+<div id="list"></div>
+</section>
+<aside>
+<section class="panel streak">
+<h2>Current streak</h2>
+<svg class="flame" viewBox="0 0 120 120" aria-hidden="true">
+<path fill="#f3b63c" d="M17 27l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM102 11l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM111 67l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+<ellipse cx="62" cy="110" rx="34" ry="5" fill="#edcf92"/>
+<path fill="#ef772e" d="M59 109C14 105 16 64 40 42Q38 56 47 59C43 35 65 25 59 3Q86 20 81 53Q88 49 91 40C118 82 93 109 59 109Z"/>
+<path fill="#ffbe35" d="M60 109C33 105 30 81 48 65Q48 77 55 78Q54 57 69 42Q68 61 81 74C93 92 81 109 60 109Z"/>
+<path fill="#ffeb91" d="M61 109C47 106 46 93 60 78Q79 101 61 109Z"/>
+</svg>
+<strong id="streak"></strong>
+<p>One missed day is forgiven.</p>
+<div class="week" id="week"></div>
+</section>
+<section class="panel"><div class="row"><h2>This week</h2><button class="link" id="view">History</button></div>
+<div class="stats" id="stats"></div>
+</section>
+</aside>
+</div>
+<section class="history panel" id="history" hidden></section>
+</main>
+<dialog id="modal"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Close">✕</button></div><form id="form"></form></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const icons={
+ check:'M5 12l5 5 9-10',plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ pen:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',
+ news:'M3 4h15v15H3zM18 8h3v9q0 2-3 2M6 8h9M6 12h3M12 12h3M6 15h9',
+ clock:'M12 3a9 9 0 1 0 .01 0M12 7v5l4 2',
+ target:'M12 3a9 9 0 1 0 .01 0M12 7a5 5 0 1 0 .01 0M12 12h.1',
+ calendar:'M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M8 15l3 3 5-5',
+ arrow:'M4 12h16M15 7l5 5-5 5',down:'M6 9l6 6 6-6',
+ share:'M12 3v12M7 8l5-5 5 5M4 13v8h16v-8',
+ wa:'M4 18a9 9 0 1 1 3 2L3 21zM8 8q1 6 8 8l1-2-3-1-1 1-3-3 1-1-1-3z'
+}
+const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>'
+const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const date=offset=>{
+ const d=new Date()
+ d.setDate(d.getDate()+offset)
+ return d
+}
+const key=offset=>date(offset).toLocaleDateString('sv-SE')
+const format=d=>d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+const initial=[
+ ['Read current affairs',30,'min','news','#ffebd7','#b56126'],
+ ['Revise polity',60,'min','book','#e4eee0','#417049'],
+ ['Solve practice questions',50,'questions','pen','#eee7fb','#7554a1'],
+ ['Write mains answers',3,'answers','pen','#fbe2e3','#ae505b'],
+ ['Take a mock test',1,'test','clock','#e0eef9','#396e99']
+].map(([name,target,unit,symbol,bg,color])=>({name,target,unit,symbol,bg,color}))
+const storage='padhai-v1'
+let state
+try{state=JSON.parse(localStorage.getItem(storage))}catch{}
+if(!state){
+ state={name:'Ananya',exam:'UPSC CSE 2026',goals:initial,days:{}}
+ for(let i=1;i<=12;i++){
+  state.days[key(-i)]=initial.map(g=>({...g,value:i===4?0:g.target}))
+ }
+ state.days[key(0)]=initial.map((g,i)=>({...g,value:[30,60,35,2,0][i]}))
+}
+let current=key(0)
+const goals=()=>state.days[current]
+const complete=g=>g.value>=g.target
+const total=items=>items.filter(complete).length
+const hit=items=>items?.length>0&&total(items)===items.length
+function streak(){
+ let count=0,missed=false
+ for(let i=hit(goals())?0:1;i<=Object.keys(state.days).length+1;i++){
+  if(hit(state.days[key(-i)])){
+   count++
+   missed=false
+  }else if(missed)break
+  else missed=true
+ }
+ return count
+}
+function save(){
+ try{localStorage.setItem(storage,JSON.stringify(state))}
+ catch{$('date').textContent='Storage unavailable. Changes last for this session.'}
+}
+function render(){
+ const items=goals()
+ const finished=total(items)
+ const pct=items.length?Math.round(100*finished/items.length):0
+ $('title').textContent=$('history').hidden?'Hi, '+state.name+'!':'Study history'
+ $('profile').textContent=state.name[0].toUpperCase()
+ $('exam').innerHTML=icon('target')+esc(state.exam)+icon('down')
+ $('count').textContent=finished+' of '+items.length+' goals completed'
+ $('percent').textContent=pct+'%'
+ $('bar').style.width=pct+'%'
+ $('list').innerHTML=items.map((g,i)=>`
+ <div class="goal ${complete(g)?'done':''}">
+ <div class="tile" style="background:${g.bg};color:${g.color}">${icon(g.symbol)}</div>
+ <div class="info"><button data-index="${i}" data-action="edit" aria-label="Edit ${esc(g.name)}">${esc(g.name)}</button><small>${g.value} / ${g.target} ${esc(g.unit)}</small></div>
+ <div class="step"><button data-index="${i}" data-action="minus" aria-label="Decrease ${esc(g.name)}" ${g.value?'':'disabled'}>${icon('minus')}</button><span>${g.unit==='min'?5:1}</span><button data-index="${i}" data-action="plus" aria-label="Increase ${esc(g.name)}" ${complete(g)?'disabled':''}>${icon('plus')}</button></div>
+ <button class="round" data-index="${i}" data-action="toggle" aria-label="Complete ${esc(g.name)}" aria-pressed="${complete(g)}">${icon('check')}</button>
+ </div>`).join('')||'<p class="empty">Add a goal to start tracking today.</p>'
+ $('streak').innerHTML=streak()+' <span>days</span>'
+ $('week').innerHTML=Array.from({length:7},(_,i)=>{
+  const offset=i-6
+  const day=state.days[key(offset)]
+  const status=hit(day)?'hit':offset&&day?'rest':''
+  return `<div class="day" title="${format(date(offset))}"><span>${date(offset).toLocaleDateString('en-IN',{weekday:'short'})}</span><b class="${status} ${offset?'':'today'}">${status==='hit'?icon('check'):status==='rest'?'•':date(offset).getDate()}</b></div>`
+ }).join('')
+ const week=Array.from({length:(date(0).getDay()+6)%7+1},(_,i)=>state.days[key(-i)]||[])
+ const mins=week.flat().reduce((sum,g)=>sum+(g.unit==='min'?g.value:0),0)
+ $('stats').innerHTML=[['clock','Study time',Math.floor(mins/60)+'h '+mins%60+'m'],['target','Goals completed',week.reduce((n,d)=>n+total(d),0)],['calendar','Days studied',week.filter(d=>d.some(g=>g.value)).length]].map(([symbol,label,value])=>`<div class="row"><span>${icon(symbol)}${label}</span><b>${value}</b></div>`).join('')
+ $('history').innerHTML=Object.keys(state.days).sort().reverse().map(day=>{
+ const items=state.days[day]
+ return `<details><summary>${format(new Date(day+'T12:00'))} · ${total(items)} of ${items.length} complete</summary>${items.map(g=>`<p>${esc(g.name)} · ${g.value} / ${g.target} ${esc(g.unit)}</p>`).join('')}</details>`
+ }).join('')
+ save()
+}
+function refresh(){
+ current=key(0)
+ state.days[current]??=state.goals.map(g=>({...g,value:0}))
+ $('date').textContent=format(date(0))
+ render()
+}
+function navigate(history){
+ $('history').hidden=!history
+ $('dashboard').hidden=history
+ $('todayTab').classList.toggle('active',!history)
+ $('historyTab').classList.toggle('active',history)
+ render()
+}
+$('todayTab').onclick=()=>navigate(false)
+$('historyTab').onclick=$('view').onclick=()=>navigate(true)
+$('share').innerHTML=icon('share')+'Share progress'
+$('add').innerHTML=icon('plus')+'Add goal'
+$('view').innerHTML+=icon('arrow')
+$('close').onclick=()=>$('modal').close()
+function modal(title,content,submit){
+ $('heading').textContent=title
+ $('form').innerHTML=content
+ $('form').onsubmit=e=>{
+  e.preventDefault()
+  submit(new FormData(e.target))
+ }
+ $('modal').showModal()
+}
+function finish(){
+ $('modal').close()
+ render()
+}
+function edit(index){
+ const g=goals()[index]||{...initial[1],name:'',target:30,value:0}
+ const editing=index!==undefined
+ modal(editing?'Edit goal':'Add goal',`
+ <label>Goal name<input name="name" value="${esc(g.name)}" required maxlength="60" pattern=".*\\S.*"></label>
+ <label>Daily target<input type="number" name="target" required min="1" max="9999" value="${g.target}"></label>
+ <label>Unit<select name="unit">${['min','questions','answers','pages','test','chapters'].map(u=>`<option ${g.unit===u?'selected':''}>${u}</option>`).join('')}</select></label>
+ <div class="row">${editing?'<button type="button" class="delete" id="remove">Delete goal</button>':''}<button class="primary">Save goal</button></div>`,data=>{
+ const unit=data.get('unit')
+ const target=Number(data.get('target'))
+ const updated={...g,name:data.get('name').trim(),target,unit,value:unit===g.unit?Math.min(target,g.value):0}
+ goals()[index??goals().length]=updated
+ state.goals=goals().map(item=>({...item,value:0}))
+ finish()
+ })
+ if(editing)$('remove').onclick=()=>{
+ modal('Delete goal?',`<p>Remove ${esc(g.name)} from today and future days?</p><button class="primary">Delete goal</button>`,()=>{
+ goals().splice(index,1)
+ state.goals.splice(index,1)
+ finish()
+ })
+ }
+}
+$('add').onclick=()=>edit()
+$('list').onclick=e=>{
+ const button=e.target.closest('button')
+ if(!button)return
+ const {index,action}=button.dataset
+ const g=goals()[index]
+ if(action==='edit')return edit(Number(index))
+ const step=g.unit==='min'?5:1
+ if(action==='toggle')g.value=complete(g)?0:g.target
+ if(action==='plus')g.value=Math.min(g.target,g.value+step)
+ if(action==='minus')g.value=Math.max(0,g.value-step)
+ render()
+ $('list').querySelector(`[data-index="${index}"][data-action="${action}"]`).focus()
+}
+$('profile').onclick=$('exam').onclick=()=>modal('Study profile',`
+<label>Name<input name="name" maxlength="30" required pattern=".*\\S.*" value="${esc(state.name)}"></label>
+<label>Exam<input name="exam" maxlength="40" required pattern=".*\\S.*" value="${esc(state.exam)}"></label>
+<button class="primary">Save profile</button>`,data=>{
+ state.name=data.get('name').trim()
+ state.exam=data.get('exam').trim()
+ finish()
+})
+$('share').onclick=()=>{
+ const message=[state.exam+' · '+format(date(0)),state.name+' completed '+total(goals())+' of '+goals().length+' goals today.',...goals().map(g=>(complete(g)?'✅ ':'▫️ ')+g.name+' '+g.value+'/'+g.target+' '+g.unit),'🔥 '+streak()+' day streak'].join('\n')
+ modal('Share with your study buddy',`<label>Message<textarea name="message" required>${esc(message)}</textarea></label><button class="primary">${icon('wa')}Open WhatsApp</button>`,data=>{
+ window.open('https://wa.me/?text='+encodeURIComponent(data.get('message')),'_blank','noopener,noreferrer')
+ $('modal').close()
+ })
+}
+refresh()
+setInterval(()=>{if(current!==key(0)&&!$('modal').open)refresh()},15000)
+</script>
+</body>
+</html>

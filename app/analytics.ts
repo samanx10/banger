@@ -1,6 +1,9 @@
 const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
 
+const withoutSearch = <T>(value: T): T =>
+  JSON.parse(JSON.stringify(value).replace(/([?&]q=)[^&#"\\]*/g, "$1masked"));
+
 async function connect() {
   if (
     typeof window === "undefined" ||
@@ -27,7 +30,12 @@ async function connect() {
     mask_personal_data_properties: true,
     custom_personal_data_properties: ["email", "token", "code", "key"],
     before_send(event) {
-      if (event) event.properties.site = "banger";
+      if (!event) return event;
+      // Search terms live in ?q=, so they would otherwise travel in page and referrer URLs.
+      event.properties = withoutSearch(event.properties);
+      event.$set = event.$set && withoutSearch(event.$set);
+      event.$set_once = event.$set_once && withoutSearch(event.$set_once);
+      event.properties.site = "banger";
       return event;
     },
   });

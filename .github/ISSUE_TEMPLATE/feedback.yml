@@ -1,0 +1,10 @@
+name: Feedback
+description: Share what worked and what got in the way while using Banger.
+body:
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What would you like to share?
+      description: Describe what you were trying to do and how Banger helped or got in the way. This issue is public. Leave out private project details.
+    validations:
+      required: true

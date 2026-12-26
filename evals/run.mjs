@@ -1,9 +1,7 @@
-import { chromium } from "playwright";
-import AxeBuilder from "@axe-core/playwright";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, isAbsolute, join, resolve } from "node:path";
+import { basename, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { platform, release, arch } from "node:os";
 
 const root = resolve(import.meta.dirname, "..");
@@ -31,7 +29,10 @@ function git(...args) {
   catch { return null; }
 }
 function saveJson(path, value) { writeFileSync(path, JSON.stringify(value, null, 2) + "\n"); }
-function withinRun(path, out) { return path === out || path.startsWith(out + "/"); }
+function contains(parent, path) {
+  const child = relative(parent, path);
+  return !isAbsolute(child) && child !== ".." && !child.startsWith(".." + sep);
+}
 
 if (command === "prepare") {
   const [id, ...rest] = args;
@@ -68,25 +69,32 @@ if (command === "prepare") {
   mkdirSync(files, { recursive: true });
   for (const path of artifact) {
     const source = resolve(path);
-    if (!existsSync(source) || withinRun(source, out)) throw Error("Invalid artifact path: " + path);
+    if (!existsSync(source) || contains(out, source) || contains(source, out)) throw Error("Invalid artifact path: " + path);
     const destination = join(files, basename(source));
     if (existsSync(destination)) throw Error("Duplicate artifact name: " + destination);
     cpSync(source, destination, { recursive: true });
   }
+  const { chromium } = await import("playwright");
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
   const errors = [];
   const widths = [320, 375, 768, 1280, 1440, 1920];
   const checks = [];
   try {
-    const context = await browser.newContext();
+    const context = await browser.newContext({ locale: "en-US", timezoneId: "UTC", reducedMotion: "reduce" });
     const page = await context.newPage();
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push({ kind: "console", message: message.text() });
+    });
+    page.on("requestfailed", (request) => errors.push({ kind: "requestfailed", url: request.url() }));
     page.on("pageerror", (error) => errors.push({ kind: "pageerror", message: error.message }));
     page.on("response", (response) => { if (response.status() >= 400) errors.push({ kind: "http", status: response.status(), url: response.url() }); });
     mkdirSync(join(out, "screenshots"), { recursive: true });
     for (const width of widths) {
       await page.setViewportSize({ width, height: width <= 768 ? 812 : 1058 });
       await page.goto(target.href, { waitUntil: "networkidle" });
-      await page.screenshot({ path: join(out, "screenshots", `${width}.png`), fullPage: true });
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ animations: "disabled", path: join(out, "screenshots", `${width}.png`), fullPage: true });
       checks.push({ width, horizontalOverflow: await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
         pageWidth: await page.evaluate(() => document.documentElement.scrollWidth) });
     }
@@ -96,7 +104,7 @@ if (command === "prepare") {
     saveJson(join(out, "axe.json"), axe);
     const metadata = JSON.parse(readFileSync(join(out, "metadata.json"), "utf8"));
     saveJson(join(out, "automated-checks.json"), {
-      schemaVersion: 1, url: target.href, capturedAt: new Date().toISOString(),
+      schemaVersion: 1, browser: browser.version(), url: target.href, capturedAt: new Date().toISOString(),
       briefId: metadata.briefId, viewportChecks: checks, browserErrors: errors,
       accessibility: { viewport: 375, violationCount: axe.violations.length,
         violations: axe.violations.map(({ id, impact, nodes }) => ({ id, impact, affectedNodes: nodes.length })) },

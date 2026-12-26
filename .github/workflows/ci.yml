@@ -32,6 +32,7 @@ jobs:
       - run: pnpm check
       - run: pnpm build
       - run: pnpm test
+      - run: node --test evals/pair.test.mjs
       - name: Keep the exported site for the browser job
         uses: actions/upload-artifact@v4
         with:
@@ -80,6 +81,9 @@ jobs:
           name: site-out
           path: out/
       - run: pnpm exec playwright install --with-deps chromium
+      # check-test runs the packaged CLI from .cli/.
+      - run: node scripts/assets.mjs
+      - run: node scripts/check-test.mjs
       - name: Serve out/ on port 4617
         shell: bash
         run: |

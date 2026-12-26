@@ -5,10 +5,31 @@ const root = resolve(import.meta.dirname, "..");
 const kit = join(root, "agent-kit");
 const version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
 const description = "Design, build, review, and verify user interfaces with Banger.";
+const repository = "https://github.com/samanx10/banger";
+const homepage = "https://lab.samanp.xyz/";
+const readme = `# Banger UI
+
+Banger helps a coding agent design, build, review and verify user interfaces. Ask for a screen, a redesign, a form, a dashboard, an accessibility pass or a review, and the skill routes the agent to the matching guide instead of loading everything at once.
+
+## What is inside
+
+- One \`banger-ui\` skill with task guides, design rules, reference cards and motion guides.
+- Commands for a full request, a quick change, a critique and a retro.
+- Five roles: director, systems designer, builder, critic and QA auditor.
+
+## What it runs and sends
+
+The plugin is made of instructions and templates. It registers no hooks and no MCP server, and it sends nothing by itself. Your agent may run tools you already allow, such as a browser or a package manager, when a task needs them. Project notes are written inside your project, and shared lessons go to a \`.banger\` folder in your home directory.
+
+## License
+
+MIT. Source and documentation: [${homepage}](${homepage})
+`;
 const generated = new Map();
 
 function add(path, content) {
-  generated.set(path, typeof content === "string" ? content : JSON.stringify(content, null, 2) + "\n");
+  const raw = typeof content === "string" || Buffer.isBuffer(content);
+  generated.set(path, Buffer.from(raw ? content : JSON.stringify(content, null, 2) + "\n"));
 }
 
 function adaptSkillText(path, content) {
@@ -72,20 +93,26 @@ copyTree(".claude/commands", "plugins/banger-ui/commands");
 
 add("gemini-extension.json", { name: "banger-ui", version, description });
 add("plugins/banger-ui/gemini-extension.json", { name: "banger-ui", version, description });
+const icon = readFileSync(join(root, "plugins/banger-ui/.claude-plugin/icon.png"));
+add("plugins/banger-ui/README.md", readme);
+add("plugins/banger-ui/LICENSE", readFileSync(join(root, "LICENSE"), "utf8"));
+add("plugins/banger-ui/assets/icon.png", icon);
 add("plugins/banger-ui/plugin.json", {
   $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   name: "banger-ui", version, description,
   author: { name: "Banger" },
-  homepage: "https://github.com/samanx10/banger",
-  repository: "https://github.com/samanx10/banger",
+  homepage,
+  repository,
   license: "MIT",
   keywords: ["ui", "design", "frontend", "accessibility"],
   extensions: { "com.openai": { interface: {
-    displayName: "Banger UI", shortDescription: "Design, build, and review interfaces",
-    developerName: "Banger",
+    displayName: "Banger UI", shortDescription: "Design and review interfaces",
+    longDescription: "Banger helps your agent design, build, review and verify user interfaces. It covers new screens, redesigns, forms, dashboards, landing pages, motion, mobile layouts, accessibility and design reviews, and loads only the guide each task needs.",
+    developerName: "Banger", category: "Productivity", capabilities: [],
+    websiteURL: homepage, logo: "./assets/icon.png", composerIcon: "./assets/icon.png",
   } } },
 });
-add("plugins/banger-ui/.claude-plugin/plugin.json", { name: "banger-ui", version, description, author: { name: "Banger" } });
+add("plugins/banger-ui/.claude-plugin/plugin.json", { name: "banger-ui", version, description, author: { name: "Banger" }, homepage, repository, license: "MIT", icon: "./.claude-plugin/icon.png" });
 add(".claude-plugin/marketplace.json", {
   name: "banger", description: "UI design and frontend workflows", owner: { name: "Banger" },
   plugins: [{ name: "banger-ui", source: "./plugins/banger-ui", description }],
@@ -101,12 +128,12 @@ let stale = 0;
 for (const [path, content] of generated) {
   const target = join(root, path);
   if (check) {
-    if (!existsSync(target) || readFileSync(target, "utf8") !== content) {
+    if (!existsSync(target) || !readFileSync(target).equals(content)) {
       console.error("Out of sync: " + path);
       stale++;
     }
   } else {
-    if (existsSync(target) && readFileSync(target, "utf8") === content) continue;
+    if (existsSync(target) && readFileSync(target).equals(content)) continue;
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, content);
   }

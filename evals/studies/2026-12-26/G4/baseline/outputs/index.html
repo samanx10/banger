@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prepday | Study tracker</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1b302c;--muted:#65756e;--green:#16684f;--line:#e3e7df}
+body{margin:0;background:#f7f8f4;color:var(--ink);font:15px system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:white;border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600}
+button:hover{background:#edf3ed}button:disabled{opacity:.4;cursor:default}
+svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:auto;padding:0 32px}
+header .wrap,.row,.intro,.goal,.progress,.foot{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header .wrap{height:74px}
+.logo{display:flex;align-items:center;gap:9px;color:#12583f;font-size:25px;font-weight:760;letter-spacing:-1px}
+.logo svg{width:34px;height:34px}
+.profile{border:none;padding:4px 0 4px 10px;gap:10px}
+.avatar{background:#e3efe4;color:#235e46;border-radius:50%;width:37px;height:37px;display:grid;place-items:center;font-size:14px}
+small,.muted{color:var(--muted);font-size:13px;font-weight:450}
+.profile span:nth-child(2){text-align:left}small{display:block;margin-top:3px}
+.intro{margin:39px 0 26px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:34px;letter-spacing:-1.35px;font-weight:700}
+.intro p{color:var(--muted);margin-top:6px}
+.date{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.date button{padding:9px}.date span{min-width:140px;text-align:center}
+.layout{display:grid;grid-template-columns:1.68fr 1fr;gap:24px;align-items:start;padding-bottom:40px}
+.card{background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 3px 9px #193c2804;overflow:hidden}
+h2{font-size:20px;letter-spacing:-.55px}
+.main{padding:25px 26px 0}.primary{background:var(--green);color:white;border-color:transparent}.primary:hover{background:#11533e}
+.progress{margin:24px 0 12px;font-size:14px}
+.progress b{font-size:22px;letter-spacing:-.7px}.progress strong{color:var(--green)}
+.track{height:9px;background:#e9eee8;border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;background:#29926d;border-radius:9px;transition:width .25s}
+.goal{padding:22px 0;border-bottom:1px solid var(--line);gap:16px}
+.badge{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;flex-shrink:0}
+.badge svg{width:23px;height:23px}
+.title{flex:1;min-width:0;overflow-wrap:anywhere;font-size:16px;font-weight:630}
+.title small{margin-top:6px}
+.log{color:var(--green);padding:9px 13px;border-color:#cbddd3}
+.check{padding:0;width:30px;height:30px;border-radius:50%;border:2px solid #d5ded7;color:transparent;flex-shrink:0}
+.done .check{background:#25815f;border-color:#25815f;color:white}
+.done .title small{color:var(--green)}
+.edit{border:none;padding:5px;color:var(--muted)}
+.foot{padding:17px 0}.foot button{border:none;color:var(--green);padding:7px}
+aside{display:grid;gap:20px}
+.streak{height:240px;position:relative;padding:25px;background:#e5f0df;color:#123e30}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.streak div{position:relative}
+.streak h2{font-size:17px;display:flex;align-items:center;gap:8px}
+.streak h2 svg{color:#f17731;fill:#ff9c46;width:22px;height:22px}
+.count{font-size:50px;letter-spacing:-2px;font-weight:700;line-height:1.2;margin:8px 0}
+.count span{font-size:23px;letter-spacing:-.7px}
+.info{border:0;background:#ffffff85;padding:5px;border-radius:50%;position:absolute;right:0;top:0}
+.freeze{display:inline-flex;align-items:center;gap:6px;background:#ffffffab;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:600}
+.freeze svg{width:15px;height:15px}
+.week{padding:23px}.week strong{font-size:14px;color:var(--green)}
+.chart{display:flex;gap:8px;margin:20px 0 22px}
+.bar{flex:1;flex-direction:column;border:0;padding:0;background:none;gap:9px;font-size:12px;color:var(--muted)}
+.column{height:94px;width:70%;max-width:32px;background:#eef2ed;display:flex;align-items:end;border-radius:7px;overflow:hidden}
+.column i{display:block;background:#9dcbb4;width:100%;border-radius:7px}
+.active .column i{background:#187251}.active{color:var(--green);font-weight:750}
+.share{width:100%;background:#ecf7ef;color:#146644;border-color:#d0e7d7;padding:13px}
+dialog{border:0;border-radius:18px;padding:26px;width:min(400px,92%);color:inherit}
+dialog::backdrop{background:#132c2580}
+dialog p{line-height:1.55;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+label{display:block;margin:18px 0;font-size:14px;font-weight:600}
+input{display:block;width:100%;margin-top:7px;padding:11px;border-radius:8px;border:1px solid #c8d4ce}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+.danger{color:#a33623;margin-right:auto}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}.streak{height:100%}}
+@media(max-width:650px){.wrap{padding:0 16px}header .wrap{height:62px}.intro{margin:24px 0 18px}h1{font-size:28px}.main,.week{padding:18px}.main{padding-bottom:0}.layout,aside{gap:16px}aside{grid-template-columns:1fr}.streak{height:235px}.goal{gap:10px;padding:17px 0;flex-wrap:wrap}.title{font-size:14px;flex-basis:50%}.badge{width:37px;height:37px}.log{font-size:12px;padding:8px}.edit{padding:2px}.check{width:26px;height:26px}.profile span:nth-child(2){display:none}.foot{font-size:12px}.date{margin-left:auto}.main h2{font-size:18px}.primary{padding:9px 11px}}
+</style>
+<header><div class="wrap">
+<div class="logo"><svg viewBox="0 0 34 34"><path fill="#17674e" stroke="none" d="M1 7Q10 6 16 12V31Q9 26 1 27ZM33 7Q24 6 18 12V31Q25 26 33 27Z"/><path stroke="#e99b32" stroke-width="3" d="M11 5L17 9L23 5"/></svg>Prepday</div>
+<button class="profile" id="profile"></button>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><h1 id="hello"></h1><p id="subtitle"></p></div><div class="date" id="date"></div></div>
+<div class="layout">
+<section class="card main"><div class="row"><h2>Daily goals</h2><button class="primary" id="add">＋ Add goal</button></div>
+<div id="goals"></div></section>
+<aside>
+<section class="card streak"><canvas aria-hidden="true"></canvas><div id="streak"></div></section>
+<section class="card week"><div id="week"></div><button class="share" id="share"></button></section>
+</aside></div></main>
+<dialog id="modal"><form id="form"></form></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const icons={
+ left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',
+ check:'M5 12l5 5 9-10',edit:'M4 16L16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',
+ book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+ calc:'M5 3h14v18H5zM8 6h8v3H8zM9 13h.1M12 13h.1M15 13h.1M9 17h.1M12 17h.1M15 17h.1',
+ news:'M3 4h15v16H5q-2 0-2-2zM18 9h3v9q0 2-3 2M7 8h7M7 12h7M7 16h4',
+ target:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12h.1',
+ flame:'M12 2c2 7-6 7-5 12l-2-3C0 23 20 27 20 13q0-4-4-7l-1 5q1-5-3-9Z',
+ info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5M12 8h.1',
+ shield:'M12 2L4 5v7q0 6 8 10 8-4 8-10V5zM9 12l2 2 4-4',
+ chat:'M3 21l1.5-5A9 9 0 1 1 8 20zM8 8q1 7 8 8l1-2-3-1-1 1-3-3 1-1-1-3z',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2'
+}
+const icon=name=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[name]+'"/></svg>'
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const day=Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/86400000)
+const date=d=>new Date(d*86400000)
+const monday=d=>d-(date(d).getUTCDay()+6)%7
+const fmt=(d,options)=>date(d).toLocaleDateString('en-IN',{...options,timeZone:'UTC'})
+const duration=m=>[m>=60?Math.floor(m/60)+'h':'',m%60||!m?m%60+'m':''].filter(Boolean).join(' ')
+const sum=items=>items.reduce((total,g)=>total+g.minutes,0)
+const complete=items=>items.length>0&&items.every(g=>g.minutes>=g.target)
+const colors=[['#e8e6fa','#6751b0','book'],['#ffeada','#bf6621','calc'],['#def1e6','#228058','news'],['#e2effb','#3676ab','target']]
+function seed(){
+ const plan=['General Studies','Quantitative Aptitude','Current Affairs','Mock Test'].map((name,i)=>({name,target:[90,60,30,60][i],minutes:0,color:i}))
+ const days={}
+ for(let i=0;i<=14;i++){
+  days[day-i]=plan.map((g,j)=>({...g,minutes:i===0?[90,30,30,0][j]:i===4?0:g.target+(i*17%41)}))
+ }
+ return {name:'Aarav',exam:'SSC CGL',plan,days,start:day-14}
+}
+let data=JSON.parse(localStorage.getItem('prepday')||'null')||seed()
+let selected=day
+const goals=d=>data.days[d]||data.plan.map(g=>({...g,minutes:0}))
+function save(){localStorage.setItem('prepday',JSON.stringify(data));render()}
+function streak(){
+ let count=0,used=false
+ for(let d=data.start;d<=day;d++){
+  if(d===monday(d))used=false
+  if(complete(goals(d)))count++
+  else if(d<day){
+   if(count&&!used)used=true
+   else count=0
+  }
+ }
+ return {count,used}
+}
+function render(){
+ const items=goals(selected),minutes=sum(items),target=items.reduce((n,g)=>n+g.target,0)
+ const done=items.filter(g=>g.minutes>=g.target).length
+ $('profile').innerHTML='<span class="avatar">'+esc(data.name.slice(0,1).toUpperCase())+'</span><span>'+esc(data.name)+'<small>'+esc(data.exam)+'</small></span>'+icon('down')
+ $('hello').textContent='Hey, '+data.name.split(' ')[0]+'!'
+ $('subtitle').textContent=complete(items)?'All goals complete. Nicely done!':selected===day?'Let’s make today count.':'Your study log for '+fmt(selected,{day:'numeric',month:'long'})+'.'
+ $('date').innerHTML='<button aria-label="Previous day" data-day="'+(selected-1)+'" '+(selected<=data.start?'disabled':'')+'>'+icon('left')+'</button><span>'+(selected===day?'Today, ':'')+fmt(selected,{day:'numeric',month:'short',weekday:selected===day?undefined:'short'})+'</span><button aria-label="Next day" data-day="'+(selected+1)+'" '+(selected===day?'disabled':'')+'>'+icon('right')+'</button>'
+ $('goals').innerHTML='<div class="progress"><span><b>'+duration(minutes)+'</b> <span class="muted">of '+duration(target)+'</span></span><strong>'+done+' of '+items.length+' goals done</strong></div><div class="track"><i style="width:'+Math.min(100,100*minutes/(target||1))+'%"></i></div>'+items.map((g,i)=>{
+ const [bg,fg,image]=colors[g.color],finished=g.minutes>=g.target
+ return '<div class="goal '+(finished?'done':'')+'"><span class="badge" style="background:'+bg+';color:'+fg+'">'+icon(image)+'</span><div class="title">'+esc(g.name)+'<small>'+duration(g.minutes)+' / '+duration(g.target)+'</small></div><button class="log" data-log="'+i+'">'+icon('clock')+' Log time</button><button class="edit" data-edit="'+i+'" aria-label="Edit '+esc(g.name)+'">'+icon('edit')+'</button><button class="check" data-check="'+i+'" aria-label="Complete '+esc(g.name)+'" aria-pressed="'+finished+'">'+icon('check')+'</button></div>'
+ }).join('')+'<div class="foot"><span class="muted">'+(selected===day?'Goals repeat daily':'Editing a past day')+'</span><button id="today">'+(selected===day?'Edit goals':'Back to today')+icon('right')+'</button></div>'
+ const {count,used}=streak()
+ $('streak').innerHTML='<h2>'+icon('flame')+'Current streak</h2><button class="info" id="info" aria-label="Streak rules">'+icon('info')+'</button><div class="count">'+count+' <span>day'+(count===1?'':'s')+'</span></div><span class="freeze">'+icon('shield')+(used?'Rest day used this week':'1 rest day available')+'</span>'
+ const start=monday(selected),week=Array.from({length:7},(_,i)=>start+i)
+ const values=week.map(d=>d>day?0:sum(goals(d)))
+ $('week').innerHTML='<div class="row"><h2>'+(start===monday(day)?'This week':fmt(start,{day:'numeric',month:'short'})+' – '+fmt(start+6,{day:'numeric',month:'short'}))+'</h2><strong>'+duration(values.reduce((a,b)=>a+b,0))+'</strong></div><div class="chart">'+week.map((d,i)=>'<button class="bar '+(d===selected?'active':'')+'" data-day="'+d+'" '+(d>day||d<data.start?'disabled':'')+' title="'+fmt(d,{day:'numeric',month:'short'})+' · '+duration(values[i])+'"><span class="column"><i style="height:'+100*values[i]/Math.max(1,...values)+'%"></i></span>'+fmt(d,{weekday:'short'})+'</button>').join('')+'</div>'
+ $('share').innerHTML=icon('chat')+' Share with study buddy'
+}
+function dialog(title,body,action,submit,extra=''){
+ $('form').innerHTML='<h2>'+esc(title)+'</h2>'+body+'<div class="actions">'+extra+'<button type="button" id="cancel">'+(action?'Cancel':'Close')+'</button>'+(action?'<button class="primary">'+action+'</button>':'')+'</div>'
+ $('form').onsubmit=e=>{e.preventDefault();submit(new FormData(e.target));$('modal').close()}
+ $('cancel').onclick=()=>$('modal').close()
+ $('modal').showModal()
+}
+const field=(label,name,value,type='text',min=1)=>'<label>'+label+'<input required name="'+name+'" value="'+esc(value)+'" type="'+type+'" '+(type==='number'?'min="'+min+'" max="1440"':'maxlength="40" pattern=".*\S.*"')+'></label>'
+function update(items,plan=false){
+ data.days[selected]=items
+ if(plan&&selected===day)data.plan=items.map(g=>({...g,minutes:0}))
+ save()
+}
+function edit(index){
+ const items=goals(selected),g=items[index]
+ dialog(g?'Edit goal':'Add goal',field('Subject or activity','name',g?.name||'')+field('Target in minutes','target',g?.target||60,'number')+(g?field('Studied in minutes','minutes',g.minutes,'number',0):''),'Save',form=>{
+ const entry={name:form.get('name').trim(),target:+form.get('target'),minutes:+form.get('minutes'),color:g?.color??items.length%4}
+ update(g?items.map((item,i)=>i===index?entry:item):[...items,entry],true)
+ },g?'<button type="button" class="danger" id="remove">Delete</button>':'')
+ if(g)$('remove').onclick=()=>{update(items.filter((_,i)=>i!==index),true);$('modal').close()}
+}
+$('add').onclick=()=>edit()
+$('profile').onclick=()=>dialog('Your profile',field('Name','name',data.name)+field('Exam','exam',data.exam),'Save',form=>{data.name=form.get('name').trim();data.exam=form.get('exam').trim();save()})
+$('share').onclick=()=>{
+ const items=goals(selected)
+ const message='My '+data.exam+' study update · '+fmt(selected,{day:'numeric',month:'short'})+'\n'+duration(sum(items))+' studied · '+items.filter(g=>g.minutes>=g.target).length+'/'+items.length+' goals done\n'+items.map(g=>g.name+' '+duration(g.minutes)+' / '+duration(g.target)).join('\n')+'\nCurrent streak: '+streak().count+' days'
+ dialog('Share progress','<p>'+esc(message)+'</p>','Open WhatsApp',()=>window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener'))
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button')
+ if(!button)return
+ const {day:d,log,check,edit:index}=button.dataset
+ if(d!==undefined){selected=+d;render()}
+ if(button.id==='today'){
+  if(selected!==day){selected=day;render()}
+  else if(goals(day).length)edit(0)
+  else edit()
+ }
+ if(button.id==='info')dialog('How your streak works','<p>Finish every goal to earn a streak day. Each Monday you get one rest day. Your first missed day during a streak uses it automatically. A second missed day that week resets your streak.</p><p>Rest days preserve your count. You can log missed study time on a past date.</p>')
+ if(index!==undefined)edit(+index)
+ const items=goals(selected)
+ if(log!==undefined)dialog('Log time for '+items[log].name,field('Minutes studied','minutes',30,'number'),'Add time',form=>update(items.map((g,i)=>i===+log?{...g,minutes:g.minutes+Number(form.get('minutes'))}:g)))
+ if(check!==undefined)update(items.map((g,i)=>i===+check?{...g,minutes:g.minutes>=g.target?0:g.target}:g))
+})
+render()
+function landscape(){
+ const canvas=document.querySelector('canvas'),c=canvas.getContext('2d')
+ canvas.width=canvas.clientWidth*2;canvas.height=canvas.clientHeight*2
+ c.scale(canvas.width/380,canvas.height/240)
+ function shape(points,color){
+ c.fillStyle=color;c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fill()
+ }
+ c.fillStyle='#ffcc70';c.beginPath();c.arc(288,84,37,0,Math.PI*2);c.fill()
+ for(const [x,y] of [[215,61],[232,48],[249,64]]){
+ c.strokeStyle='#375f50';c.lineWidth=1.6;c.beginPath();c.moveTo(x-6,y-3);c.quadraticCurveTo(x-1,y-3,x,y+1);c.quadraticCurveTo(x+2,y-4,x+7,y-4);c.stroke()
+ }
+ shape([[0,209],[93,191],[155,160],[209,133],[233,140],[306,94],[327,106],[380,76],[380,240],[0,240]],'#b5d6bc')
+ shape([[0,215],[96,202],[182,180],[236,148],[261,150],[340,109],[380,118],[380,240],[0,240]],'#76af91')
+ shape([[0,205],[66,193],[126,204],[190,194],[284,161],[340,151],[380,132],[380,240],[0,240]],'#3b8266')
+ shape([[0,222],[104,211],[176,219],[250,192],[287,187],[380,157],[380,240],[0,240]],'#165941')
+ function pine(x,y,h){
+ for(let k=0;k<3;k++){
+ const top=y-h+k*h*.21,w=h*(.09+k*.035)
+ shape([[x,top],[x-w,top+h*.51],[x+w,top+h*.51]],'#165941')
+ }}
+ for(let i=0;i<15;i++)pine(300+i*6,193-i*2,23+Math.sin(i*3.7)*12+i*2)
+ for(let i=0;i<11;i++)pine(i*9,226-i,25+Math.cos(i*4)*12)
+ shape([[133,240],[177,221],[221,209],[205,205],[265,190],[222,205],[247,209],[184,227],[176,240]],'#f5d59d')
+ shape([[265,190],[265,157],[267,157],[267,190]],'#153f32')
+ shape([[267,157],[286,162],[267,168]],'#f68e37')
+}
+new ResizeObserver(landscape).observe(document.querySelector('canvas'))
+</script>
+</html>

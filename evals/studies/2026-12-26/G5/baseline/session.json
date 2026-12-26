@@ -1,0 +1,4 @@
+{
+  "agent": "build08",
+  "notes": "About 3 minutes. Search, INR, notes, review, PIN, receipts and retry. Demo PIN 1234, user-selected outcome. No persistence, pending remains pending. JavaScript smoke checks for outcomes and incorrect PIN. No builder browser review."
+}

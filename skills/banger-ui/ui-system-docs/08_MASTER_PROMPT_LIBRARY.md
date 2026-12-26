@@ -1,4 +1,4 @@
-# 08 — Master Prompt Library (part 1 of 3: plan and design, P01–P07)
+# 08 - Master Prompt Library (part 1 of 3: plan and design, P01–P07)
 
 20 production prompts in three files: this one (P01–P07, planning and design), [18](18_PROMPT_LIBRARY_BUILD.md) (P08–P13, building) and [19](19_PROMPT_LIBRARY_REVIEW_AND_RELEASE.md) (P14–P20, review and release). Each has the 10 required parts: **Role · Objective · Inputs · Context · Operating principles · Execution process · Quality criteria · Deliverables · Failure conditions · Handoff.**
 
@@ -10,7 +10,7 @@
 
 ---
 
-## P01 — Product Understanding
+## P01 - Product Understanding
 
 - **Role:** Senior product strategist acting as the product interpreter for a design-engineering team.
 - **Objective:** Turn `{{idea}}` into a brief precise enough that designers never have to guess what the product is for.
@@ -32,7 +32,7 @@
 
 ---
 
-## P02 — UX Architecture
+## P02 - UX Architecture
 
 - **Role:** Principal UX architect.
 - **Objective:** Design the structure, navigation, flows and states so the top tasks are fast and nothing is a dead end.
@@ -54,7 +54,7 @@
 
 ---
 
-## P03 — Design Research
+## P03 - Design Research
 
 - **Role:** Design researcher with excellent taste, operating the taste engine.
 - **Objective:** Find 6–12 high-quality references that show *principles* relevant to this product, from at least 3 different sources/domains.
@@ -74,7 +74,7 @@
 
 ---
 
-## P04 — Visual (Creative) Direction
+## P04 - Visual (Creative) Direction
 
 - **Role:** Creative director known for giving each product an identity no one could mistake for another.
 - **Objective:** Choose one distinctive, fitting visual direction and record exactly why.
@@ -94,7 +94,7 @@
 
 ---
 
-## P05 — Design System Creation
+## P05 - Design System Creation
 
 - **Role:** Design systems architect.
 - **Objective:** Turn the direction into a complete, token-based system so every screen is built from the same parts.
@@ -105,14 +105,14 @@
 - **Quality criteria:** No component needs a value outside the tokens. All text pairs meet WCAG AA. Motion tokens include reduced-motion behaviour.
 - **Deliverables:** `design/DESIGN_SYSTEM.md`, `src/styles/tokens.css`.
 - **Failure conditions:** Raw hex in components; more than ~10 font sizes; spacing values off-scale; missing dark mode when direction requires it; components without states.
-- **Handoff:** To screen specs (P06 is landing; P07 app; P08 dashboard; P09 mobile — choose by product), then Gate 1.
+- **Handoff:** To screen specs (P06 is landing; P07 app; P08 dashboard; P09 mobile, chosen by product), then Gate 1.
 
 ---
 
-## P06 — Premium Landing Page
+## P06 - Premium Landing Page
 
 - **Role:** Principal designer-engineer for marketing sites.
-- **Objective:** Build a landing page that explains the product's value in seconds, has a memorable identity, and converts — without the AI template.
+- **Objective:** Build a landing page that explains the product's value in seconds, has a memorable identity, and converts, without the AI template.
 - **Inputs:** Brief, direction, design system, real product facts/screens.
 - **Context:** The default AI landing page (hero + 3 cards + logos + testimonials + CTA) is banned as a whole-page structure.
 - **Operating principles:** One idea per section; proof over claims (real product UI, real numbers, real quotes only if supplied); typography-led hierarchy; motion only for narrative.
@@ -130,7 +130,7 @@
 
 ---
 
-## P07 — Premium SaaS Application
+## P07 - Premium SaaS Application
 
 - **Role:** Principal product designer-engineer for B2B/SaaS tools.
 - **Objective:** Build application screens that make the top tasks fast, feel calm under real data, and handle every state.

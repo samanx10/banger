@@ -1,8 +1,8 @@
-# 15 — Product Completeness Catalogue
+# 15 - Product Completeness Catalogue
 
-**Everything a modern app needs beyond its main screens** — the supporting pages, trust and legal surfaces, small touches that make products stand out, machine-readable files, and the extra surfaces each kind of app needs.
+**Everything a modern app needs beyond its main screens**: the supporting pages, trust and legal surfaces, small touches that make products stand out, machine-readable files, and the extra surfaces each kind of app needs.
 
-**Analogy:** a restaurant isn't just the food. It's also the menu outside the door, the opening hours, the clean bathroom, the "thank you" at the door, the way they remember your usual order, the health certificate on the wall, and the polite sign when the kitchen is closed. Guests rarely notice these things when they're there — but they *always* notice when they're missing. AI agents almost always forget them.
+**Analogy:** a restaurant isn't just the food. It's also the menu outside the door, the opening hours, the clean bathroom, the "thank you" at the door, the way they remember your usual order, the health certificate on the wall, and the polite sign when the kitchen is closed. Guests rarely notice these things when they're there, but they *always* notice when they're missing. AI agents almost always forget them.
 
 > **Not legal advice.** Legal sections below say what each page usually covers and which rules apply. Agents draft; a qualified lawyer reviews before launch. Laws differ by country and change.
 
@@ -27,10 +27,10 @@ The catalogue is split into four files so an agent can read only the part it nee
 
 1. **At Stage 1 (brief)**, `ui-director` loads the `product-completeness` skill and fills `templates/completeness-checklist.md`: for each item, mark **In scope / Later / Not applicable**, with a one-line reason.
 2. The scope uses four levels:
-   - **Core** — every product with users needs these. Default: in scope.
-   - **Trust** — public pages, legal, and machine-readable files. Default: in scope for anything public.
-   - **Delighters** — small touches that make a product memorable. Pick **3–5 that fit the product's personality**, not all of them. More is slop.
-   - **Domain pack** — extra surfaces for the product's category (§6).
+   - **Core**: every product with users needs these. Default: in scope.
+   - **Trust**: public pages, legal, and machine-readable files. Default: in scope for anything public.
+   - **Delighters**: small touches that make a product memorable. Pick **3–5 that fit the product's personality**, not all of them. More is slop.
+   - **Domain pack**: extra surfaces for the product's category (§6).
 3. `ui-builder` builds every in-scope item with **real behaviour** (no "Coming soon" links, no fake forms).
 4. `qa-auditor` verifies every in-scope item exists and works. A missing in-scope item is **hard fail H11** (added to 06).
 5. `design-critic` judges whether the delighters fit the personality and whether supporting pages are as well designed as the main screens (a beautiful app with a default 404 loses points on consistency and personality).
@@ -59,7 +59,7 @@ The catalogue is split into four files so an agent can read only the part it nee
 | Session management | List of active sessions/devices with "sign out everywhere" |
 | Session-expiry warning | Warn before expiry; preserve unsaved work |
 | Account deletion | Easy to find in settings; explains what is deleted and when; confirmation; ⚖️ **mandatory for mobile apps** (below) |
-| Data export | "Download my data" (JSON/CSV) — expected by privacy laws and trusted by users |
+| Data export | "Download my data" (JSON/CSV): expected by privacy laws and trusted by users |
 
 ⚖️ **App stores:** Apple requires apps that support account creation to let users *initiate* account deletion inside the app, and it should be easy to find (Guideline 5.1.1(v)). Google Play requires an in-app deletion path **and** a web link where users can request account and data deletion without reinstalling the app. Build both an in-app flow and a public `/delete-account` page.
 
@@ -72,8 +72,8 @@ The catalogue is split into four files so an agent can read only the part it nee
 | Empty states that teach | Explain what goes here, why it matters, and the button to start; illustration only if it fits the direction |
 | Contextual tips | Shown at the moment of need, once; never a tooltip tour of every button |
 
-### 1.4 States (every data view — already a hard gate)
-Empty · loading (skeleton matching final layout) · error (what happened + what to do + retry) · partial (some data failed) · offline (banner + queued actions) · permission denied · not found · success. Plus: **long-running task progress** and **"new version available — refresh"** banner after deploys.
+### 1.4 States (every data view - already a hard gate)
+Empty · loading (skeleton matching final layout) · error (what happened + what to do + retry) · partial (some data failed) · offline (banner + queued actions) · permission denied · not found · success. Plus: **long-running task progress** and **"new version available, refresh"** banner after deploys.
 
 ### 1.5 Settings
 Profile · account · security (password, MFA, sessions) · notifications (per channel and per type, with a global unsubscribe) · appearance (light/dark/system, density if dense app, reduced motion respected automatically) · language & region (time zone, date and number format, currency) · connected apps/integrations · billing (if paid) · data export · delete account. Every setting saves with visible feedback ("Saved" or undo toast).
@@ -93,11 +93,11 @@ Help/docs link · keyboard-shortcut sheet (press `?`) · contextual "Learn more"
 
 ## 8. Hard fail added to the anti-slop standard
 
-**H11 — Missing or fake in-scope supporting surface.** Any item marked *In scope* in `completeness-checklist.md` that is missing, broken, a dead "Coming soon" link, or a placeholder (e.g. lorem-ipsum privacy policy, default framework 404) fails the round.
+**H11: Missing or fake in-scope supporting surface.** Any item marked *In scope* in `completeness-checklist.md` that is missing, broken, a dead "Coming soon" link, or a placeholder (e.g. lorem-ipsum privacy policy, default framework 404) fails the round.
 
 ---
 
-## 9. Quick reference — the "launch-ready" minimum for a public web app
+## 9. Quick reference - the "launch-ready" minimum for a public web app
 
 ```
 Core       auth + reset + verify · settings (profile, security, notifications,
