@@ -18,6 +18,14 @@ Who it is for; the problem in their words; what the product does; why it beats w
 ## 3. Page order
 First screen, then proof, how it works (3 steps at most), the 3 outcomes that matter (each with the product shown), objections, price, last call to action. Drop any section with nothing real to say. Repeat the same action with the same label; do not introduce a second goal.
 
+## 3b. Composition
+- **One section per screen.** The hero sits alone on the first screen. Every later section is one or two screens tall at 1440x900, with no second heading peeking in at the fold.
+- **Equal left and right content edges** down the whole page.
+- **Every visual renders at 1440, 1024, 768 and 390.** Never an empty frame where an image failed.
+- **No caption or description under an image, render or visual.** Licence and photo credits go in a single footer line.
+- **Real photographs and real product UI.** A known product's real icon, never a drawn copy. Abstract gradients and stock blobs are a last resort, not a style.
+- **Restrained hover motion:** a linked card lifts about 2px, a photo zooms 1.02-1.03 inside its frame, buttons step on hover and press on click, underlines draw. No tilt, no carousels, no timed tabs. The hero enters once on load. Keep this layer consistent rather than stripping it per section.
+
 ## 4. Copy
 - Write to "you". Lead with the outcome, then the feature that causes it: "Get paid without follow-up emails: reminders go out on day 3, 10 and 17."
 - Concrete beats adjective: numbers, names of tools, time taken. Every number needs a source you can show.

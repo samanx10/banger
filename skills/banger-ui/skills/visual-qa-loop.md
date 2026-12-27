@@ -30,6 +30,8 @@ Name files `<screen>__<state>__<width>.png`. Wait for fonts/network idle before 
 - **Direction match:** side-by-side with `04-creative-direction.md` and its references.
 - **Breakpoint flip:** 375 → 768 → 1440. Re-designed or just stacked?
 - **Before/after** vs previous round: progress and regressions.
+- **Worst-case data:** render the screen with hostile content behind a "Demo data / worst case" toggle: a 60-character name, an unbreakable email or URL, a one-letter name, missing optional fields, a 5-digit count, zero items, a label twice its usual length, non-Latin text, emoji, and a negative or extreme number. Report what broke and the fix for each.
+- **Layout shift:** load each page with the cache disabled on a throttled connection at 375 and 1440, and watch for content that jumps when fonts, images or data arrive, and for a control that moves just before it is clicked. Shift after interaction counts, not only on load. Fix the cause (reserved space, `font-display`, intrinsic dimensions), not the symptom.
 
 ## 3. Fix (builder) - the five biggest by impact, not the easiest. Re-capture. Compare.
 

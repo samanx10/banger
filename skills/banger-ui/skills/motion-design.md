@@ -20,6 +20,21 @@ Use the project's existing framework, installed library versions and motion toke
 
 For a mixed task, separate the live interaction from the exported sequence. Keep application state independent of the renderer. For example, move focus and announce a save as soon as it succeeds, even when an illustration is still playing.
 
+## The bar every animation is measured against
+
+A violation here is a finding, not a preference.
+
+- **Earn the motion.** Every animation answers one of: spatial consistency, state indication, feedback, explanation, or preventing a jarring change. "It looks good" on a frequently-seen element is a block. When unsure whether motion helps, deleting it is usually the stronger move.
+- **Match frequency.** Keyboard-initiated actions and anything seen 100+ times a day get **no** animation. Tens of times a day gets reduced motion. Occasional gets standard. Rare or first-run can carry delight.
+- **Under 300 ms** for UI. Modals, drawers, sheets and toasts are the documented exceptions; anything else slower needs a stated reason.
+- **Enter and exit on `ease-out`** or a strong custom curve. `ease-in` on UI delays the moment the user is watching, so it is a block. Built-in CSS easings are weak; expect a custom cubic-bezier.
+- **Animate from the trigger.** Popovers, dropdowns and tooltips scale from their origin via `transform-origin`, not from the centre. Never animate from `scale(0)`: start at `scale(0.9)` to `scale(0.97)` with opacity. Modals are exempt and stay centred.
+- **Composite properties only.** `transform` and `opacity`. `clip-path` and a measured height for accordions are the documented exceptions. Animating `width`, `height`, `margin`, `padding`, `top` or `left` is a performance finding.
+- **Asymmetric by intent.** A deliberate act (a press, a hold, a destructive confirm) animates slower; the system's response snaps. Symmetric timing on press-and-release is a finding.
+- **Interruptible.** Anything triggered rapidly or by gesture must retarget from its current state, using CSS transitions or springs, not keyframes that restart from zero.
+- **Gate hover motion** behind `@media (hover: hover) and (pointer: fine)`. Honour `prefers-reduced-motion` by being gentler, not zero: keep opacity and colour, drop movement.
+- **Stay in character.** Motion matches the component and the rest of the product. A playful surface can bounce; a dashboard stays crisp.
+
 ## Implement and check
 
 - Define duration and easing once. Preserve the user's input during transitions. A second action should update the current animation immediately.

@@ -12,6 +12,15 @@ Lookup only. Search for a topic or filename, then open the matching file. Do not
 | `rules/VERIFIED.md` | Mode rule: Verified mode rules |
 | `SKILL.md` | Entry trigger and session mode choice |
 
+## Credits and licences
+
+| File | Purpose |
+|---|---|
+| `licenses/README.md` | Which outside skill collections informed which kit files, with authors |
+| `licenses/emil-kowalski.LICENSE` | MIT, (c) 2026 Emil Kowalski |
+| `licenses/taste-skill.LICENSE` | MIT, (c) 2026 Leonxlnx |
+| `licenses/ui-ux-pro-max.LICENSE` | MIT, (c) 2024 Next Level Builder |
+
 ## Task skills
 
 | File | Purpose |

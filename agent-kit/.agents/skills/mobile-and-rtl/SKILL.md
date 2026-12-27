@@ -13,10 +13,11 @@ Read the part that applies. Use the platform and i18n library the project alread
 - Web: `viewport-fit=cover` with `env(safe-area-inset-*)` for fixed bars. Use `dvh` instead of `vh` for full-height views. Never set `user-scalable=no` or `maximum-scale=1`.
 - Nothing depends on hover. Gate hover styles with `@media (hover: hover)`. Every swipe or long press has a visible button.
 - The on-screen keyboard must not cover the focused field or its submit button. Set `inputmode`, `autocomplete` and `enterkeyhint`.
+- Touch feel, the fixes that separate a site from something installed: kill `-webkit-tap-highlight-color`; give feedback on pointer-down and set `touch-action: manipulation` so taps stop feeling laggy; `overscroll-behavior: none` on `html, body` so pull-to-refresh does not hijack scroll; `user-select: none` on buttons so long-press does not select their text; `touch-action: pan-y` on a horizontal carousel; set `theme-color` per colour scheme so the status bar matches.
 - Navigation: up to 5 bottom destinations on phones. Back goes back, including out of sheets and dialogs. Keep scroll position and typed input across back, rotation and app switching.
 - Native: follow platform controls, navigation, dynamic type and reduced motion. Do not copy iOS patterns onto Android or the reverse.
 - Slow or offline: show cached content as such, keep unsent input, make retry safe to press twice.
-- Check at 320, 375 and 768, landscape, 200% text, keyboard open, throttled network. A desktop emulator is not a device: say which real devices you tested, or none.
+- Check at 320, 375 and 768, landscape, 200% text, keyboard open, throttled network. A desktop emulator is not a device: say which real devices you tested, or none. Test on a phone a few years old rather than the newest one to hand, and as an installed PWA if that is a target, since standalone mode changes the viewport, safe areas and status bar. To reach a real device: run the dev server on `0.0.0.0` and open it by LAN IP; inspect with Safari > Develop on iOS or `chrome://inspect` on Android.
 
 ## Right-to-left
 - Set `dir="rtl"` and `lang` on `<html>` (or the subtree) from the locale.
