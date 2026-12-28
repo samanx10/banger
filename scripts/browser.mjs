@@ -8,6 +8,10 @@ try {
   const context = await browser.newContext({
     permissions: ["clipboard-read", "clipboard-write"],
   });
+  await context.route(
+    "https://api.github.com/repos/samanx10/banger",
+    (route) => route.fulfill({ json: { stargazers_count: 123 } }),
+  );
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
